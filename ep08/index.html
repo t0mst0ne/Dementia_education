@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看到不存在的人、手抖又健忘？認識路易氏體失智（DLB）與阿茲海默混合病理｜互動式大眾衛教簡報</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --teal: #0F766E;
+    --teal-soft: #E6F4F1;
+    --coral: #C2410C;
+    --coral-soft: #FFF1EB;
+    --amber-soft: #FEF3C7;
+    --ivory: #F8FAFC;
+    --surface: #FFFFFF;
+    --ink: #1E293B;
+    --slate: #475569;
+    --muted: #64748B;
+    --border: #CBD5E1;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; width: 100%;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    background: #0F172A; color: var(--ink); overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: rgba(255,255,255,0.12); z-index: 100; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #14B8A6, #38BDF8); width: 10%; transition: width 0.35s ease; }
+
+  .deck-stage { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px 20px 68px 20px; }
+  .slide {
+    display: none; width: min(1320px, 100%); height: min(760px, 100%);
+    background: var(--ivory); border-radius: 18px;
+    box-shadow: 0 12px 36px rgba(15,23,42,0.18);
+    overflow: hidden; flex-direction: column; position: relative;
+  }
+  .slide.active { display: flex; }
+
+  /* Cover */
+  .slide.cover { background: linear-gradient(135deg, #102440 0%, #1B365D 60%, #115E59 100%); color: #FFF; flex-direction: row; }
+  .cover-s1 { width: 22px; background: #14B8A6; flex-shrink: 0; }
+  .cover-s2 { width: 7px; background: #F97316; flex-shrink: 0; }
+  .cover-body { flex: 1; padding: 50px 60px 38px 54px; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-kicker { color: #5EEAD4; font-size: 16px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 12px; }
+  .cover-title { font-size: clamp(28px, 3.1vw, 43px); font-weight: 800; line-height: 1.24; margin-bottom: 16px; }
+  .cover-sub { color: #E2E8F0; font-size: 17px; line-height: 1.55; max-width: 980px; }
+  .cover-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0; }
+  .cover-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(94,234,212,0.35); border-radius: 12px; padding: 18px; cursor: pointer; transition: all 0.2s; }
+  .cover-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.15); }
+  .cover-card h4 { color: #5EEAD4; font-size: 16px; margin-bottom: 8px; }
+  .cover-card p { color: #F1F5F9; font-size: 13.5px; line-height: 1.45; }
+  .cover-meta { display: flex; justify-content: space-between; color: #94A3B8; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 14px; }
+
+  /* Standard slide */
+  .s-topbar { height: 6px; background: var(--navy); flex-shrink: 0; }
+  .s-header { display: flex; align-items: center; gap: 16px; padding: 15px 36px 12px 36px; border-bottom: 1.5px solid var(--border); background: var(--surface); flex-shrink: 0; }
+  .badge { background: var(--teal); color: #FFF; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+  .badge.coral { background: var(--coral); }
+  .badge.navy { background: var(--navy); }
+  .s-title { font-size: clamp(19px, 1.9vw, 25px); font-weight: 800; color: var(--navy); }
+  .s-main { flex: 1; padding: 18px 36px 14px 36px; display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow-y: auto; }
+  .row { display: flex; gap: 18px; flex: 1; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+
+  .fig-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 10px 14px 8px 14px; display: flex; flex-direction: column; min-height: 0; position: relative; }
+  .fig-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: zoom-in; position: relative; }
+  .fig-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.2s; }
+  .fig-wrap:hover img { transform: scale(1.015); }
+  .zoom-pill { position: absolute; top: 8px; right: 8px; background: rgba(15,23,42,0.72); color: #FFF; font-size: 11.5px; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+  .fig-cap { font-size: 12.5px; color: var(--slate); text-align: center; margin-top: 6px; line-height: 1.35; }
+
+  .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px 18px 14px 22px; position: relative; display: flex; flex-direction: column; justify-content: center; }
+  .card::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 6px; border-radius: 0 4px 4px 0; background: var(--teal); }
+  .card.coral::before { background: var(--coral); }
+  .card.navy::before { background: var(--navy); }
+  .card h3 { font-size: 16.5px; font-weight: 800; color: var(--teal); margin-bottom: 8px; }
+  .card.coral h3 { color: var(--coral); }
+  .card.navy h3 { color: var(--navy); }
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .bullets li { font-size: 14px; line-height: 1.45; color: var(--ink); }
+  .bullets li strong { color: var(--navy); }
+
+  .banner { border-radius: var(--radius); padding: 12px 18px; border: 1.5px solid var(--teal); background: var(--teal-soft); font-size: 14px; line-height: 1.45; }
+  .banner.coral { border-color: var(--coral); background: var(--coral-soft); }
+  .banner.amber { border-color: #D97706; background: var(--amber-soft); }
+  .banner .blabel { font-weight: 800; color: var(--teal); }
+  .banner.coral .blabel { color: var(--coral); }
+  .banner.amber .blabel { color: #B45309; }
+
+  table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+  th { background: var(--navy); color: #FFF; font-size: 13.5px; font-weight: 700; padding: 10px 12px; text-align: left; }
+  td { font-size: 13.2px; line-height: 1.4; padding: 9px 12px; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+  td:first-child { font-weight: 700; color: var(--navy); }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  /* Interactive DLB vs AD Symptom Checker (Slide 8) */
+  .sim-wrap { display: grid; grid-template-columns: 1.05fr 1.3fr; gap: 18px; flex: 1; min-height: 0; }
+  .sim-panel { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .feat-list { display: flex; flex-direction: column; gap: 8px; }
+  .f-btn {
+    border: 2px solid var(--border); background: #F8FAFC; border-radius: 11px;
+    padding: 10px 14px; cursor: pointer; font-family: inherit; text-align: left;
+    transition: all 0.15s; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .f-btn:hover { border-color: var(--teal); background: #F0FDFA; }
+  .f-btn.active { border-color: var(--teal); background: #CCFBF1; }
+  .f-btn.active.ad-feat { border-color: var(--navy); background: #DBEAFE; }
+  .f-btn strong { display: block; font-size: 14.2px; color: var(--navy); }
+  .f-btn span { font-size: 12.2px; color: var(--slate); }
+  .f-check {
+    width: 24px; height: 24px; border-radius: 6px; border: 2px solid #94A3B8;
+    display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; flex-shrink: 0; color: #FFF;
+  }
+  .f-btn.active .f-check { background: var(--teal); border-color: var(--teal); }
+  .f-btn.active.ad-feat .f-check { background: var(--navy); border-color: var(--navy); }
+
+  .sim-out { background: var(--surface); border: 2px solid var(--teal); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 11px; }
+  .sim-badge { display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 14.5px; font-weight: 800; width: fit-content; }
+  .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sim-stat { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; }
+  .sim-stat small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+  .sim-stat strong { font-size: 14.5px; color: var(--navy); line-height: 1.4; display: block; }
+
+  /* Quiz (Slide 9) */
+  .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; }
+  .q-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .q-card h4 { font-size: 14.5px; color: var(--navy); line-height: 1.38; }
+  .q-opt { text-align: left; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 8px 10px; font-size: 13px; cursor: pointer; font-family: inherit; color: var(--ink); transition: all 0.15s; }
+  .q-opt:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .q-opt.correct { border-color: #059669; background: #D1FAE5; color: #065F46; font-weight: 700; }
+  .q-opt.wrong { border-color: #DC2626; background: #FEE2E2; color: #991B1B; }
+  .q-fb { font-size: 12.5px; line-height: 1.4; color: var(--slate); display: none; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .q-fb.show { display: block; }
+
+  .s-footer { height: 40px; padding: 0 36px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--muted); background: var(--surface); flex-shrink: 0; }
+  .pnum { font-weight: 800; color: var(--navy); font-size: 12.5px; }
+
+  .controls { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.92); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 6px 14px; display: flex; align-items: center; gap: 8px; z-index: 120; color: #F8FAFC; font-size: 13px; }
+  .ctrl-btn { background: rgba(255,255,255,0.1); color: #FFF; border: none; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .ctrl-btn:hover { background: rgba(20,184,166,0.55); }
+  .ctrl-btn.active { background: var(--teal); }
+  .ctrl-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.2); }
+
+  .notes-drawer { position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); width: min(1000px, 92vw); max-height: 210px; overflow-y: auto; background: rgba(15,23,42,0.96); color: #F1F5F9; border: 1px solid rgba(94,234,212,0.45); border-radius: 14px; padding: 16px 22px; z-index: 115; display: none; }
+  .notes-drawer.open { display: block; }
+  .notes-drawer h5 { color: #5EEAD4; font-size: 13px; margin-bottom: 6px; }
+  .notes-drawer p { font-size: 14.5px; line-height: 1.6; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(15,23,42,0.92); z-index: 200; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 28px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 82vh; background: #FFF; border-radius: 12px; padding: 10px; }
+  .lightbox-cap { color: #E2E8F0; font-size: 14px; margin-top: 12px; text-align: center; max-width: 960px; }
+
+  .grid-modal { position: fixed; inset: 0; background: rgba(15,23,42,0.94); z-index: 180; display: none; padding: 40px; overflow-y: auto; }
+  .grid-modal.open { display: block; }
+  .grid-list { max-width: 1100px; margin: 20px auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .grid-item { background: #1E293B; border: 1.5px solid #334155; border-radius: 12px; padding: 16px; color: #F8FAFC; cursor: pointer; }
+  .grid-item:hover, .grid-item.cur { border-color: #14B8A6; background: #134E4A; }
+  .grid-item .gnum { color: #5EEAD4; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .grid-item .gtitle { font-size: 15px; font-weight: 700; }
+
+  /* Video capture mode (?video=1) */
+  body.video-mode { background: var(--ivory); }
+  body.video-mode .progress-track, body.video-mode .controls, body.video-mode .notes-drawer, body.video-mode .zoom-pill { display: none !important; }
+  body.video-mode .deck-stage { padding: 0; width: 100vw; height: 100vh; }
+  body.video-mode .slide { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+
+  @media print {
+    body { background: #FFF; overflow: visible; }
+    .progress-track, .controls, .notes-drawer, .lightbox, .grid-modal, .zoom-pill { display: none !important; }
+    .deck-stage { display: block; padding: 0; height: auto; }
+    .slide { display: flex !important; width: 100%; height: 100vh; page-break-after: always; box-shadow: none; border-radius: 0; }
+  }
+
+  #btnAudio, #btnAuto, #btnSpeed, .ctrl-audio-sep { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="deck-stage">
+
+  <!-- ==================== S01 COVER ==================== -->
+  <section class="slide cover active" data-title="封面：認識路易氏體失智（DLB）與阿茲海默混合病理"
+    data-notes="大家好！家裡長輩如果最近變得健忘，還常常說客廳坐著陌生小孩、半夜睡覺大喊揮拳，甚至走路變慢、手有點抖，千萬別以為這一定是單純的阿茲海默症！這很可能是第二常見的神經退化性失智症——路易氏體失智，簡稱 DLB，而且超過一半的患者腦中其實同時混合了阿茲海默病理！今天我們用十分鐘，搭配國際頂尖期刊的真實原圖與互動工具，帶您一次看懂路易氏體失智的四大警訊、混合病理的加速效應，以及家屬絕對不能踩的用藥紅線！">
+    <div class="cover-s1"></div>
+    <div class="cover-s2"></div>
+    <div class="cover-body">
+      <div>
+        <div class="cover-kicker">大眾醫學衛教｜路易氏體失智與阿茲海默混合病理白話解析</div>
+        <h1 class="cover-title">看到不存在的人、手抖又健忘？<br>認識路易氏體失智（DLB）與阿茲海默混合病理</h1>
+        <p class="cover-sub">
+          失智症不是只有阿茲海默症！當「路易氏體」遇上「類澱粉斑塊」，會讓大腦退化加速、症狀變得撲朔迷離。<br>
+          透過 2020–2026 年國際頂尖期刊原圖、四大核心特徵互動辨識器與家屬必懂迷思測驗，帶您安心掌握照護與就醫關鍵。
+        </p>
+      </div>
+      <div class="cover-grid">
+        <div class="cover-card" onclick="goSlide(1)">
+          <h4>01 認識路易氏體失智</h4>
+          <p>四大核心症狀與阿茲海默症差在哪？為何常被誤判？</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(2)">
+          <h4>02 混合病理真相</h4>
+          <p>超過半數 DLB 同時帶 AD 病理，兩種蛋白如何互相催化？</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(4)">
+          <h4>03 影像與抽血預警</h4>
+          <p>為何有人先失智、有人先手抖？抽血 p-tau217 如何提早分流？</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(7)">
+          <h4>04 互動辨識與用藥紅線</h4>
+          <p>四大特徵互動檢核、抗精神病藥禁忌與抗 Aβ 新藥邊界</p>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>📚 本簡報所有科學圖片皆取材自國際同行審查期刊原圖（零合成圖），每頁附完整出處與 DOI</span>
+        <span>🔊 鍵盤 ← → 換頁 ｜ 點擊圖片可放大</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S02 DLB 4 CORE FEATURES vs AD ==================== -->
+  <section class="slide" data-title="失智不是只有阿茲海默！DLB 四大核心警訊"
+    data-notes="很多家屬以為失智就是忘東忘西，但路易氏體失智是由一種叫做 alpha 突觸核蛋白的異常團塊堆積在神經細胞裡造成的。它有四個非常鮮明的核心警訊：第一是認知像電燈接觸不良一樣忽明忽暗，早上清醒如常、下午卻眼神呆滯；第二是栩栩如生的視幻覺，長輩常清楚描述看到不存在的小孩或小動物；第三是半夜睡覺大喊揮拳、把夢演出來，也就是快速動眼期睡眠行為障礙 RBD；第四是走路變慢、肢體僵硬等巴金森氏症候。臨床上只要失智加上至少兩項核心特徵，就高度指向路易氏體失智！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">01 認識路易氏體失智</span>
+      <h2 class="s-title">失智不是只有阿茲海默！路易氏體失智（DLB）的 4 大核心警訊</h2>
+    </div>
+    <div class="s-main">
+      <div class="row" style="flex: 0 0 auto;">
+        <div class="card" style="flex:1; padding:12px 16px 12px 20px;">
+          <h3>⚡ 1. 波動性認知（60–80%）</h3>
+          <p style="font-size:13.5px; line-height:1.45;">像「電燈接觸不良」：同一天內時而對答如流，時而眼神呆滯、嗜睡或混亂。</p>
+        </div>
+        <div class="card coral" style="flex:1; padding:12px 16px 12px 20px;">
+          <h3>👁️ 2. 反覆生動視幻覺（最高 70%）</h3>
+          <p style="font-size:13.5px; line-height:1.45;">清楚看到不存在的人、小孩或動物，細節栩栩如生，且常在疾病早期就出現。</p>
+        </div>
+        <div class="card navy" style="flex:1; padding:12px 16px 12px 20px;">
+          <h3>🌙 3. 睡夢中揮拳大喊 RBD（最高 90%）</h3>
+          <p style="font-size:13.5px; line-height:1.45;">快速動眼期睡眠行為障礙，把夢境演出來打傷枕邊人，常比失智早 5–10 年出現！</p>
+        </div>
+        <div class="card" style="flex:1; padding:12px 16px 12px 20px;">
+          <h3>🚶 4. 自發性巴金森症候（70–90%）</h3>
+          <p style="font-size:13.5px; line-height:1.45;">未服藥即出現動作變慢、肢體僵硬、小碎步易跌倒或手部震顫。</p>
+        </div>
+      </div>
+
+      <table>
+        <thead><tr><th>比較面向</th><th>典型阿茲海默症（AD）</th><th>路易氏體失智症（DLB）</th></tr></thead>
+        <tbody>
+          <tr><td>主要異常蛋白</td><td>細胞外 Aβ 類澱粉斑塊 ＋ 細胞內 Tau 纏結</td><td>細胞內 <strong>α-突觸核蛋白</strong>（路易氏體），且 <strong>&gt;50% 合併 AD 病理</strong></td></tr>
+          <tr><td>早期最明顯障礙</td><td><strong>近期記憶力</strong>退化（剛講過的話馬上忘記）</td><td><strong>注意力起伏、視空間障礙</strong>（迷路、看錯距離）與執行功能下降</td></tr>
+          <tr><td>精神與睡眠症狀</td><td>視幻覺多在<strong>中晚期</strong>才出現；較少 RBD</td><td><strong>早期即出現生動視幻覺</strong>與多年 <strong>RBD 睡夢拳打腳踢</strong></td></tr>
+          <tr><td>臨床容易漏診處</td><td>大眾熟知、診斷率高</td><td>傳統準則特異度高（87–100%）但<strong>敏感度偏低（22–65%）</strong>，合併 AD 時更易被誤判為純 AD</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="s-footer">
+      <span>出處：McKeith IG et al. <em>Neurology</em> (2017) 4th DLB Consortium Criteria；UpToDate Topic 5088 v34.0 (2026)；Barba L et al. <em>Brain</em> (2024)</span>
+      <span class="pnum">02 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S03 MIXED PATHOLOGY: BARBA 2024 FIG 2 ==================== -->
+  <section class="slide" data-title="混合病理真相：超過半數 DLB 同時帶有 AD 斑塊"
+    data-notes="許多家屬拿到檢查報告時會非常困惑：醫師說長輩是路易氏體失智，為什麼腦部類澱粉正子掃描卻亮起滿滿的紅黃色陽性訊號？請看二零二四年發表在頂尖期刊《Brain》的真實臨床影像！這是一位八十四歲女性路易氏體失智患者，最上排的類澱粉正子掃描整片大腦皮質都是亮橘紅色，代表同時堆滿了阿茲海默症的 A beta 斑塊！事實上，神經病理研究發現，高達五成到八成九的路易氏體失智患者同時合併阿茲海默病理；反過來，阿茲海默患者也有兩到五成合併路易氏體。在年長者大腦裡，混合病理其實是常態，而不是例外！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">02 混合病理真相</span>
+      <h2 class="s-title">「一個人同時有兩種失智病理」是常態！——84 歲 DLB 患者腦影像實證</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.25;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/barba2024_fig2_dlb_amyloid_pet.png" alt="Barba 2024 Fig 2 Amyloid PET/MRI in DLB">
+          </div>
+          <div class="fig-cap">原圖：84 歲女性 DLB 患者之 [18F]-Florbetaben Amyloid PET（上）、PET/MRI 融合（中）與結構 MRI（下）——皮質廣泛亮紅呈類澱粉陽性</div>
+        </div>
+        <div class="col" style="flex: 1;">
+          <div class="card navy" style="flex: 1;">
+            <h3>打破「一病一蛋白」的舊迷思</h3>
+            <ul class="bullets">
+              <li>● <strong>DLB 合併 AD 極常見：</strong>超過 <strong>50%</strong>（部分屍檢高達 <strong>77–89%</strong>）的 DLB 患者腦內同時帶有 Aβ 斑塊與 Tau 纏結。</li>
+              <li>● <strong>AD 合併路易氏體也不少：</strong>約 <strong>20–25%</strong>（屍檢最高達 <strong>50%</strong>）的阿茲海默症患者，腦中也潛伏著路易氏體病理。</li>
+              <li>● <strong>影像判讀陷阱：</strong>至少一半的 DLB 患者做 Amyloid PET 會呈現陽性！因此<strong>單靠類澱粉 PET 陽性，不能用來排除路易氏體失智</strong>。</li>
+            </ul>
+          </div>
+          <div class="banner amber">
+            <span class="blabel">🧩 為什麼常被誤診為純阿茲海默？</span><br>
+            當 DLB 合併較重的 AD 病理時，記憶力退化會更突出、手抖與 RBD 反而較不明顯，讓臨床表徵被「阿茲海默化」，需要醫師仔細問診並搭配多巴胺掃描或生物標記辨識。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Barba L et al. <em>Brain</em> (2024) 147:3325–3343, Fig. 2 | DOI: 10.1093/brain/awae203 (PMID: 38991041)</span>
+      <span class="pnum">03 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S04 SYNERGISTIC MECHANISM: BASSIL 2020 FIG 2K ==================== -->
+  <section class="slide" data-title="腦中的共犯效應：Aβ 斑塊如何加速路易氏體全腦蔓延"
+    data-notes="既然兩種蛋白常常住進同一個大腦，它們是各自相安無事，還是會互相助紂為虐？請看二零二零年發表在《Neuron》神經元期刊的關鍵實驗熱圖！研究團隊在健康野生型小鼠與長滿 A beta 斑塊的 5xFAD 小鼠腦中，注入一模一樣微量的 alpha 突觸核蛋白種子。看上半部健康小鼠，過了六個月大多維持灰綠色，細胞還能慢慢清除；但看下半部帶有 A beta 斑塊的小鼠，六個月後橘紅色病理訊號像野火一樣爆發蔓延到整個大腦！研究證實，A beta 斑塊會變成生化催化器，不只加速路易氏體擴散，還連帶點燃 Tau 蛋白纏結，讓多巴胺神經元銳減近四成！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">02 混合病理真相</span>
+      <h2 class="s-title">腦中的「共犯效應」：Aβ 斑塊如何像催化劑，讓路易氏體野火般蔓延？</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="flex: 1.25;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/bassil2020_fig2k_spreading_heatmap.png" alt="Bassil 2020 Fig 2K">
+        </div>
+        <div class="fig-cap">原圖：注入等量 α-突觸核蛋白種子後之全腦病理熱圖（灰＝無、綠＝輕度、黃橘紅＝重度）——下排帶 Aβ 斑塊小鼠（5xFAD）於 6 個月爆發性蔓延</div>
+      </div>
+      <div class="row" style="flex: 0.75;">
+        <div class="card coral" style="flex: 1.45;">
+          <h3>白話看懂「雙重打擊」三部曲（Bassil et al., Neuron 2020）</h3>
+          <ul class="bullets">
+            <li>● <strong>不是無辜旁觀者：</strong>Aβ 斑塊周邊受損的神經突起，會像「濃縮反應器」一樣聚集 α-突觸核蛋白，催生出毒性更強的異常構形。</li>
+            <li>● <strong>垃圾車（自噬系統）當機：</strong>雙重蛋白同時湧入會塞爆細胞的清除通道，野生型大腦 6 個月能清掉部分沉積，混合病理大腦卻滾雪球惡化。</li>
+            <li>● <strong>連帶點燃第三把火（Tau）：</strong>Aβ 與 α-突觸核蛋白還會「交叉催化」Tau 蛋白纏結，最終導致海馬迴記憶細胞與中腦多巴胺神經元銳減近 <strong>40%</strong>。</li>
+          </ul>
+        </div>
+        <div class="banner" style="flex: 0.85;">
+          <div class="blabel">🔥 臨床最重要啟示</div>
+          <p style="margin-top:6px;">人腦屍檢亦證實 Aβ 斑塊負荷與皮質 α-突觸核蛋白呈高度正相關（<strong>r = 0.82</strong>）。這解釋了為何混合病理患者的退化速度遠快於單一疾病！</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Bassil F, Brown HJ, Trojanowski JQ, Lee VM-Y et al. <em>Neuron</em> (2020) 105:260–275, Fig. 2K | DOI: 10.1016/j.neuron.2019.10.010 (PMID: 31759806)</span>
+      <span class="pnum">04 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S05 DOPAMINE + AMYLOID TIMING: YOO 2020 FIG 4 ==================== -->
+  <section class="slide" data-title="為什麼有人先手抖、有人先失智？大腦影像揭密"
+    data-notes="門診家屬常問：巴金森氏症失智跟路易氏體失智都跟路易氏體有關，為什麼有人先手抖好幾年才健忘，有人卻一開始就先失智跟出現幻覺？請看二零二零年發表在《神經學年鑑》的韓國醫學中心雙重正子掃描研究！橫軸零點代表手抖與失智同時發作，越往左邊負數代表越早先失智，越往右邊正數代表先手抖很久才失智；縱軸則是大腦頂葉的類澱粉斑塊堆積量。這條明顯往下斜的趨勢線告訴我們：腦內合併的類澱粉斑塊越多，失智症狀就會越早搶在手抖之前報到！同時枕葉類澱粉堆積還會特別拖垮認路與看圖的視空間能力！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">03 影像與抽血預警</span>
+      <h2 class="s-title">為什麼有人先手抖、有人先失智？——多巴胺與類澱粉雙重掃描揭密</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.05;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/yoo2020_fig4_amyloid_onset_interval.png" alt="Yoo 2020 Fig 4">
+          </div>
+          <div class="fig-cap">原圖：頂葉類澱粉攝取值（FBB SUVR）越高，［失智發作 − 巴金森發作］間隔越偏負值（失智越早出現；β = −0.41, p = 0.039）</div>
+        </div>
+        <div class="col" style="flex: 1.2;">
+          <div class="card navy" style="flex: 1;">
+            <h3>雙重 PET 掃描看見的分工（Yoo et al., Ann Neurol 2020）</h3>
+            <ul class="bullets">
+              <li>● <strong>研究對象：</strong>48 位路易氏體疾病患者（18 位輕度認知障礙、30 位失智）與 15 位對照者，同步進行「多巴胺轉運體掃描」與「類澱粉 PET」。</li>
+              <li>● <strong>先失智的幕後推手：</strong>LBD 失智組高達 <strong>63.3%</strong> 類澱粉陽性；頂葉 Aβ 斑塊越多，失智發作越早（常先於或同步於動作障礙，表現為典型 DLB）。</li>
+              <li>● <strong>多巴胺 vs. 類澱粉的協同傷害：</strong>紋狀體多巴胺流失主導動作、注意力與執行功能下降；而<strong>枕葉 Aβ 堆積</strong>會進一步中介並加重「視空間功能」惡化（容易撞到家具、看不清圖形）。</li>
+            </ul>
+          </div>
+          <div class="banner">
+            <span class="blabel">🔎 醫院常見輔助影像：</span>神經科醫師常利用 <strong>DAT SPECT（多巴胺轉運體掃描，敏感度 78%、特異度 90%）</strong> 來確認是否有路易氏體相關的多巴胺神經流失，協助區分純 AD 與 DLB。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Yoo HS, Lee S, Ye BS et al. <em>Annals of Neurology</em> (2020) 87:739–750, Fig. 4 | DOI: 10.1002/ana.25707 (PMID: 32078179)</span>
+      <span class="pnum">05 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S06 BLOOD p-tau217 TRAJECTORIES: LORKIEWICZ 2026 FIG 2AB ==================== -->
+  <section class="slide" data-title="抽血驗 p-tau217 也能預測 DLB 退化速度？"
+    data-notes="腦部正子掃描既昂貴又耗時，有沒有更簡單的方法，提早知道路易氏體失智或巴金森病友腦中是否藏著阿茲海默混合病理？二零二六年發表在美國神經學學會旗艦期刊《Neurology》的史丹佛大學八年追蹤研究給出了驚人答案：只要抽一管血驗 p-tau217！請看這張真實追蹤曲線圖，中間欄位是路易氏體疾病患者，藍線代表抽血正常，紅線代表超過 LBD 專屬切點 0.54 的異常組。左邊 A 圖顯示，一旦合併 AD 病理，紅線的日常功能退化速度暴增四點三倍，幾乎追上右邊典型阿茲海默症！右邊 B 圖的整體認知測驗 MoCA 也明顯陡降！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">03 影像與抽血預警</span>
+      <h2 class="s-title">抽一管血就能預警！p-tau217 異常讓 LBD 日常功能退化快 4.3 倍</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="flex: 1;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/lorkiewicz2026_fig2ab_trajectories.png" alt="Lorkiewicz 2026 Fig 2A-B">
+        </div>
+        <div class="fig-cap">原圖：史丹佛 501 人 2–8 年追蹤——紅線為基準期血漿 p-tau217 異常（&gt;0.54 pg/mL）、藍線為正常（≤0.54 pg/mL）；中欄 LBD 紅線明顯陡峭惡化</div>
+      </div>
+      <table>
+        <thead><tr><th>LBD 患者 2–8 年追蹤指標</th><th>p-tau217 正常組（≤0.54，佔 71%）</th><th>p-tau217 異常組（&gt;0.54，佔 29%）</th><th>臨床白話解讀</th></tr></thead>
+        <tbody>
+          <tr><td>日常功能退化（CDR-SB 越高越差）</td><td>每年僅增加 <strong>+0.26 分</strong></td><td>每年暴增 <strong>+1.11 分</strong>（p &lt; 0.001）</td><td><strong>退化速度快 4.3 倍</strong>，幾乎追上典型 AD</td></tr>
+          <tr><td>整體認知測驗（MoCA 越低越差）</td><td>每年緩降 <strong>−0.25 分</strong></td><td>每年驟降 <strong>−1.12 分</strong>（p = 0.001）</td><td>每年多退步 0.87 分，需更早介入復健</td></tr>
+          <tr><td>退化最快的特定認知領域</td><td>視空間幾乎持平（+0.004 SD/年）</td><td><strong>視空間每年驟降 −0.43 SD</strong>（p = 0.018）</td><td>約 <strong>2.5–3.5 年</strong>即跨過顯著失能門檻，注意居家防跌</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="s-footer">
+      <span>出處：Lorkiewicz SA, Poston KL et al. <em>Neurology</em> (2026) 107:e218686, Fig. 2A–B | DOI: 10.1212/WNL.0000000000218686 (PMID: 43013788)</span>
+      <span class="pnum">06 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S07 5-YEAR DEMENTIA CONVERSION: LORKIEWICZ 2026 FIG 3AB ==================== -->
+  <section class="slide" data-title="5 年失智轉化率 63% vs 24%：連早期巴金森都能預警"
+    data-notes="同一篇史丹佛大學研究還分析了「多久會轉化成失智症」。請看左邊 A 圖的無惡化存活曲線，曲線掉得最陡的那條紫色線，就是合併 p-tau217 異常的路易氏體疾病患者！五年內進展為失智症的比例高達百分之六十三，是正常組百分之二十四的三點四倍，甚至比單純阿茲海默異常組的四成八還要快！更關鍵的是看右邊 B 圖：就算是認知還完全正常的巴金森病友，只要抽血驗出 p-tau217 異常，未來邁向失智的風險就已經暴增四點二五倍！這讓醫師與家屬能提早好幾年開始規劃照護，但也請記住：不同檢驗平台切點不同，不能直接拿 AD 切點來套用！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">03 影像與抽血預警</span>
+      <h2 class="s-title">5 年失智風險 63% vs. 24%：連認知正常的巴金森病友都能提早預警！</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="flex: 1.25;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/lorkiewicz2026_fig3ab_survival.png" alt="Lorkiewicz 2026 Fig 3A-B">
+        </div>
+        <div class="fig-cap">原圖：Kaplan-Meier 無惡化存活曲線——(A) 全體無失智世代（n=371）以 LBD pTau217+ 下降最陡；(B) 認知正常巴金森（PDNC）中異常組風險暴增 4.25 倍</div>
+      </div>
+      <div class="row" style="flex: 0.75;">
+        <div class="card" style="flex: 1.35;">
+          <h3>看懂這張存活曲線的 3 個關鍵數字</h3>
+          <ul class="bullets">
+            <li>● <strong>雙重病理退化最快（圖 A）：</strong>5 年累積失智轉化率以 <strong>LBD p-tau217+ 最高（63%）</strong>，遠高於 LBD 正常組（<strong>24%</strong>，風險比 <strong>HR = 3.41</strong>），甚至高於 AD 陽性組（48%）。</li>
+            <li>● <strong>巴金森早期預警（圖 B）：</strong>認知仍正常的巴金森病友（PDNC）若抽血陽性，轉化風險達 <strong>4.25 倍</strong>（HR = 4.25）；反之若為陰性，退化風險僅約等同無症狀高齡者。</li>
+            <li>● <strong>精準定位，別用錯地方：</strong>血漿 p-tau217 是 LBD 確診後的<strong>「風險分層工具」</strong>，但<strong>不能用來診斷是不是 LBD</strong>（健康老人與 LBD 陽性率重疊）。</li>
+          </ul>
+        </div>
+        <div class="banner amber" style="flex: 0.9;">
+          <div class="blabel">⚠️ 檢驗切點重要提醒</div>
+          <p style="margin-top:6px;">LBD 腦內斑塊負荷常低於純 AD，因此必須採用<strong>針對 LBD 校準的專屬切點</strong>（本平台為 &gt;0.54 pg/mL）；若誤套較高的 AD 切點，容易漏掉高風險混合病理患者！</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Lorkiewicz SA, Poston KL et al. <em>Neurology</em> (2026) 107:e218686, Fig. 3A–B | DOI: 10.1212/WNL.0000000000218686 (PMID: 43013788)</span>
+      <span class="pnum">07 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S08 INTERACTIVE DLB vs AD IDENTIFIER ==================== -->
+  <section class="slide" data-title="互動辨識器：DLB vs AD 四大核心特徵檢核與用藥提醒"
+    data-notes="接下來請大家動手試試這個互動辨識器！左邊列出五項家屬在家最常觀察到的長輩表現，前面四項是路易氏體失智的核心特徵：包括認知忽好忽壞、看到不存在的人或動物、半夜睡覺大喊揮拳、以及動作變慢手抖；第五項則是典型阿茲海默症常見的明顯近期健忘。您可以自由勾選長輩同時出現的症狀組合，右邊會立刻顯示目前的臨床傾向、建議與神經內科討論哪些檢查，還有最重要、攸關安全的用藥紅線提醒！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 臨床辨識與用藥紅線</span>
+      <h2 class="s-title">🎛️ 互動辨識器：路易氏體失智 vs. 阿茲海默症四大核心特徵檢核</h2>
+    </div>
+    <div class="s-main">
+      <div class="sim-wrap">
+        <div class="sim-panel">
+          <h3 style="font-size:15px; color:var(--navy);">請勾選長輩近期反覆出現的表現（可複選）：</h3>
+          <div class="feat-list">
+            <button class="f-btn active" data-key="fluct" onclick="toggleFeat(this)">
+              <div><strong>⚡ 波動性認知（時好時壞）</strong><span>白天時而清醒如常、時而眼神呆滯或嗜睡混亂</span></div>
+              <div class="f-check">✓</div>
+            </button>
+            <button class="f-btn active" data-key="vh" onclick="toggleFeat(this)">
+              <div><strong>👁️ 反覆生動視幻覺</strong><span>清楚說看到不存在的陌生人、小孩或小動物</span></div>
+              <div class="f-check">✓</div>
+            </button>
+            <button class="f-btn" data-key="rbd" onclick="toggleFeat(this)">
+              <div><strong>🌙 睡夢中大喊揮拳（RBD）</strong><span>半夜把夢演出來，可能打傷枕邊人或摔下床</span></div>
+              <div class="f-check"></div>
+            </button>
+            <button class="f-btn" data-key="park" onclick="toggleFeat(this)">
+              <div><strong>🚶 動作變慢、僵硬或手抖</strong><span>未服藥即出現小碎步、表情變少或肢體僵硬</span></div>
+              <div class="f-check"></div>
+            </button>
+            <button class="f-btn ad-feat active" data-key="mem" onclick="toggleFeat(this)">
+              <div><strong>🧠 早期即有明顯近期記憶衰退</strong><span>剛講過的事幾分鐘就忘、反覆問同一個問題</span></div>
+              <div class="f-check">✓</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="sim-out" id="simOut">
+          <div>
+            <div class="sim-badge" id="simBadge" style="background:#FEE2E2; color:#991B1B;">⚠️ 高度疑似 DLB，且須留意 AD 混合病理</div>
+            <h3 id="simHead" style="font-size:19px; color:var(--navy); margin-top:8px;">符合 ≥2 項 DLB 核心特徵，合併明顯記憶衰退</h3>
+          </div>
+          <div class="sim-grid">
+            <div class="sim-stat"><small>建議與神經內科討論之檢查</small><strong id="simTest">DAT SPECT 多巴胺掃描 ＋ 腦部 MRI；可討論血漿 p-tau217 評估是否合併 AD 病理</strong></div>
+            <div class="sim-stat"><small>預後與照護重點</small><strong id="simCare">視空間與生活功能可能退化較快，建議早期評估乙醯膽鹼酯酶抑制劑與居家防跌</strong></div>
+          </div>
+          <div class="banner coral" id="simWarn">
+            <span class="blabel">🚨 絕對用藥紅線（就醫務必告知醫師）：</span><br>
+            <span id="simWarnTxt">DLB 患者對<strong>傳統抗精神病藥物（如 Haloperidol 等）具嚴重敏感反應</strong>，誤用可能導致劇烈僵硬、意識急遽惡化甚至危及生命！遇到視幻覺請先回診神經內科調整，切勿自行求開強效鎮定藥。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>辨識邏輯依據：McKeith IG et al. <em>Neurology</em> (2017) DLB 共識準則；UpToDate Topic 5088 (2026)；Lorkiewicz SA et al. <em>Neurology</em> (2026)（僅供衛教參考，非正式診斷）</span>
+      <span class="pnum">08 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S09 FAMILY MYTHS & INTERACTIVE QUIZ ==================== -->
+  <section class="slide" data-title="家屬最常踩的 3 個雷區：互動快問快答"
+    data-notes="最後我們用三個神經內科門診最常遇到、家屬也最容易踩雷的問題來做快問快答！第一題：長輩一直說看到客廳有陌生人，家屬受不了想請診所開強效抗精神病藥壓下來，這樣安全嗎？第二題：如果抽血驗出 p-tau217 陽性，是不是就代表百分百是單純阿茲海默症、絕不是路易氏體失智？第三題：既然超過一半的路易氏體失智都合併類澱粉斑塊，那能不能直接自費打阿茲海默症的抗類澱粉新藥呢？點擊選項立刻看解析！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 迷思與雷區破解</span>
+      <h2 class="s-title">家屬最常踩的 3 個雷區：點擊選項，立刻掌握安全照護觀念！</h2>
+    </div>
+    <div class="s-main">
+      <div class="banner coral" style="padding:10px 18px;">
+        <span class="blabel">🛡️ 照護黃金心法：</span>面對長輩的視幻覺，<strong>不要硬跟長輩爭辯「那裡沒人」</strong>；先確認環境光線充足、移除易誤認的陰影或掛衣，並把幻覺時間與服藥清單記錄下來帶給神經內科醫師！
+      </div>
+      <div class="quiz-grid">
+        <div class="q-card">
+          <h4>Q1. 懷疑路易氏體失智的阿公一直看到「陌生人坐在客廳」，家屬想請診所開強效抗精神病藥壓下來，安全嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 非常安全，所有失智症的幻覺都可以直接用強效抗精神病藥</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 非常危險！DLB 對傳統抗精神病藥極度敏感，可能誘發嚴重僵硬與意識惡化</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 只要劑量減半就完全不會有副作用</button>
+          <div class="q-fb">✅ <strong>解析：</strong>「對抗精神病藥物嚴重敏感」是 DLB 的重要警示特徵！若幻覺未造成危險，優先用環境調整與非藥物安撫，必要時由神經科評估乙醯膽鹼酯酶抑制劑或極低劑量安全選項。</div>
+        </div>
+        <div class="q-card">
+          <h4>Q2. 長輩手抖、半夜揮拳又健忘，抽血 p-tau217 呈現陽性，這代表他「一定不是」路易氏體失智嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 對！p-tau217 陽性就代表 100% 是純阿茲海默症</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 錯！超過半數 DLB 合併 AD 混合病理，p-tau217 陽性反而預警退化可能更快</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 代表檢驗一定出錯，要重抽三次</button>
+          <div class="q-fb">✅ <strong>解析：</strong>Barba (2024) 與 Lorkiewicz (2026) 證實混合病理極為常見；在已具 DLB 特徵的患者身上驗出 p-tau217 陽性，代表合併 AD 病理，5 年失智風險達 63%，應更積極規劃照護。</div>
+        </div>
+        <div class="q-card">
+          <h4>Q3. 既然 DLB 患者腦中常合併類澱粉斑塊，目前建議直接打阿茲海默抗類澱粉單株抗體（如 Lecanemab）嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 是的，已經有大型試驗證實能治癒路易氏體失智</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">B. 可以，只要抽血陽性就能無風險施打</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">C. 目前尚無直接臨床試驗證據，且須考量腦血管類澱粉病變的腦水腫／出血風險</button>
+          <div class="q-fb">✅ <strong>解析：</strong>現有抗 Aβ 第三期試驗皆未依路易氏體共病分層報告療效，且 LBD 常合併腦血管類澱粉病變（CAA）增加 ARIA 風險，目前不建議自行外推使用，需待專門試驗驗證。</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>資料依據：UpToDate Topic 5088 (2026)；Lorkiewicz SA et al. <em>Neurology</em> (2026)；Barba L et al. <em>Brain</em> (2024)</span>
+      <span class="pnum">09 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S10 SUMMARY & REFERENCES ==================== -->
+  <section class="slide" data-title="總結與完整學術文獻出處"
+    data-notes="最後用四句話幫大家把今天整支衛教影片的重點打包帶走：第一，認出路易氏體失智的四大警訊——認知波動、生動視幻覺、睡夢揮拳 RBD 與巴金森動作變慢；第二，超過一半的路易氏體失智合併阿茲海默病理，A beta 斑塊會催化路易氏體擴散並讓失智提早報到；第三，史丹佛八年研究證實，抽血驗 p-tau217 能精準揪出退化快四點三倍的高風險混合病理族群；第四，牢記用藥紅線，切勿誤用傳統抗精神病藥，也別急著外推抗類澱粉新藥，請與神經內科醫師一起制定最安心的照護計畫！感謝您的收看！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">總結與出處</span>
+      <h2 class="s-title">4 句話帶走重點 ＆ 本簡報國際期刊原圖與文獻出處</h2>
+    </div>
+    <div class="s-main">
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;">
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>1. 認出 DLB 四大警訊</h3>
+          <p style="font-size:13.2px; line-height:1.45;">認知忽好忽壞、生動視幻覺、睡夢揮拳（RBD）、手抖僵硬，別全當成純阿茲海默。</p>
+        </div>
+        <div class="card navy" style="padding:12px 14px 12px 18px;">
+          <h3>2. 混合病理是常態</h3>
+          <p style="font-size:13.2px; line-height:1.45;">逾半數 DLB 合併 Aβ 斑塊，催化 α-突觸核蛋白蔓延並讓失智提早發生。</p>
+        </div>
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>3. 抽血提早分流風險</h3>
+          <p style="font-size:13.2px; line-height:1.45;">LBD 合併血漿 p-tau217 異常者退化快 4.3 倍、5 年失智風險 63%，宜提早照護規劃。</p>
+        </div>
+        <div class="card coral" style="padding:12px 14px 12px 18px;">
+          <h3>4. 守住用藥安全紅線</h3>
+          <p style="font-size:13.2px; line-height:1.45;">嚴防傳統抗精神病藥嚴重敏感反應；抗 Aβ 新藥於混合病理尚無直接試驗證據。</p>
+        </div>
+      </div>
+
+      <div style="flex:1; background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:16px 22px; overflow-y:auto;">
+        <h3 style="font-size:15.5px; color:var(--navy); margin-bottom:10px;">📚 本簡報使用之國際期刊原圖與文獻出處（Peer-Reviewed References）</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 26px; font-size:12.6px; line-height:1.48; color:var(--slate);">
+          <div><strong>1.</strong> Barba L, Abu-Rumeileh S, Barthel H, et al. Clinical and diagnostic implications of Alzheimer's disease copathology in Lewy body disease. <em>Brain</em>. 2024;147(10):3325–3343. DOI: <code>10.1093/brain/awae203</code> | PMID: 38991041（原圖：Fig. 2）</div>
+          <div><strong>4.</strong> Lorkiewicz SA, Abdelnour C, Bolen ML, Poston KL, et al. Plasma P-Tau217 as a Prognostic, Monitoring, and Risk-Stratification Biomarker of Clinical Progression in Lewy Body Disease. <em>Neurology</em>. 2026;107(11):e218686. DOI: <code>10.1212/WNL.0000000000218686</code> | PMID: 43013788（原圖：Fig. 2A–B, Fig. 3A–B）</div>
+          <div><strong>2.</strong> Bassil F, Brown HJ, Pattabhiraman S, Trojanowski JQ, Lee VM-Y, et al. Amyloid-Beta (Aβ) Plaques Promote Seeding and Spreading of Alpha-Synuclein and Tau in a Mouse Model of Lewy Body Disorders with Aβ Pathology. <em>Neuron</em>. 2020;105(2):260–275.e6. DOI: <code>10.1016/j.neuron.2019.10.010</code> | PMID: 31759806（原圖：Fig. 2K）</div>
+          <div><strong>5.</strong> McKeith IG, Boeve BF, Dickson DW, et al. Diagnosis and management of dementia with Lewy bodies: Fourth consensus report of the DLB Consortium. <em>Neurology</em>. 2017;89(1):88–100. DOI: <code>10.1212/WNL.0000000000004058</code>；UpToDate Topic 5088 v34.0 (2026)</div>
+          <div><strong>3.</strong> Yoo HS, Lee S, Chung SJ, Ye BS, et al. Dopaminergic Depletion, β-Amyloid Burden, and Cognition in Lewy Body Disease. <em>Annals of Neurology</em>. 2020;87(5):739–750. DOI: <code>10.1002/ana.25707</code> | PMID: 32078179（原圖：Fig. 4）</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>衛教聲明：本簡報為大眾醫學科普用途，實際診斷、抽血檢驗與用藥調整請務必諮詢神經內科或記憶門診專科醫師。</span>
+      <span class="pnum">10 / 10</span>
+    </div>
+  </section>
+
+</div>
+
+<div class="notes-drawer" id="notesDrawer">
+  <h5>🎙️ 講者備忘稿（按 N 關閉）</h5>
+  <p id="notesText"></p>
+</div>
+
+<div class="controls">
+  <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">🏠 總目錄</a>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" onclick="prevSlide()">← 上一頁</button>
+  <span id="slideCounter" style="font-weight:700; min-width:56px; text-align:center;">01 / 10</span>
+  <button class="ctrl-btn" onclick="nextSlide()">下一頁 →</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnAudio" onclick="toggleAudio()">🔊 播放語音 (P)</button>
+  <button class="ctrl-btn" id="btnAuto" onclick="toggleAutoPlay()">🔁 自動連播：關</button>
+  <button class="ctrl-btn" id="btnSpeed" onclick="cycleSpeed()">1.0x</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnGrid" onclick="toggleGrid()">📑 目錄 (G)</button>
+  <button class="ctrl-btn" id="btnNotes" onclick="toggleNotes()">🎙️ 講稿 (N)</button>
+  <button class="ctrl-btn" onclick="window.print()">🖨️ PDF</button>
+</div>
+<audio id="slideAudio" preload="metadata"></audio>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt="">
+  <div class="lightbox-cap" id="lbCap"></div>
+</div>
+
+<div class="grid-modal" id="gridModal" onclick="if(event.target===this) toggleGrid()">
+  <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; color:#FFF;">
+    <h2 style="font-size:22px;">📑 投影片總覽（點擊跳轉）</h2>
+    <button class="ctrl-btn" onclick="toggleGrid()">✕ 關閉 (Esc)</button>
+  </div>
+  <div class="grid-list" id="gridList"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const audioEl = document.getElementById('slideAudio');
+  let cur = 0, autoPlay = false, speedIdx = 0;
+  const speeds = [1.0, 1.15, 1.25, 0.9];
+
+  if (new URLSearchParams(location.search).get('video') === '1') {
+    document.body.classList.add('video-mode');
+  }
+
+  function updateAudioBtn(playing) {
+    const btn = document.getElementById('btnAudio');
+    btn.textContent = playing ? '⏸ 暫停語音 (P)' : '🔊 播放語音 (P)';
+    btn.classList.toggle('active', playing);
+  }
+  function loadSlideAudio(idx, shouldPlay = false) {
+    // web-only edition (audio disabled)
+    audioEl.playbackRate = speeds[speedIdx];
+    if (shouldPlay) audioEl.play().then(() => updateAudioBtn(true)).catch(() => updateAudioBtn(false));
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAudio() {
+    if (audioEl.paused) audioEl.play().then(() => updateAudioBtn(true)).catch(() => {});
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAutoPlay() {
+    autoPlay = !autoPlay;
+    const btn = document.getElementById('btnAuto');
+    btn.textContent = autoPlay ? '🔁 自動連播：開' : '🔁 自動連播：關';
+    btn.classList.toggle('active', autoPlay);
+    if (autoPlay && audioEl.paused) toggleAudio();
+  }
+  function cycleSpeed() {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    audioEl.playbackRate = speeds[speedIdx];
+    document.getElementById('btnSpeed').textContent = `${speeds[speedIdx].toFixed(2).replace(/0$/, '')}x`;
+  }
+  audioEl.addEventListener('ended', () => {
+    updateAudioBtn(false);
+    if (autoPlay && cur < slides.length - 1) setTimeout(() => renderSlide(cur + 1, true), 500);
+  });
+
+  function renderSlide(idx, playVoice = false) {
+    cur = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    document.getElementById('slideCounter').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    document.getElementById('progressFill').style.width = `${((cur + 1) / slides.length) * 100}%`;
+    document.getElementById('notesText').textContent = slides[cur].dataset.notes || '';
+    loadSlideAudio(cur, playVoice || autoPlay);
+    buildGrid();
+  }
+  function nextSlide() { renderSlide(cur + 1); }
+  function prevSlide() { renderSlide(cur - 1); }
+  function goSlide(i) { renderSlide(i); document.getElementById('gridModal').classList.remove('open'); }
+  function toggleNotes() {
+    const d = document.getElementById('notesDrawer');
+    d.classList.toggle('open');
+    document.getElementById('btnNotes').classList.toggle('active', d.classList.contains('open'));
+  }
+  function toggleGrid() { document.getElementById('gridModal').classList.toggle('open'); }
+  function buildGrid() {
+    document.getElementById('gridList').innerHTML = slides.map((s, i) => `
+      <div class="grid-item ${i === cur ? 'cur' : ''}" onclick="goSlide(${i})">
+        <div class="gnum">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+        <div class="gtitle">${s.dataset.title || ''}</div>
+      </div>`).join('');
+  }
+  function openLightbox(wrap) {
+    document.getElementById('lbImg').src = wrap.querySelector('img').src;
+    const cap = wrap.parentElement.querySelector('.fig-cap');
+    document.getElementById('lbCap').textContent = cap ? cap.textContent : '';
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+  // Interactive DLB vs AD Symptom Identifier (Slide 8)
+  function toggleFeat(btn) {
+    btn.classList.toggle('active');
+    btn.querySelector('.f-check').textContent = btn.classList.contains('active') ? '✓' : '';
+    updateIdentifier();
+  }
+  function updateIdentifier() {
+    const active = new Set(Array.from(document.querySelectorAll('.f-btn.active')).map(b => b.dataset.key));
+    const dlbKeys = ['fluct', 'vh', 'rbd', 'park'];
+    const dlbCount = dlbKeys.filter(k => active.has(k)).length;
+    const hasMem = active.has('mem');
+
+    const out = document.getElementById('simOut');
+    const badge = document.getElementById('simBadge');
+    const head = document.getElementById('simHead');
+    const test = document.getElementById('simTest');
+    const care = document.getElementById('simCare');
+    const warn = document.getElementById('simWarn');
+    const warnTxt = document.getElementById('simWarnTxt');
+
+    if (dlbCount === 0 && !hasMem) {
+      out.style.borderColor = '#64748B';
+      badge.style.background = '#E2E8F0'; badge.style.color = '#334155';
+      badge.textContent = '📋 尚未勾選症狀';
+      head.textContent = '請於左側勾選長輩日常觀察到的表現';
+      test.textContent = '若有主觀健忘或睡眠困擾，建議記錄發生頻率並於常規門診討論。';
+      care.textContent = '保持規律運動、充足睡眠、三高控制與社交互動是最好的護腦基礎。';
+      warn.className = 'banner';
+      warnTxt.innerHTML = '勾選左側任一核心症狀，即可查看對應的檢查建議與安全用藥提醒。';
+    } else if (dlbCount === 0 && hasMem) {
+      out.style.borderColor = '#1B365D';
+      badge.style.background = '#DBEAFE'; badge.style.color = '#1E3A8A';
+      badge.textContent = '🧠 偏向典型阿茲海默症（AD）表現';
+      head.textContent = '以近期記憶衰退為主軸，未見明確 DLB 核心特徵';
+      test.textContent = '建議安排認知評估、腦部 MRI、抽血排除可逆因素（甲狀腺／B12），必要時討論血漿 p-tau217。';
+      care.textContent = '仍須持續追蹤是否出現夜間說夢話揮拳或輕微視幻覺（約 20–50% AD 合併路易氏體共病）。';
+      warn.className = 'banner';
+      warnTxt.innerHTML = '若確認為純 AD 早期且無顯著共病，可與神經內科醫師討論標準治療或新一代抗類澱粉標靶藥物評估。';
+    } else if (dlbCount === 1) {
+      out.style.borderColor = '#D97706';
+      badge.style.background = '#FEF3C7'; badge.style.color = '#92400E';
+      badge.textContent = hasMem ? '🟡 疑似可能 DLB 或 AD 合併路易氏體共病' : '🟡 符合 1 項 DLB 核心特徵（Possible DLB 警戒）';
+      head.textContent = hasMem ? '記憶障礙合併 1 項路易氏體線索，建議進一步客觀檢查' : '單一核心特徵不足以單獨確診，但需積極追蹤與檢驗';
+      test.textContent = active.has('rbd')
+        ? '建議安排多項睡眠檢查（PSG，對路易氏體特異度達 98%）或 DAT SPECT 多巴胺掃描。'
+        : '建議安排 DAT SPECT 多巴胺轉運體掃描、腦部 MRI；若合併記憶衰退可評估血漿 p-tau217。';
+      care.textContent = '記錄症狀波動時間與發作情境，回診時提供醫師完整時間軸，能大幅提升診斷準確度。';
+      warn.className = 'banner amber';
+      warnTxt.innerHTML = '在尚未排除路易氏體失智前，<strong>應謹慎避免使用傳統抗精神病藥物</strong>，並留意長輩夜間起身防跌安全。';
+    } else {
+      out.style.borderColor = '#C2410C';
+      badge.style.background = '#FEE2E2'; badge.style.color = '#991B1B';
+      badge.textContent = hasMem
+        ? `⚠️ 高度疑似 DLB（${dlbCount} 項核心特徵）＋ 留意 AD 混合病理`
+        : `⚠️ 高度疑似路易氏體失智症（Probable DLB，${dlbCount} 項核心特徵）`;
+      head.textContent = hasMem
+        ? '符合 ≥2 項 DLB 核心特徵且合併記憶衰退，屬於混合病理高警戒族群'
+        : '已符合國際共識「高度可能路易氏體失智」之核心臨床表現';
+      test.textContent = hasMem
+        ? '建議安排 DAT SPECT 多巴胺掃描 ＋ 腦部 MRI；可與醫師討論血漿 p-tau217（LBD 專屬切點）評估共病與預後。'
+        : '建議安排神經內科完整評估、腦部 MRI 與 DAT SPECT（或 PSG 睡眠檢查）確立診斷。';
+      care.textContent = hasMem
+        ? '混合病理組視空間與生活功能退化較快，建議早期評估乙醯膽鹼酯酶抑制劑、認知復健與居家防跌。'
+        : '優先改善睡眠安全、防跌倒與環境光線；與神經內科討論合適的認知與動作症狀支持治療。';
+      warn.className = 'banner coral';
+      warnTxt.innerHTML = 'DLB 患者對<strong>傳統抗精神病藥物（如 Haloperidol 等）具嚴重敏感反應</strong>，誤用可能導致劇烈僵硬、意識急遽惡化甚至危及生命！遇到視幻覺請先回診神經內科，切勿自行求開強效鎮定藥。';
+    }
+  }
+  updateIdentifier();
+
+  function answerQuiz(btn, isCorrect) {
+    const card = btn.closest('.q-card');
+    card.querySelectorAll('.q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    card.querySelector('.q-fb').classList.add('show');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeLightbox(); document.getElementById('gridModal').classList.remove('open'); return; }
+    if (document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key === 'Home') renderSlide(0);
+    else if (e.key === 'End') renderSlide(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'g' || e.key === 'G') toggleGrid();
+    else if (e.key === 'p' || e.key === 'P') toggleAudio();
+  });
+
+  const initHash = Number((location.hash.match(/slide=(\d+)/) || [])[1]);
+  renderSlide(initHash ? initHash - 1 : 0);
+</script>
+</body>
+</html>

@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不健忘也可能是失智？認識非典型阿茲海默、年輕型（EOAD）與高齡 LATE｜互動式大眾衛教簡報</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --teal: #0F766E;
+    --teal-soft: #E6F4F1;
+    --coral: #C2410C;
+    --coral-soft: #FFF1EB;
+    --amber-soft: #FEF3C7;
+    --ivory: #F8FAFC;
+    --surface: #FFFFFF;
+    --ink: #1E293B;
+    --slate: #475569;
+    --muted: #64748B;
+    --border: #CBD5E1;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; width: 100%;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    background: #0F172A; color: var(--ink); overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: rgba(255,255,255,0.12); z-index: 100; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #14B8A6, #38BDF8); width: 10%; transition: width 0.35s ease; }
+
+  .deck-stage { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px 20px 68px 20px; }
+  .slide {
+    display: none; width: min(1320px, 100%); height: min(760px, 100%);
+    background: var(--ivory); border-radius: 18px;
+    box-shadow: 0 12px 36px rgba(15,23,42,0.18);
+    overflow: hidden; flex-direction: column; position: relative;
+  }
+  .slide.active { display: flex; }
+
+  /* Cover */
+  .slide.cover { background: linear-gradient(135deg, #102440 0%, #1B365D 60%, #115E59 100%); color: #FFF; flex-direction: row; }
+  .cover-s1 { width: 22px; background: #14B8A6; flex-shrink: 0; }
+  .cover-s2 { width: 7px; background: #F97316; flex-shrink: 0; }
+  .cover-body { flex: 1; padding: 50px 60px 38px 54px; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-kicker { color: #5EEAD4; font-size: 16px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 12px; }
+  .cover-title { font-size: clamp(28px, 3.1vw, 43px); font-weight: 800; line-height: 1.24; margin-bottom: 16px; }
+  .cover-sub { color: #E2E8F0; font-size: 16.5px; line-height: 1.55; max-width: 980px; }
+  .cover-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0; }
+  .cover-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(94,234,212,0.35); border-radius: 12px; padding: 18px; cursor: pointer; transition: all 0.2s; }
+  .cover-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.15); }
+  .cover-card h4 { color: #5EEAD4; font-size: 16px; margin-bottom: 8px; }
+  .cover-card p { color: #F1F5F9; font-size: 13.5px; line-height: 1.45; }
+  .cover-meta { display: flex; justify-content: space-between; color: #94A3B8; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 14px; }
+
+  /* Standard slide */
+  .s-topbar { height: 6px; background: var(--navy); flex-shrink: 0; }
+  .s-header { display: flex; align-items: center; gap: 16px; padding: 15px 36px 12px 36px; border-bottom: 1.5px solid var(--border); background: var(--surface); flex-shrink: 0; }
+  .badge { background: var(--teal); color: #FFF; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+  .badge.coral { background: var(--coral); }
+  .badge.navy { background: var(--navy); }
+  .s-title { font-size: clamp(19px, 1.85vw, 24.5px); font-weight: 800; color: var(--navy); }
+  .s-main { flex: 1; padding: 16px 36px 14px 36px; display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow-y: auto; }
+  .row { display: flex; gap: 18px; flex: 1; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+
+  .fig-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 10px 14px 8px 14px; display: flex; flex-direction: column; min-height: 0; position: relative; }
+  .fig-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: zoom-in; position: relative; }
+  .fig-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.2s; }
+  .fig-wrap:hover img { transform: scale(1.015); }
+  .zoom-pill { position: absolute; top: 8px; right: 8px; background: rgba(15,23,42,0.72); color: #FFF; font-size: 11.5px; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+  .fig-cap { font-size: 12.2px; color: var(--slate); text-align: center; margin-top: 6px; line-height: 1.35; }
+
+  .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px 18px 14px 22px; position: relative; display: flex; flex-direction: column; justify-content: center; }
+  .card::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 6px; border-radius: 0 4px 4px 0; background: var(--teal); }
+  .card.coral::before { background: var(--coral); }
+  .card.navy::before { background: var(--navy); }
+  .card h3 { font-size: 16px; font-weight: 800; color: var(--teal); margin-bottom: 8px; }
+  .card.coral h3 { color: var(--coral); }
+  .card.navy h3 { color: var(--navy); }
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .bullets li { font-size: 13.8px; line-height: 1.45; color: var(--ink); }
+  .bullets li strong { color: var(--navy); }
+
+  .banner { border-radius: var(--radius); padding: 11px 16px; border: 1.5px solid var(--teal); background: var(--teal-soft); font-size: 13.6px; line-height: 1.45; }
+  .banner.coral { border-color: var(--coral); background: var(--coral-soft); }
+  .banner.amber { border-color: #D97706; background: var(--amber-soft); }
+  .banner .blabel { font-weight: 800; color: var(--teal); }
+  .banner.coral .blabel { color: var(--coral); }
+  .banner.amber .blabel { color: #B45309; }
+
+  table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+  th { background: var(--navy); color: #FFF; font-size: 13px; font-weight: 700; padding: 9px 11px; text-align: left; }
+  td { font-size: 12.8px; line-height: 1.4; padding: 8px 11px; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+  td:first-child { font-weight: 700; color: var(--navy); }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  /* Interactive Symptom-Onset Identifier (Slide 8) */
+  .sim-wrap { display: grid; grid-template-columns: 1.05fr 1.3fr; gap: 18px; flex: 1; min-height: 0; }
+  .sim-panel { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .sym-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .s-btn { border: 2px solid var(--border); background: #F8FAFC; border-radius: 12px; padding: 10px 12px; cursor: pointer; font-family: inherit; text-align: left; transition: all 0.15s; }
+  .s-btn strong { display: block; font-size: 14px; color: var(--navy); margin-bottom: 3px; }
+  .s-btn span { font-size: 12px; color: var(--slate); line-height: 1.35; display: block; }
+  .s-btn:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .s-btn.active { border-color: var(--teal); background: #CCFBF1; }
+  .age-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .a-btn { border: 1.5px solid var(--border); background: #F8FAFC; border-radius: 10px; padding: 9px 6px; font-size: 13.5px; font-weight: 700; color: var(--navy); cursor: pointer; font-family: inherit; }
+  .a-btn.active { border-color: var(--navy); background: var(--navy); color: #FFF; }
+  .sim-out { background: var(--surface); border: 2px solid var(--teal); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .sim-badge { display: inline-block; padding: 6px 15px; border-radius: 999px; font-size: 14px; font-weight: 800; width: fit-content; }
+  .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sim-stat { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; }
+  .sim-stat small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; font-weight: 700; }
+  .sim-stat strong { font-size: 14px; color: var(--navy); line-height: 1.4; display: block; }
+
+  /* Quiz (Slide 9) */
+  .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; }
+  .q-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .q-card h4 { font-size: 14px; color: var(--navy); line-height: 1.4; }
+  .q-opt { text-align: left; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 8px 10px; font-size: 12.8px; cursor: pointer; font-family: inherit; color: var(--ink); transition: all 0.15s; line-height: 1.35; }
+  .q-opt:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .q-opt.correct { border-color: #059669; background: #D1FAE5; color: #065F46; font-weight: 700; }
+  .q-opt.wrong { border-color: #DC2626; background: #FEE2E2; color: #991B1B; }
+  .q-fb { font-size: 12.4px; line-height: 1.42; color: var(--slate); display: none; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .q-fb.show { display: block; }
+
+  .s-footer { height: 40px; padding: 0 36px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--muted); background: var(--surface); flex-shrink: 0; }
+  .pnum { font-weight: 800; color: var(--navy); font-size: 12.5px; }
+
+  .controls { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.92); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 6px 14px; display: flex; align-items: center; gap: 8px; z-index: 120; color: #F8FAFC; font-size: 13px; }
+  .ctrl-btn { background: rgba(255,255,255,0.1); color: #FFF; border: none; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .ctrl-btn:hover { background: rgba(20,184,166,0.55); }
+  .ctrl-btn.active { background: var(--teal); }
+  .ctrl-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.2); }
+
+  .notes-drawer { position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); width: min(1000px, 92vw); max-height: 210px; overflow-y: auto; background: rgba(15,23,42,0.96); color: #F1F5F9; border: 1px solid rgba(94,234,212,0.45); border-radius: 14px; padding: 16px 22px; z-index: 115; display: none; }
+  .notes-drawer.open { display: block; }
+  .notes-drawer h5 { color: #5EEAD4; font-size: 13px; margin-bottom: 6px; }
+  .notes-drawer p { font-size: 14.5px; line-height: 1.6; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(15,23,42,0.92); z-index: 200; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 28px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 82vh; background: #FFF; border-radius: 12px; padding: 10px; }
+  .lightbox-cap { color: #E2E8F0; font-size: 14px; margin-top: 12px; text-align: center; max-width: 960px; }
+
+  .grid-modal { position: fixed; inset: 0; background: rgba(15,23,42,0.94); z-index: 180; display: none; padding: 40px; overflow-y: auto; }
+  .grid-modal.open { display: block; }
+  .grid-list { max-width: 1100px; margin: 20px auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .grid-item { background: #1E293B; border: 1.5px solid #334155; border-radius: 12px; padding: 16px; color: #F8FAFC; cursor: pointer; }
+  .grid-item:hover, .grid-item.cur { border-color: #14B8A6; background: #134E4A; }
+  .grid-item .gnum { color: #5EEAD4; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .grid-item .gtitle { font-size: 15px; font-weight: 700; }
+
+  /* Video capture mode (?video=1) */
+  body.video-mode { background: var(--ivory); }
+  body.video-mode .progress-track, body.video-mode .controls, body.video-mode .notes-drawer, body.video-mode .zoom-pill { display: none !important; }
+  body.video-mode .deck-stage { padding: 0; width: 100vw; height: 100vh; }
+  body.video-mode .slide { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+
+  @media print {
+    body { background: #FFF; overflow: visible; }
+    .progress-track, .controls, .notes-drawer, .lightbox, .grid-modal, .zoom-pill { display: none !important; }
+    .deck-stage { display: block; padding: 0; height: auto; }
+    .slide { display: flex !important; width: 100%; height: 100vh; page-break-after: always; box-shadow: none; border-radius: 0; }
+  }
+
+  #btnAudio, #btnAuto, #btnSpeed, .ctrl-audio-sep { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="deck-stage">
+
+  <!-- ==================== S01 COVER ==================== -->
+  <section class="slide cover active" data-title="封面：不健忘也可能是失智？"
+    data-notes="大家好！一般人一聽到失智症或阿茲海默症，腦中浮現的畫面往往是八十歲長輩忘東忘西。但其實失智症的樣貌遠比大家想像的多元！有些人記憶力還不錯，卻先出現看不清距離、找不到字、算錯帳；有些人在六十歲以前就發病，稱為年輕型失智 EOAD；還有許多八十歲以上非常健忘的長輩，大腦裡根本沒有阿茲海默斑塊，而是另一種進展更溫和的腦病變，叫做 LATE！今天我們用十分鐘，搭配二零二六年最新國際頂尖期刊的真實原圖，帶民眾與家屬一次搞懂這三種關鍵失智亞型！">
+    <div class="cover-s1"></div>
+    <div class="cover-s2"></div>
+    <div class="cover-body">
+      <div>
+        <div class="cover-kicker">大眾醫學衛教｜打破「失智＝只會忘東忘西」的迷思</div>
+        <h1 class="cover-title">不健忘也可能是失智？<br>認識非典型阿茲海默、年輕型（EOAD）與高齡 LATE</h1>
+        <p class="cover-sub">
+          看錯台階、話到嘴邊說不出、理財出錯，也可能是阿茲海默症！相反地，80 歲很健忘，卻未必都是阿茲海默。<br>
+          透過 2026 年 <em>Neurology</em> 與 <em>Alzheimer's &amp; Dementia</em> 期刊真實原圖、互動「症狀起點辨識器」與迷思快問快答，幫助您少走冤枉路。
+        </p>
+      </div>
+      <div class="cover-grid">
+        <div class="cover-card" onclick="goSlide(1)">
+          <h4>01 四大非典型 AD</h4>
+          <p>視覺空間、語言、執行功能先退化，為何常被 MMSE 誤判？</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(2)">
+          <h4>02 年輕型失智 EOAD</h4>
+          <p>65 歲前發病看哪裡？為何 MRI 不能只看海馬迴？</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(4)">
+          <h4>03 高齡 LATE 腦病變</h4>
+          <p>TDP-43 引起的「溫和版健忘」，為何不可誤用 AD 新藥？</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(7)">
+          <h4>04 症狀辨識與迷思</h4>
+          <p>互動症狀起點辨識器、量表盲點與 3 題門診快問快答</p>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>📚 本簡報所有大腦影像與數據圖皆取材自 2026 年國際同行審查期刊原圖（零合成圖），每頁附完整出處與 DOI</span>
+        <span>🔊 鍵盤 ← → 換頁 ｜ 點擊圖片可放大</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S02 ATYPICAL AD & MMSE TRAP ==================== -->
+  <section class="slide" data-title="四大非典型阿茲海默與 MMSE 門檻陷阱"
+    data-notes="首先打破第一個迷思：阿茲海默症不一定從健忘開始！請看這張表格，當阿茲海默病理早期侵犯的不是海馬迴，而是視覺、語言或執行腦區時，就會出現四大非典型表現。像後皮質萎縮 PCA，病人最早是看錯台階、讀書跳行，常白跑眼科換了好幾副眼鏡；語言型 lvPPA 則是話到嘴邊說不出來；執行型 dAD 則是理財、多工崩解。更令人震驚的是，二零二六年神經學期刊報導，梅約醫學中心分析一百八十四位確診的非典型患者，發現高達七成到八成五被現行抗類澱粉新藥排除，最大原因竟是傳統 MMSE 量表偏誤！病程明明還在早期，卻因為畫圖或語言扣分太多，被誤當成晚期失智。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">01 非典型阿茲海默</span>
+      <h2 class="s-title">不只健忘！看懂 4 種「非典型阿茲海默」與 MMSE 量表陷阱</h2>
+    </div>
+    <div class="s-main">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:21%;">非典型 AD 亞型</th>
+            <th style="width:33%;">最早出現的生活警訊（記憶力早期常還不錯）</th>
+            <th style="width:22%;">最常「繞遠路」誤診方向</th>
+            <th style="width:24%;">主要受損大腦區域</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>後皮質萎縮症<br><span style="color:var(--teal); font-size:12px;">PCA（最常見，約佔 53%）</span></td>
+            <td>看錯距離與台階、停車常擦撞、讀書跳行、穿衣分不清左右袖</td>
+            <td>反覆看眼科、配眼鏡、以為白內障或老花眼</td>
+            <td>頂枕葉視覺空間皮質</td>
+          </tr>
+          <tr>
+            <td>詞彙缺乏型失語症<br><span style="color:var(--teal); font-size:12px;">lvPPA（約佔 23%）</span></td>
+            <td>說話常停頓找字、話到嘴邊說不出、覆述長句子困難</td>
+            <td>以為單純緊張、壓力大或輕微中風</td>
+            <td>左側顳頂葉語言區</td>
+          </tr>
+          <tr>
+            <td>執行功能障礙型<br><span style="color:var(--teal); font-size:12px;">dAD（約佔 20%）</span></td>
+            <td>原本精明卻頻頻算錯帳、工作規劃與多工處理突然崩解</td>
+            <td>誤診為職場過勞、憂鬱症或焦慮症</td>
+            <td>前額頂葉執行控制網絡</td>
+          </tr>
+          <tr>
+            <td>皮質基底核症候群<br><span style="color:var(--teal); font-size:12px;">CBS-AD（約佔 4%）</span></td>
+            <td>單側手腳僵硬笨拙、不會使用日常工具（如扣鈕扣、拿筷子）</td>
+            <td>誤以為巴金森氏症或五十肩／關節退化</td>
+            <td>額頂葉運動與感覺統合區</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="row" style="flex: 0.9;">
+        <div class="card coral" style="flex: 1.35;">
+          <h3>⚠️ 2026 年 <em>Neurology</em> 重磅警訊：70%–85% 非典型 AD 遭新藥門檻排除！</h3>
+          <ul class="bullets">
+            <li>● <strong>Mayo Clinic 184 例實證（Shir et al. / Prodan 2026）：</strong>經生物標誌確診為非典型 AD 的患者，套用 Lecanemab／Donanemab 條件後，高達 <strong>70%–85% 不合格</strong>。</li>
+            <li>● <strong>頭號元兇不是晚期失智，而是「MMSE 量表偏誤」（佔 50%–67%）：</strong>遠高於 MRI 血管異常（22%–27%）與真實失智嚴重度（19%–23%）。</li>
+          </ul>
+        </div>
+        <div class="banner amber" style="flex: 0.95; display:flex; flex-direction:column; justify-content:center;">
+          <div class="blabel">💡 給家屬的關鍵提醒</div>
+          <p style="margin-top:6px;">MMSE 考大量「畫圖、讀寫、計算」，PCA 與 lvPPA 患者明明還在早期，卻因局部功能障礙分數暴跌。<strong>切勿單憑一次 MMSE 低分，就放棄早期評估與治療討論！</strong></p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Prodan CI &amp; Yabluchanskiy A. <em>Neurology</em> (2026) 107:e218533 | DOI: 10.1212/WNL.0000000000218533（評析 Shir et al. Mayo Clinic n=184 世代）</span>
+      <span class="pnum">02 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S03 EOAD SIGNATURE BRAIN MAP ==================== -->
+  <section class="slide" data-title="年輕型失智（EOAD）：受損大腦區域大不同"
+    data-notes="接下來談談六十五歲以前發病的「年輕型阿茲海默症」，醫學簡稱 EOAD。請看左邊這張二零二六年發表在《神經學》期刊的美國多中心 LEADS 研究原圖！彩色標示出的這八個腦區，就是年輕型阿茲海默症專屬的萎縮指紋，叫做 EOAD-signature。大家仔細看，它主要集中在頭頂的頂葉、後內側的楔前葉、外側顳葉以及前額葉，這些區域掌管空間計算、語言找字和工作規劃，也就是所謂的前額頂葉控制網絡！這就解釋了為什麼五、六十歲就發病的患者，常在工作多工、理財或開車導航上先出狀況，而且往往不是單純忘記昨天吃什麼！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">02 年輕型失智（EOAD）</span>
+      <h2 class="s-title">65 歲前發病的年輕型（EOAD）：大腦受損地圖跟長輩不一樣！</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.15;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/paranhos2026_fig1_eoad_signature.png" alt="Paranhos 2026 Fig 1 EOAD signature">
+          </div>
+          <div class="fig-cap">原圖：LEADS 世代定義之「EOAD-signature」8 大雙側皮層萎縮指紋（集中在頂葉、楔前葉、外側顳葉與額葉，而非海馬迴）</div>
+        </div>
+        <div class="col" style="flex: 1.05;">
+          <div class="card navy">
+            <h3>什麼是散發性年輕型失智（EOAD）？</h3>
+            <ul class="bullets">
+              <li>● <strong>發病年齡：</strong><strong>65 歲以前</strong>（多落在 40–64 歲職場黃金期），多數為「散發性」，<strong>不一定是家族遺傳</strong>。</li>
+              <li>● <strong>進展較快且多樣：</strong>平均退化速度比 65 歲後晚發型快，且常伴隨執行功能、視覺空間或語言受損。</li>
+            </ul>
+          </div>
+          <table>
+            <thead><tr><th>EOAD 專屬受損腦區</th><th>掌管的日常能力</th><th>家人最早觀察到的變化</th></tr></thead>
+            <tbody>
+              <tr><td>頂葉 ＆ 楔前葉</td><td>空間定向、計算、整合</td><td>開車迷路、計算出錯、動作不協調</td></tr>
+              <tr><td>外側顳葉皮層</td><td>語意記憶、詞彙提取</td><td>找字困難、命名卡頓、對話接不上</td></tr>
+              <tr><td>中／上額葉（FPCN）</td><td>工作記憶、計畫與多工</td><td>理財與工作排程混亂、分心難決策</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Paranhos T et al. (LEADS Consortium). <em>Neurology</em> (2026) 107:e218519, Fig. 1 | DOI: 10.1212/WNL.0000000000218519</span>
+      <span class="pnum">03 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S04 EOAD MRI ATROPHY & PROGNOSIS ==================== -->
+  <section class="slide" data-title="早發型 MRI 別只看海馬迴：皮層變薄預測 2 年轉化"
+    data-notes="許多家屬帶五十幾歲的家人照完腦部核磁共振 MRI，聽到報告說「海馬迴沒有萎縮」，就鬆了一口氣以為沒事。但這可能是早發型失智最大的影像盲區！請看左上方原圖，早發型輕度認知障礙患者真正明顯變薄 0.2 到 0.45 毫米的，是藍色的頂葉與外側顳葉皮層。再看右邊這張存活曲線圖：追蹤一百三十位早發型輕度認知障礙患者，約兩年內有六成五轉化為失智症。研究證實，傳統「海馬迴體積」根本無法顯著預測轉化；真正能精準預測的，是「EOAD 特異皮層厚度」——皮層比平均薄一個標準差的虛線組，兩年左右就快速跨入失智；皮層較厚的灰色虛線組，則能維持更久的獨立生活！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">02 年輕型失智（EOAD）</span>
+      <h2 class="s-title">早發型 MRI「海馬迴正常」別鬆懈！頂顳葉皮層厚度最能預測 2 年預後</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="col" style="flex: 1.2;">
+          <div class="fig-card" style="flex: 1.15;">
+            <div class="fig-wrap" onclick="openLightbox(this)">
+              <span class="zoom-pill">🔍 點擊放大原圖</span>
+              <img src="assets/figures/paranhos2026_fig2_atrophy_topography.png" alt="Paranhos 2026 Fig 2">
+            </div>
+            <div class="fig-cap">原圖（Fig. 2）：EOAD-MCI 患者大腦真正變薄 0.2–0.45 mm 的藍區在頂葉、楔前葉與外側顳葉</div>
+          </div>
+          <div class="card coral" style="flex: 0.9;">
+            <h3>LEADS 130 位早發型 MCI 追蹤實證（平均追蹤約 2 年）</h3>
+            <ul class="bullets">
+              <li>● <strong>海馬迴體積失去預測力：</strong>傳統晚發型最看重的海馬迴體積，在早發型中<strong>未達統計顯著（p = 0.073）</strong>！</li>
+              <li>● <strong>EOAD-signature 預測力奪冠：</strong>皮層每多薄 1 SD，轉化失智風險增 <strong>24%（HR = 1.24, p &lt; 0.0026）</strong>，且在臨床量表 CDR-SB 之外提供獨立預後資訊。</li>
+              <li>● <strong>越年輕發病進展越快：</strong>發病年齡較輕與較快惡化相關（HR = 0.92），提早規劃職場交接與治療最關鍵。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="fig-card" style="flex: 0.9;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/paranhos2026_fig3_survival_curves.png" alt="Paranhos 2026 Fig 3">
+          </div>
+          <div class="fig-cap">原圖（Fig. 3）：EOAD-MCI 轉化為失智比例曲線——頂部黑虛線（皮層較薄 1 SD）約 2 年內快速惡化；下方灰虛線（皮層較厚 1 SD）進展明顯較慢</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Paranhos T et al. (LEADS Consortium). <em>Neurology</em> (2026) 107:e218519, Fig. 2–3 &amp; Table 3 | DOI: 10.1212/WNL.0000000000218519</span>
+      <span class="pnum">04 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S05 WHAT IS LATE (TDP-43) ==================== -->
+  <section class="slide" data-title="高齡很健忘卻不是 AD？認識 LATE（TDP-43）"
+    data-notes="接著我們把鏡頭轉向另一個極端：高齡七十五到八十歲以上的長輩！如果家裡八十歲阿公非常健忘，腦部核磁共振也顯示海馬迴萎縮得很厲害，這就一定是阿茲海默症嗎？答案是「不一定」！請看二零二六年發表在《阿茲海默症與失智症》期刊的 ADNI 研究篩選圖：研究團隊從兩千四百多位受試者中，利用正子掃描把「沒有類澱粉蛋白、也沒有 Tau 蛋白」的族群篩出來，發現其中有一群明顯失憶、海馬迴嚴重萎縮的長輩，他們得的其實叫做「LATE」，中文是邊緣系統主導年齡相關 TDP-43 腦病變！致病蛋白是 TDP-43，而不是阿茲海默蛋白！這在抗類澱粉新藥時代超級重要——如果沒驗 A beta 就把 LATE 當成阿茲海默症打新藥，不只完全無效，還會讓長輩白白承受腦水腫和腦出血風險！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">03 高齡 LATE 腦病變</span>
+      <h2 class="s-title">80 歲很健忘＋海馬迴萎縮，卻不是阿茲海默？認識「高齡 LATE」</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="flex: 1.65;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/moss2026_fig1_cohort_flow.png" alt="Moss 2026 Fig 1 Cohort Flow">
+        </div>
+        <div class="fig-cap">原圖：ADNI（n = 2,431）活體生物標誌分層——從「Aβ 陰性、Tau 陰性（A−/T−）」且海馬迴顯著萎縮的失憶長者中精準識別「極期 LATE（Probable LATE）」</div>
+      </div>
+      <div class="row" style="flex: 0.65;">
+        <div class="card" style="flex: 1.35;">
+          <h3>認識高齡 LATE 的 3 大核心特徵（Wolk 2025／Moss 2026）</h3>
+          <ul class="bullets">
+            <li>● <strong>主角不是 Aβ，而是 TDP-43 蛋白：</strong>好發於高齡長輩（本研究平均 <strong>79.0 歲</strong>），異常堆積在內側顳葉與海馬迴。</li>
+            <li>● <strong>臨床「極期 LATE」三條件：</strong>① 明顯情節記憶衰退（失憶型）＋ ② MRI 顯示<strong>海馬迴嚴重萎縮</strong> ＋ ③ <strong>Aβ（與 Tau）檢驗為陰性</strong>！</li>
+          </ul>
+        </div>
+        <div class="banner coral" style="flex: 1;">
+          <div class="blabel">🚨 新藥時代的關鍵避險！</div>
+          <p style="margin-top:6px;">LATE 完美模仿阿茲海默症，但腦內<strong>完全沒有 Aβ 斑塊</strong>！未經 Aβ PET 或血漿 p-tau217 確認就施打抗類澱粉新藥，<strong>完全無效又白冒 ARIA 腦水腫／腦出血風險</strong>。</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Moss C, Yu L, Arfanakis K, Sood A (ADNI). <em>Alzheimer's &amp; Dementia</em> (2026), Fig. 1 | DOI: 10.1002/alz.71954</span>
+      <span class="pnum">05 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S06 LATE VS AD PROGRESSION ==================== -->
+  <section class="slide" data-title="同樣健忘，結局大不同：LATE 退化速度僅 AD 四成"
+    data-notes="如果確認長輩是高齡 LATE，而不是阿茲海默症，對家屬來說其實有一個非常安慰的好消息！請看左邊這張 ADAS-Cog 追蹤圖，分數越高代表退化越嚴重。紅線是正常老化，幾乎平平的；綠線是純粹型阿茲海默症，每年陡峭惡化兩點零八分；而藍線就是高齡 LATE，雖然起步比正常人健忘，但每年只惡化零點八一分——整體退化速度大約只有阿茲海默症的四成！為什麼呢？因為 TDP-43 病變大多乖乖待在海馬迴邊緣系統，不會像阿茲海默蛋白那樣快速蔓延到全大腦皮質，所以長輩的語言、視空間與生活自理能力，往往能保留好幾年！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">03 高齡 LATE 腦病變</span>
+      <h2 class="s-title">同樣健忘，結局大不同：高齡 LATE 退化速度只有阿茲海默的 4 成！</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.05;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/moss2026_fig2_adas_cog.png" alt="Moss 2026 Fig 2 ADAS-Cog">
+          </div>
+          <div class="fig-cap">原圖：ADAS-Cog 認知退化斜率（越高越差）——純粹 AD 綠線陡升（+2.08 分/年）；極期 LATE 藍線溫和（+0.81 分/年）；正常老化紅線平緩</div>
+        </div>
+        <div class="col" style="flex: 1.15;">
+          <table>
+            <thead><tr><th>比較項目</th><th>純粹型阿茲海默（AD）</th><th>高齡極期 LATE</th></tr></thead>
+            <tbody>
+              <tr><td>主要致病蛋白</td><td>Aβ 斑塊 ＋ Tau 纏結</td><td><strong>TDP-43 蛋白</strong>（Aβ／Tau 陰性）</td></tr>
+              <tr><td>常見平均年齡</td><td>約 74.9 歲（涵蓋更廣）</td><td><strong>更高齡（平均約 79.0 歲）</strong></td></tr>
+              <tr><td>ADAS-Cog 年退化</td><td><strong>+2.08 分／年（較快）</strong></td><td><strong>+0.81 分／年（約為 AD 的 40%）</strong></td></tr>
+              <tr><td>受損認知領域</td><td>記憶、語言、視空間、執行全面蔓延</td><td><strong>以故事記憶（LM-II）與複雜切換（TMT-B）為主；語言與畫鐘長期保留</strong></td></tr>
+              <tr><td>抗類澱粉新藥</td><td>早期符合條件者可評估</td><td><strong>不適用（無 Aβ 靶點，不可誤用）</strong></td></tr>
+            </tbody>
+          </table>
+          <div class="banner">
+            <span class="blabel">🌿 給家屬的定心丸：</span>LATE 雖有海馬迴萎縮，但病變多侷限在邊緣系統，<strong>病程相對溫和、日常獨立期較長</strong>；照護重點在記憶輔具、規律作息與控制血管風險。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Moss C et al. <em>Alzheimer's &amp; Dementia</em> (2026), Fig. 2 &amp; Tables 2–4 | DOI: 10.1002/alz.71954（備註：臨床上 AD 與 LATE 亦可並存為混合病理）</span>
+      <span class="pnum">06 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S07 MMSE DUAL BLINDSPOT ==================== -->
+  <section class="slide" data-title="MMSE 的雙重盲點：為何測不出 LATE 卻錯殺非典型 AD？"
+    data-notes="學到這裡，大家有沒有發現一個超有趣的共通點？醫院最常用的簡易智能量表 MMSE，竟然同時存在「雙重盲點」！請看左邊這張原圖：綠線阿茲海默症的 MMSE 分數每年大跌一點四八分，非常明顯；但看藍線的高齡 LATE 跟紅線正常老化，兩條帶狀區域幾乎完全重疊在一起！也就是說，用 MMSE 去測高齡 LATE，長輩常常考出二十八分幾乎滿分，讓家屬跟醫師誤以為只是正常老化。反過來看，對前面提過的非典型阿茲海默，MMSE 又因為考太多畫圖跟語言，把早期患者錯殺成低分！所以選對追蹤工具，比死盯單一分數重要太多了！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">03 追蹤工具盲點</span>
+      <h2 class="s-title">別被「快 30 分」騙了！MMSE 測不出高齡 LATE，卻錯殺非典型 AD</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.05;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/moss2026_fig4_mmse_blindspot.png" alt="Moss 2026 Fig 4 MMSE">
+          </div>
+          <div class="fig-cap">原圖：MMSE 逐年變化——AD 綠線顯著暴跌（−1.48 分/年）；極期 LATE 藍線（−0.40 分/年, p = 0.26）竟與正常老化紅線重疊！</div>
+        </div>
+        <div class="col" style="flex: 1.15;">
+          <div class="card coral">
+            <h3>1. 對「非典型 AD」太嚴苛 → 假性晚期</h3>
+            <ul class="bullets">
+              <li>● <strong>機制：</strong>MMSE 包含大量視空間繪圖、閱讀、書寫與計算題。</li>
+              <li>● <strong>後果：</strong>PCA 與 lvPPA 早期即大量扣分，導致 <strong>50%–67%</strong> 被誤判不合格。</li>
+            </ul>
+          </div>
+          <div class="card navy">
+            <h3>2. 對「高齡 LATE」太寬鬆 → 天花板效應</h3>
+            <ul class="bullets">
+              <li>● <strong>機制：</strong>高齡 LATE 基線 MMSE 平均高達 <strong>28.3 分</strong>，與正常組無統計差異（p = 0.26）。</li>
+              <li>● <strong>後果：</strong>若只用 MMSE 追蹤，極容易把真正的進行性失憶誤當「正常老化」。</li>
+            </ul>
+          </div>
+          <div class="banner">
+            <span class="blabel">🧭 聰明追蹤怎麼選？</span><br>
+            追蹤<strong>高齡 LATE</strong> 建議看 <strong>ADAS-Cog、故事延遲回憶（Logical Memory II）或連線測驗 B（TMT-B）</strong>；評估<strong>非典型 AD</strong> 則須結合日常獨立性（CDR／IADL）與專屬領域測驗！
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Moss C et al. <em>Alzheimer's &amp; Dementia</em> (2026), Fig. 4 | DOI: 10.1002/alz.71954；Prodan CI et al. <em>Neurology</em> (2026) | DOI: 10.1212/WNL.0000000000218533</span>
+      <span class="pnum">07 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S08 INTERACTIVE SYMPTOM-ONSET IDENTIFIER ==================== -->
+  <section class="slide" data-title="互動工具：症狀起點辨識器與就醫建議"
+    data-notes="現在換大家動手試試看這個「症狀起點辨識器」！左邊步驟一，請點選家人最先出現、最困擾的生活表現：是看錯距離或讀書跳行的視覺空間障礙？還是話到嘴邊說不出的找字困難？或是理財工作突然崩解的執行障礙？又或者是七十五歲以上純粹健忘但生活自理保留？下方步驟二還可以切換發病年齡。右邊會即時顯示最需要懷疑的失智亞型、常見的繞遠路誤診陷阱，以及去神經內科門診時可以跟醫師討論的關鍵檢查！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 症狀辨識與就醫</span>
+      <h2 class="s-title">🎛️ 互動工具：症狀起點辨識器——從生活表現對應可能亞型與就醫建議</h2>
+    </div>
+    <div class="s-main">
+      <div class="sim-wrap">
+        <div class="sim-panel">
+          <div>
+            <h3 style="font-size:15px; color:var(--navy); margin-bottom:8px;">步驟 1：選擇最先出現的主要困擾</h3>
+            <div class="sym-btns">
+              <button class="s-btn active" data-s="vis" onclick="setSym('vis')">
+                <strong>👁️ 視覺空間障礙</strong>
+                <span>看錯台階、讀書跳行、停車擦撞或穿錯左右袖</span>
+              </button>
+              <button class="s-btn" data-s="lang" onclick="setSym('lang')">
+                <strong>🗣️ 找字停頓／語言困難</strong>
+                <span>話到嘴邊說不出、覆述長句卡住、命名變慢</span>
+              </button>
+              <button class="s-btn" data-s="exec" onclick="setSym('exec')">
+                <strong>🧩 計畫與多工崩解</strong>
+                <span>算錯帳、報表出錯、無法安排原本拿手的任務</span>
+              </button>
+              <button class="s-btn" data-s="mem" onclick="setSym('mem')">
+                <strong>🕰️ 高齡純健忘（記憶為主）</strong>
+                <span>常忘近期對話與約定，但語言與生活自理保留</span>
+              </button>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size:15px; color:var(--navy); margin-bottom:8px;">步驟 2：選擇開始出現症狀的年齡</h3>
+            <div class="age-btns">
+              <button class="a-btn active" data-a="young" onclick="setAgeBand('young')">&lt; 65 歲（早發）</button>
+              <button class="a-btn" data-a="mid" onclick="setAgeBand('mid')">65–74 歲</button>
+              <button class="a-btn" data-a="old" onclick="setAgeBand('old')">≥ 75 歲（高齡）</button>
+            </div>
+          </div>
+          <div class="banner amber" style="margin-top:auto;">
+            <span class="blabel">🩺 衛教小提醒：</span>本工具僅供就醫前整理症狀筆記之用，<strong>不能取代醫師診斷</strong>；任何持續惡化超過 6 個月的認知改變都建議至神經內科評估。
+          </div>
+        </div>
+
+        <div class="sim-out" id="simOut">
+          <div>
+            <div class="sim-badge" id="simBadge" style="background:#CCFBF1; color:#115E59;">優先警覺：後皮質萎縮型（PCA）非典型 AD</div>
+            <h3 id="simHead" style="font-size:19px; color:var(--navy); margin-top:8px;">問題不在眼睛，而在大腦後方處理視覺空間的頂枕葉！</h3>
+          </div>
+          <div class="sim-grid">
+            <div class="sim-stat">
+              <small>⚠️ 最常見的「繞遠路」陷阱</small>
+              <strong id="simTrap">反覆看眼科、換多副眼鏡或誤以為白內障，延誤神經科確診數年</strong>
+            </div>
+            <div class="sim-stat">
+              <small>🧠 年齡結合判讀重點</small>
+              <strong id="simAgeNote">65 歲前發病屬早發型（EOAD）高風險，MRI 須檢視頂枕葉與 EOAD-signature 皮層厚度</strong>
+            </div>
+          </div>
+          <div class="banner" id="simNext">
+            <span class="blabel">👉 門診建議與醫師討論的檢查：</span>
+            <span id="simNextTxt">掛「神經內科／記憶門診」，安排腦部 MRI（重點看頂枕葉與外側顳葉，而非只看海馬迴）＋ Aβ 生物標誌（如血漿 p-tau217 或 Amyloid PET）；同時提醒醫師勿單以 MMSE 畫圖低分判定為晚期失智。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>模擬依據：Prodan CI et al. <em>Neurology</em> (2026); Paranhos T et al. <em>Neurology</em> (2026); Moss C et al. <em>Alzheimer's &amp; Dementia</em> (2026)</span>
+      <span class="pnum">08 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S09 MYTHS & INTERACTIVE QUIZ ==================== -->
+  <section class="slide" data-title="門診最常見 3 大迷思：互動快問快答"
+    data-notes="接著我們用三個門診真實情境，來做互動快問快答！第一題：五十八歲陳先生這一年常看錯台階、讀書跳行，換了三副眼鏡都沒用，但記憶力還不錯，該看哪一科？第二題：六十歲李小姐確診早發型輕度認知障礙，但 MRI 寫海馬迴沒萎縮，這代表她風險很低嗎？第三題：八十二歲林爺爺記憶變差、海馬迴萎縮，但自費驗 A beta 跟 Tau 都是陰性，家屬該不該堅持打抗類澱粉新藥？快點擊選項看看完整解析吧！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 迷思破解</span>
+      <h2 class="s-title">門診最常被問的 3 個情境：點擊選項，立刻破解迷思！</h2>
+    </div>
+    <div class="s-main">
+      <div class="banner" style="padding:10px 18px;">
+        <span class="blabel">🎯 看懂三大亞型的核心原則：</span><strong>不以「健忘」當唯一標準</strong>、<strong>不以「海馬迴正常」排除早發型</strong>、<strong>不未驗 Aβ 就對高齡健忘施打抗類澱粉新藥</strong>！
+      </div>
+      <div class="quiz-grid">
+        <div class="q-card">
+          <h4>Q1. 58 歲陳先生常看錯台階、讀書跳行，換了三副眼鏡都沒改善，但記憶力還不錯。最可能是什麼？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 一定是眼科沒配準，再去換第四副眼鏡就好</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 可能是「後皮質萎縮型（PCA）」非典型阿茲海默症，應至神經內科評估</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 只要記憶力好，就 100% 不可能是阿茲海默症</button>
+          <div class="q-fb">✅ <strong>解析：</strong>PCA 是最常見的非典型 AD（佔 Mayo 世代 53%），早期侵犯頂枕葉視覺空間區而非海馬迴，常讓病人白跑眼科多年，應及早看神經內科！</div>
+        </div>
+        <div class="q-card">
+          <h4>Q2. 60 歲李小姐確診早發型 MCI（EOAD-MCI），但 MRI 寫「海馬迴無明顯萎縮」，代表未來風險很低嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 是的，海馬迴正常就代表不會變成失智症</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 不一定！早發型主要侵犯頂葉、外側顳葉與額葉皮層，海馬迴常失去預測力</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 只要每天吃銀杏就可以完全逆轉</button>
+          <div class="q-fb">✅ <strong>解析：</strong>LEADS 研究（Paranhos 2026）證實海馬迴體積無法顯著預測 EOAD-MCI 轉化（p = 0.073），真正具預測力的是頂顳額葉「EOAD-signature」皮層厚度。</div>
+        </div>
+        <div class="q-card">
+          <h4>Q3. 82 歲林爺爺很健忘、MRI 海馬迴嚴重萎縮，但 Aβ 與 Tau 檢驗皆陰性，該堅持打抗類澱粉新藥嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 要！只要海馬迴萎縮就一定要打抗類澱粉新藥</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">B. 先打一半劑量試試看，有效再繼續</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">C. 絕對不行！高度符合高齡 LATE（TDP-43），新藥無效且白冒腦出血／水腫風險</button>
+          <div class="q-fb">✅ <strong>解析：</strong>Aβ 陰性＋海馬迴萎縮的高齡失憶長者高度符合極期 LATE（Moss 2026），腦內沒有 Aβ 斑塊不可誤用新藥；好消息是其退化速度僅 AD 約 40%，相對溫和！</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>資料依據：Prodan CI et al. <em>Neurology</em> (2026); Paranhos T et al. <em>Neurology</em> (2026); Moss C et al. <em>Alzheimer's &amp; Dementia</em> (2026)</span>
+      <span class="pnum">09 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S10 SUMMARY & REFERENCES ==================== -->
+  <section class="slide" data-title="總結與完整學術文獻出處"
+    data-notes="最後用四句話幫大家把今天整支衛教打包帶走！第一，不健忘也可能是阿茲海默：看錯距離、找不到字、算錯帳都是非典型警訊，千萬別被 MMSE 低分誤判成晚期；第二，六十五歲前發病的年輕型失智 EOAD，看 MRI 不能只看海馬迴，頂葉與外側顳葉皮層厚度才最能預測兩年預後；第三，八十歲以上很健忘又海馬迴萎縮，卻驗不到 A beta 蛋白，要想到溫和進展的高齡 LATE，退化速度只有阿茲海默的四成；第四，精準分型再談用藥，打抗類澱粉新藥前務必先確認生物標誌！感謝您的收看，歡迎分享給關心家人大腦健康的朋友！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">總結與出處</span>
+      <h2 class="s-title">4 句話帶走重點 ＆ 本簡報國際期刊原圖與文獻出處</h2>
+    </div>
+    <div class="s-main">
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;">
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>1. 不健忘也可能是 AD</h3>
+          <p style="font-size:13px; line-height:1.45;">視空間（PCA）、找字（lvPPA）、執行力（dAD）皆可能是起點，勿單憑 MMSE 誤判為晚期。</p>
+        </div>
+        <div class="card navy" style="padding:12px 14px 12px 18px;">
+          <h3>2. 早發型看頂顳葉皮層</h3>
+          <p style="font-size:13px; line-height:1.45;">65 歲前 EOAD 別只看海馬迴；EOAD-signature 皮層厚度最能預測 2 年進展風險。</p>
+        </div>
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>3. 高齡健忘未必都是 AD</h3>
+          <p style="font-size:13px; line-height:1.45;">高齡海馬迴萎縮但 Aβ 陰性，要想到 TDP-43 驅動的 LATE，退化速度約僅 AD 四成。</p>
+        </div>
+        <div class="card coral" style="padding:12px 14px 12px 18px;">
+          <h3>4. 精準分型再談新藥</h3>
+          <p style="font-size:13px; line-height:1.45;">使用抗類澱粉單株抗體前務必確認 Aβ 生物標誌，避免對 LATE 無效給藥又承擔風險。</p>
+        </div>
+      </div>
+
+      <div style="flex:1; background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:16px 22px; overflow-y:auto;">
+        <h3 style="font-size:15.5px; color:var(--navy); margin-bottom:10px;">📚 本簡報使用之國際期刊原圖與文獻出處（Peer-Reviewed References）</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px 26px; font-size:12.6px; line-height:1.52; color:var(--slate);">
+          <div>
+            <strong>1. 非典型阿茲海默症與 AAT 門檻偏誤（Slide 02, 07, 08, 09）：</strong><br>
+            Prodan CI, Yabluchanskiy A. The Challenge of Atypical Alzheimer Disease Phenotypes. <em>Neurology</em>. 2026;107:e218533. DOI: <code>10.1212/WNL.0000000000218533</code> ｜ PMID: <code>42555875</code>（評析同期 Shir et al. Mayo Clinic 184 例非典型 AD 資格模擬研究）
+          </div>
+          <div>
+            <strong>2. 早發型阿茲海默症 MRI 預後標記（Slide 03, 04, 08, 09）：</strong><br>
+            Paranhos T, Katsumi Y, Brickhouse MJ, et al. (LEADS Consortium). EOAD-Signature Atrophy Predicts Dementia in Early-Onset MCI due to Alzheimer Disease: An MRI-Based Prognostic Biomarker. <em>Neurology</em>. 2026;107:e218519. DOI: <code>10.1212/WNL.0000000000218519</code> ｜ PMID: <code>42647766</code>（原圖：<strong>Fig. 1, Fig. 2, Fig. 3</strong> &amp; Table 3）
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <strong>3. 高齡極期 LATE（TDP-43）長期病程進展與 MMSE 盲點（Slide 05, 06, 07, 08, 09）：</strong><br>
+            Moss C, Yu L, Arfanakis K, Sood A (for ADNI). Disease progression in probable limbic-predominant age-related TDP-43 encephalopathy. <em>Alzheimer's &amp; Dementia</em>. 2026. DOI: <code>10.1002/alz.71954</code> ｜ PMID: <code>42989530</code>（原圖：<strong>Fig. 1, Fig. 2, Fig. 4</strong> &amp; Tables 2–4；操作化引用 Wolk et al. 2025 活體極期 LATE 臨床準則）
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>衛教聲明：本簡報為大眾醫學科普用途，實際診斷分型、影像判讀與用藥評估請諮詢神經內科或記憶門診專科醫師。</span>
+      <span class="pnum">10 / 10</span>
+    </div>
+  </section>
+
+</div>
+
+<div class="notes-drawer" id="notesDrawer">
+  <h5>🎙️ 講者備忘稿（按 N 關閉）</h5>
+  <p id="notesText"></p>
+</div>
+
+<div class="controls">
+  <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">🏠 總目錄</a>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" onclick="prevSlide()">← 上一頁</button>
+  <span id="slideCounter" style="font-weight:700; min-width:56px; text-align:center;">01 / 10</span>
+  <button class="ctrl-btn" onclick="nextSlide()">下一頁 →</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnAudio" onclick="toggleAudio()">🔊 播放語音 (P)</button>
+  <button class="ctrl-btn" id="btnAuto" onclick="toggleAutoPlay()">🔁 自動連播：關</button>
+  <button class="ctrl-btn" id="btnSpeed" onclick="cycleSpeed()">1.0x</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnGrid" onclick="toggleGrid()">📑 目錄 (G)</button>
+  <button class="ctrl-btn" id="btnNotes" onclick="toggleNotes()">🎙️ 講稿 (N)</button>
+  <button class="ctrl-btn" onclick="window.print()">🖨️ PDF</button>
+</div>
+<audio id="slideAudio" preload="metadata"></audio>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt="">
+  <div class="lightbox-cap" id="lbCap"></div>
+</div>
+
+<div class="grid-modal" id="gridModal" onclick="if(event.target===this) toggleGrid()">
+  <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; color:#FFF;">
+    <h2 style="font-size:22px;">📑 投影片總覽（點擊跳轉）</h2>
+    <button class="ctrl-btn" onclick="toggleGrid()">✕ 關閉 (Esc)</button>
+  </div>
+  <div class="grid-list" id="gridList"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const audioEl = document.getElementById('slideAudio');
+  let cur = 0, autoPlay = false, speedIdx = 0;
+  const speeds = [1.0, 1.15, 1.25, 0.9];
+
+  if (new URLSearchParams(location.search).get('video') === '1') {
+    document.body.classList.add('video-mode');
+  }
+
+  function updateAudioBtn(playing) {
+    const btn = document.getElementById('btnAudio');
+    btn.textContent = playing ? '⏸ 暫停語音 (P)' : '🔊 播放語音 (P)';
+    btn.classList.toggle('active', playing);
+  }
+  function loadSlideAudio(idx, shouldPlay = false) {
+    // web-only edition (audio disabled)
+    audioEl.playbackRate = speeds[speedIdx];
+    if (shouldPlay) audioEl.play().then(() => updateAudioBtn(true)).catch(() => updateAudioBtn(false));
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAudio() {
+    if (audioEl.paused) audioEl.play().then(() => updateAudioBtn(true)).catch(() => {});
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAutoPlay() {
+    autoPlay = !autoPlay;
+    const btn = document.getElementById('btnAuto');
+    btn.textContent = autoPlay ? '🔁 自動連播：開' : '🔁 自動連播：關';
+    btn.classList.toggle('active', autoPlay);
+    if (autoPlay && audioEl.paused) toggleAudio();
+  }
+  function cycleSpeed() {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    audioEl.playbackRate = speeds[speedIdx];
+    document.getElementById('btnSpeed').textContent = `${speeds[speedIdx].toFixed(2).replace(/0$/, '')}x`;
+  }
+  audioEl.addEventListener('ended', () => {
+    updateAudioBtn(false);
+    if (autoPlay && cur < slides.length - 1) setTimeout(() => renderSlide(cur + 1, true), 500);
+  });
+
+  function renderSlide(idx, playVoice = false) {
+    cur = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    document.getElementById('slideCounter').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    document.getElementById('progressFill').style.width = `${((cur + 1) / slides.length) * 100}%`;
+    document.getElementById('notesText').textContent = slides[cur].dataset.notes || '';
+    loadSlideAudio(cur, playVoice || autoPlay);
+    buildGrid();
+  }
+  function nextSlide() { renderSlide(cur + 1); }
+  function prevSlide() { renderSlide(cur - 1); }
+  function goSlide(i) { renderSlide(i); document.getElementById('gridModal').classList.remove('open'); }
+  function toggleNotes() {
+    const d = document.getElementById('notesDrawer');
+    d.classList.toggle('open');
+    document.getElementById('btnNotes').classList.toggle('active', d.classList.contains('open'));
+  }
+  function toggleGrid() { document.getElementById('gridModal').classList.toggle('open'); }
+  function buildGrid() {
+    document.getElementById('gridList').innerHTML = slides.map((s, i) => `
+      <div class="grid-item ${i === cur ? 'cur' : ''}" onclick="goSlide(${i})">
+        <div class="gnum">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+        <div class="gtitle">${s.dataset.title || ''}</div>
+      </div>`).join('');
+  }
+  function openLightbox(wrap) {
+    document.getElementById('lbImg').src = wrap.querySelector('img').src;
+    const cap = wrap.parentElement.querySelector('.fig-cap');
+    document.getElementById('lbCap').textContent = cap ? cap.textContent : '';
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+  // Interactive Symptom-Onset Identifier (Slide 8)
+  let simSym = 'vis', simAgeBand = 'young';
+  function setSym(s) {
+    simSym = s;
+    document.querySelectorAll('.s-btn').forEach(b => b.classList.toggle('active', b.dataset.s === s));
+    updateSymTool();
+  }
+  function setAgeBand(a) {
+    simAgeBand = a;
+    document.querySelectorAll('.a-btn').forEach(b => b.classList.toggle('active', b.dataset.a === a));
+    updateSymTool();
+  }
+  function updateSymTool() {
+    const badge = document.getElementById('simBadge');
+    const head = document.getElementById('simHead');
+    const trap = document.getElementById('simTrap');
+    const ageNote = document.getElementById('simAgeNote');
+    const nextTxt = document.getElementById('simNextTxt');
+    const out = document.getElementById('simOut');
+
+    const ageMap = {
+      young: '65 歲前發病屬早發型（EOAD）高風險！MRI 務必檢視頂葉與外側顳葉皮層厚度，不可因海馬迴正常就掉以輕心。',
+      mid: '65–74 歲屬典型／非典型重疊區，建議同時做完整神經心理分項評估、腦部 MRI 與 Aβ 生物標誌確認病因。',
+      old: '75 歲以上高齡族群常存在混合病理或非 AD 病變（如 LATE、腦小血管病變），用藥前務必以生物標誌分流！'
+    };
+
+    if (simSym === 'vis') {
+      out.style.borderColor = '#0F766E';
+      badge.style.background = '#CCFBF1'; badge.style.color = '#115E59';
+      badge.textContent = '優先警覺：後皮質萎縮型（PCA）非典型 AD';
+      head.textContent = '問題不在眼睛，而在大腦後方處理視覺空間的頂枕葉！';
+      trap.textContent = '反覆看眼科、換多副眼鏡或以為白內障，延誤神經科確診 2–3 年以上';
+      ageNote.textContent = ageMap[simAgeBand];
+      nextTxt.textContent = '掛「神經內科／記憶門診」，安排腦部 MRI（重點看頂枕葉與 EOAD-signature 皮層，而非只看海馬迴）＋ Aβ 生物標誌（血漿 p-tau217 或 Amyloid PET）；提醒醫師勿單因 MMSE 畫圖扣分就判定為晚期失智。';
+    } else if (simSym === 'lang') {
+      out.style.borderColor = '#1B365D';
+      badge.style.background = '#DBEAFE'; badge.style.color = '#1E3A8A';
+      badge.textContent = '優先警覺：詞彙缺乏型失語症（lvPPA）非典型 AD';
+      head.textContent = '記憶力尚可，但左側語言迴路率先退化導致找字與覆述困難';
+      trap.textContent = '被當成「壓力大、一時緊張」或輕微中風，忽略背後可能是阿茲海默病理';
+      ageNote.textContent = ageMap[simAgeBand];
+      nextTxt.textContent = '至神經內科安排語言專屬測驗（命名、覆述）、腦部 MRI（檢視左側外側顳頂葉）與 Aβ 生物標誌（區分 AD 型失語症 vs. 額顳葉退化）；同樣須避免被 MMSE 語言題低分誤判為重度失智。';
+    } else if (simSym === 'exec') {
+      out.style.borderColor = '#C2410C';
+      badge.style.background = '#FFEDD5'; badge.style.color = '#9A3412';
+      badge.textContent = '優先警覺：執行功能型 AD（dAD）／前額頂葉控制網絡（FPCN）受損';
+      head.textContent = '工作記憶與高階規劃崩解，對職場與理財獨立性衝擊最快！';
+      trap.textContent = '最常被誤診為「職場過勞、憂鬱症或更年期」，直到重大理財／工作失誤才就醫';
+      ageNote.textContent = ageMap[simAgeBand];
+      nextTxt.textContent = '除了排除甲狀腺、睡眠與憂鬱等可逆因素外，建議神經內科評估連線測驗 B（TMT-B）等執行功能量表、腦部 MRI（檢視前額頂葉控制網絡 FPCN 與頂顳葉皮層厚度）與 Aβ 生物標誌。';
+    } else {
+      out.style.borderColor = '#059669';
+      badge.style.background = '#D1FAE5'; badge.style.color = '#065F46';
+      badge.textContent = simAgeBand === 'old'
+        ? '優先鑑別：高齡極期 LATE（TDP-43） vs. 典型阿茲海默（AD）'
+        : '優先鑑別：典型失憶型阿茲海默（AD） vs. 可逆性健忘';
+      head.textContent = simAgeBand === 'old'
+        ? '80 歲左右健忘＋海馬迴萎縮，須驗 Aβ 區分「溫和 LATE」還是 AD！'
+        : '以近期情節記憶為主的健忘，須區分早期 AD 與睡眠／情緒／代謝因素';
+      trap.textContent = simAgeBand === 'old'
+        ? '① 只做 MMSE 考出 28 分被誤當正常老化；② 未驗 Aβ 就把 LATE 當 AD 施打無效且有風險的新藥'
+        : '只看海馬迴是否萎縮，忽略 65 歲前早發型常從頂顳葉皮層先變薄';
+      ageNote.textContent = ageMap[simAgeBand];
+      nextTxt.textContent = simAgeBand === 'old'
+        ? '建議安排腦部 MRI（評估海馬迴體積）＋ Aβ 生物標誌（Amyloid PET 或自費血漿 p-tau217）。若 Aβ 陰性即高度符合 LATE，不可誤用抗類澱粉新藥；追蹤應選 ADAS-Cog、故事延遲回憶（LM-II）或 TMT-B，勿單靠 MMSE！'
+        : '建議至神經內科做完整記憶與執行功能測驗、抽血排除 B12／甲狀腺等可逆原因，並視結果評估腦部 MRI 與 Aβ 生物標誌。';
+    }
+  }
+  updateSymTool();
+
+  function answerQuiz(btn, isCorrect) {
+    const card = btn.closest('.q-card');
+    card.querySelectorAll('.q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    card.querySelector('.q-fb').classList.add('show');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeLightbox(); document.getElementById('gridModal').classList.remove('open'); return; }
+    if (document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key === 'Home') renderSlide(0);
+    else if (e.key === 'End') renderSlide(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'g' || e.key === 'G') toggleGrid();
+    else if (e.key === 'p' || e.key === 'P') toggleAudio();
+  });
+
+  const initHash = Number((location.hash.match(/slide=(\d+)/) || [])[1]);
+  renderSlide(initHash ? initHash - 1 : 0);
+</script>
+</body>
+</html>

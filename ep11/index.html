@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>清掉 Amyloid，Tau 也會跟著改善嗎？看懂雙軌實證與早期治療信心｜互動式衛教簡報</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --teal: #0F766E;
+    --teal-soft: #E6F4F1;
+    --coral: #C2410C;
+    --coral-soft: #FFF1EB;
+    --amber-soft: #FEF3C7;
+    --ivory: #F8FAFC;
+    --surface: #FFFFFF;
+    --ink: #1E293B;
+    --slate: #475569;
+    --muted: #64748B;
+    --border: #CBD5E1;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; width: 100%;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    background: #0F172A; color: var(--ink); overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: rgba(255,255,255,0.12); z-index: 100; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #14B8A6, #38BDF8); width: 10%; transition: width 0.35s ease; }
+
+  .deck-stage { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px 20px 68px 20px; }
+  .slide {
+    display: none; width: min(1320px, 100%); height: min(760px, 100%);
+    background: var(--ivory); border-radius: 18px;
+    box-shadow: 0 12px 36px rgba(15,23,42,0.18);
+    overflow: hidden; flex-direction: column; position: relative;
+  }
+  .slide.active { display: flex; }
+
+  /* Cover */
+  .slide.cover { background: linear-gradient(135deg, #0F2744 0%, #1B365D 55%, #0F766E 100%); color: #FFF; flex-direction: row; }
+  .cover-s1 { width: 22px; background: #14B8A6; flex-shrink: 0; }
+  .cover-s2 { width: 7px; background: #F97316; flex-shrink: 0; }
+  .cover-body { flex: 1; padding: 50px 60px 38px 54px; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-kicker { color: #5EEAD4; font-size: 20px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 14px; }
+  .cover-title { font-size: clamp(34px, 3.6vw, 52px); font-weight: 800; line-height: 1.22; margin-bottom: 18px; }
+  .cover-sub { color: #E2E8F0; font-size: 21px; line-height: 1.55; max-width: 1100px; }
+  .cover-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 22px 0; }
+  .cover-card { background: rgba(255,255,255,0.08); border: 1.5px solid rgba(94,234,212,0.38); border-radius: 14px; padding: 20px; cursor: pointer; transition: all 0.2s; }
+  .cover-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.15); }
+  .cover-card h4 { color: #5EEAD4; font-size: 20px; margin-bottom: 10px; }
+  .cover-card p { color: #F1F5F9; font-size: 17px; line-height: 1.48; }
+  .cover-meta { display: flex; justify-content: space-between; color: #CBD5E1; font-size: 16px; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 14px; }
+
+  /* Standard slide */
+  .s-topbar { height: 7px; background: var(--navy); flex-shrink: 0; }
+  .s-header { display: flex; align-items: center; gap: 18px; padding: 16px 40px 14px 40px; border-bottom: 2px solid var(--border); background: var(--surface); flex-shrink: 0; }
+  .badge { background: var(--teal); color: #FFF; font-size: 16px; font-weight: 800; padding: 7px 18px; border-radius: 999px; white-space: nowrap; }
+  .badge.coral { background: var(--coral); }
+  .badge.navy { background: var(--navy); }
+  .s-title { font-size: clamp(22px, 2.15vw, 32px); font-weight: 800; color: var(--navy); line-height: 1.25; }
+  .s-main { flex: 1; padding: 20px 40px 16px 40px; display: flex; flex-direction: column; gap: 16px; min-height: 0; overflow-y: auto; }
+  .row { display: flex; gap: 20px; flex: 1; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+
+  .fig-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 12px 16px 10px 16px; display: flex; flex-direction: column; min-height: 0; position: relative; }
+  .fig-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: zoom-in; position: relative; }
+  .fig-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.2s; }
+  .fig-wrap:hover img { transform: scale(1.015); }
+  .zoom-pill { position: absolute; top: 8px; right: 8px; background: rgba(15,23,42,0.72); color: #FFF; font-size: 13px; padding: 5px 12px; border-radius: 999px; pointer-events: none; }
+  .fig-cap { font-size: 15.5px; color: var(--slate); text-align: center; margin-top: 8px; line-height: 1.4; font-weight: 500; }
+
+  .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 18px 22px 18px 26px; position: relative; display: flex; flex-direction: column; justify-content: center; }
+  .card::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 7px; border-radius: 0 4px 4px 0; background: var(--teal); }
+  .card.coral::before { background: var(--coral); }
+  .card.navy::before { background: var(--navy); }
+  .card h3 { font-size: 21px; font-weight: 800; color: var(--teal); margin-bottom: 10px; line-height: 1.3; }
+  .card.coral h3 { color: var(--coral); }
+  .card.navy h3 { color: var(--navy); }
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  .bullets li { font-size: 18px; line-height: 1.48; color: var(--ink); }
+  .bullets li strong { color: var(--navy); }
+
+  .banner { border-radius: var(--radius); padding: 14px 20px; border: 2px solid var(--teal); background: var(--teal-soft); font-size: 17.5px; line-height: 1.48; }
+  .banner.coral { border-color: var(--coral); background: var(--coral-soft); }
+  .banner.amber { border-color: #D97706; background: var(--amber-soft); }
+  .banner .blabel { font-weight: 800; color: var(--teal); }
+  .banner.coral .blabel { color: var(--coral); }
+  .banner.amber .blabel { color: #B45309; }
+
+  table { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--border); background: var(--surface); }
+  th { background: var(--navy); color: #FFF; font-size: 17.5px; font-weight: 700; padding: 12px 14px; text-align: left; }
+  td { font-size: 17px; line-height: 1.46; padding: 12px 14px; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+  td:first-child { font-weight: 700; color: var(--navy); }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  /* 3-Stage Visual Comparison Board (Slide 9) */
+  .stage3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; flex: 1; min-height: 0; }
+  .st3-card { background: var(--surface); border: 2.5px solid var(--teal); border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+  .st3-card.amber { border-color: #D97706; }
+  .st3-card.red { border-color: #DC2626; }
+  .st3-pill { display: inline-block; padding: 7px 16px; border-radius: 999px; font-size: 17px; font-weight: 800; width: fit-content; background: #D1FAE5; color: #065F46; }
+  .st3-card.amber .st3-pill { background: #FEF3C7; color: #92400E; }
+  .st3-card.red .st3-pill { background: #FEE2E2; color: #991B1B; }
+  .st3-title { font-size: 21px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+  .st3-sub { font-size: 15.5px; color: var(--slate); font-weight: 600; }
+  .st3-box { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; }
+  .st3-box small { display: block; font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .st3-box strong { display: block; font-size: 17px; line-height: 1.42; color: var(--ink); }
+
+  /* Quiz (Slide 10 - enlarged & auto-revealed in video mode) */
+  .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; min-height: 0; }
+  .q-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .q-card h4 { font-size: 19px; color: var(--navy); line-height: 1.38; font-weight: 800; }
+  .q-opt { text-align: left; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 11px 14px; font-size: 16.5px; line-height: 1.4; cursor: pointer; font-family: inherit; color: var(--ink); transition: all 0.15s; }
+  .q-opt:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .q-opt.correct, body.video-mode .q-opt[data-ans="true"] { border-color: #059669; background: #D1FAE5; color: #065F46; font-weight: 800; border-width: 2.5px; }
+  .q-opt.wrong { border-color: #DC2626; background: #FEE2E2; color: #991B1B; }
+  .q-fb { font-size: 16px; line-height: 1.45; color: var(--navy); display: none; margin-top: auto; padding-top: 10px; border-top: 1.5px dashed var(--border); }
+  .q-fb.show, body.video-mode .q-fb { display: block; }
+
+  .s-footer { height: 46px; padding: 0 40px; border-top: 1.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: var(--muted); background: var(--surface); flex-shrink: 0; }
+  .pnum { font-weight: 800; color: var(--navy); font-size: 16px; }
+
+  .controls { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.92); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 6px 14px; display: flex; align-items: center; gap: 8px; z-index: 120; color: #F8FAFC; font-size: 13px; }
+  .ctrl-btn { background: rgba(255,255,255,0.1); color: #FFF; border: none; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .ctrl-btn:hover { background: rgba(20,184,166,0.55); }
+  .ctrl-btn.active { background: var(--teal); }
+  .ctrl-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.2); }
+
+  .notes-drawer { position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); width: min(1000px, 92vw); max-height: 210px; overflow-y: auto; background: rgba(15,23,42,0.96); color: #F1F5F9; border: 1px solid rgba(94,234,212,0.45); border-radius: 14px; padding: 16px 22px; z-index: 115; display: none; }
+  .notes-drawer.open { display: block; }
+  .notes-drawer h5 { color: #5EEAD4; font-size: 13px; margin-bottom: 6px; }
+  .notes-drawer p { font-size: 14.5px; line-height: 1.6; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(15,23,42,0.92); z-index: 200; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 28px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 82vh; background: #FFF; border-radius: 12px; padding: 10px; }
+  .lightbox-cap { color: #E2E8F0; font-size: 14px; margin-top: 12px; text-align: center; max-width: 960px; }
+
+  .grid-modal { position: fixed; inset: 0; background: rgba(15,23,42,0.94); z-index: 180; display: none; padding: 40px; overflow-y: auto; }
+  .grid-modal.open { display: block; }
+  .grid-list { max-width: 1100px; margin: 20px auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .grid-item { background: #1E293B; border: 1.5px solid #334155; border-radius: 12px; padding: 16px; color: #F8FAFC; cursor: pointer; }
+  .grid-item:hover, .grid-item.cur { border-color: #14B8A6; background: #134E4A; }
+  .grid-item .gnum { color: #5EEAD4; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .grid-item .gtitle { font-size: 15px; font-weight: 700; }
+
+  body.video-mode { background: var(--ivory); }
+  body.video-mode .progress-track, body.video-mode .controls, body.video-mode .notes-drawer, body.video-mode .zoom-pill { display: none !important; }
+  body.video-mode .deck-stage { padding: 0; width: 100vw; height: 100vh; }
+  body.video-mode .slide { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+
+  @media print {
+    body { background: #FFF; overflow: visible; }
+    .progress-track, .controls, .notes-drawer, .lightbox, .grid-modal, .zoom-pill { display: none !important; }
+    .deck-stage { display: block; padding: 0; height: auto; }
+    .slide { display: flex !important; width: 100%; height: 100vh; page-break-after: always; box-shadow: none; border-radius: 0; }
+  }
+
+  #btnAudio, #btnAuto, #btnSpeed, .ctrl-audio-sep { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="deck-stage">
+
+  <!-- ==================== S01 COVER ==================== -->
+  <section class="slide cover active" data-title="封面：清掉 Amyloid，Tau 也會改善嗎？"
+    data-notes="【主持】哈囉大家好，歡迎來到 AI 幫你讀！開始前我們先快速複習一下阿茲海默症最核心的致病理論：大腦裡為什麼會出現 Amyloid 跟 Tau 這兩種異常蛋白？ 【醫師】簡單來說，這就像一場「點火與野火」的連鎖反應。在症狀出現前十五到三十年，大腦神經細胞外會先慢慢堆積類澱粉蛋白斑塊，也就是 Amyloid，這就像先在大腦裡點起火種；接著它會觸發神經細胞裡的 Tau 蛋白異常磷酸化、打結成神經纖維纏結，這把下游野火一旦燒起來，神經細胞就會受損、記憶跟著退化。 【主持】所以大家最擔心的問題來了：現在打新一代抗類澱粉藥物把上游的 Amyloid 斑塊清掉之後，下游的 Tau 蛋白真的也會跟著改善嗎？ 【醫師】這真的是門診裡家屬最常問的一題！今天我們直接用七張國際頂級期刊的原圖，包含二零二六年發表在 JAMA 的人腦解剖切片，用科學證據一步步幫大家建立正確又安心的治療信心。">
+    <div class="cover-s1"></div>
+    <div class="cover-s2"></div>
+    <div class="cover-body">
+      <div>
+        <div class="cover-kicker">阿茲海默症精準治療｜國際期刊實證白話解析</div>
+        <h1 class="cover-title">清掉 Amyloid，Tau 也會改善嗎？<br>看懂「雙軌實證」與早期治療的真正信心</h1>
+        <p class="cover-sub">
+          不只清掉斑塊，更要切斷上游「火警訊號」與大腦發炎！<br>
+          整合 2021–2025 年 JAMA Neurology、Science Translational Medicine 與 Alzheimer's &amp; Dementia 原圖，用最誠實的科學證據建立對早期抗類澱粉治療的正確認知與信心。
+        </p>
+      </div>
+      <div class="cover-grid">
+        <div class="cover-card" onclick="goSlide(1)">
+          <h4>01 Tau 雙軌模型</h4>
+          <p>上游可溶性 p-tau217 明確下降 vs. 下游纏結的真實反應</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(2)">
+          <h4>02 人腦解剖鐵證</h4>
+          <p>2026 JAMA 震撼切片：Aβ 清乾淨的腦回 Tau 幾乎消失，未清的腦溝仍在！</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(3)">
+          <h4>03 清除斑塊降發炎</h4>
+          <p>JAMA Neurology 實證：p-tau217、p-tau181 與 GFAP 同步大降</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(5)">
+          <h4>04 切斷 Tau 高速公路</h4>
+          <p>阻斷 Aβ 過度連結、36 個月持續拉大臨床保護差距與黃金窗模擬</p>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>📚 全部醫學圖片取材自國際同行審查期刊原圖（零合成圖），每頁皆附完整出處與 DOI</span>
+        <span>🔊 鍵盤 ← → 換頁 ｜ 點擊圖片可放大</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S02 TWO-TRACK MODEL ==================== -->
+  <section class="slide" data-title="先講答案：Tau 其實分「上下游雙軌」"
+    data-notes="【主持】醫師，常聽人說清除 Amyloid 可以降 Tau，但也有人說降不下來，到底哪一個才是真的？ 【醫師】其實兩個都對，關鍵在於我們要把 Tau 分成「上游」跟「下游」兩條軌道來看。 【主持】上游跟下游差在哪裡？ 【醫師】請看左邊這張 EMBO 分子醫學的圖：Amyloid 斑塊堆積後，會先在「上游」推升可溶性的 p-tau217。清掉斑塊後，這個上游指標會大幅下降，代表推動 Tau 的開關真的被關掉了！ 【主持】那下游呢？ 【醫師】下游就是已經成形的神經纖維纏結，這部分沒辦法逆轉。所以二零二五年 DIAN-TU 研究也證實，只有真正能清掉斑塊的新藥，才能關掉上游開關，而且越早清，越能搶在下游擴散前踩煞車。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">01 雙軌核心概念</span>
+      <h2 class="s-title">清掉 Aβ，Tau 會改善嗎？——關鍵在於「上下游雙軌」反應不同！</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.15;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/mattsson2021_fig7_ptau217_bridge.png" alt="Mattsson-Carlgren 2021 Fig 7">
+          </div>
+          <div class="fig-cap">原圖：Aβ 沉積先推升上游「可溶性 p-tau217」（中介 60–77% 效應），進而推動下游廣泛新皮質 Tau 纏結</div>
+        </div>
+        <div class="col" style="flex: 1.15;">
+          <table>
+            <thead><tr><th>Tau 病理軌道</th><th>代表指標</th><th>清除 Aβ 斑塊後的反應</th><th>代表意義</th></tr></thead>
+            <tbody>
+              <tr><td><strong>上游軌道</strong><br>Aβ 偶聯磷酸化 Tau</td><td>血漿／CSF<br><strong>p-tau217、p-tau181</strong><br>（＋發炎 GFAP）</td><td><strong style="color:#0F766E;">✅ 明確大幅下降！</strong><br>多項大型臨床試驗一致重現</td><td>證明清掉斑塊確實<strong>關掉了推動 Tau 的上游開關</strong>！</td></tr>
+              <tr><td><strong>下游軌道</strong><br>已成形纖維纏結</td><td><strong>Tau PET 影像</strong><br>MTBR-tau243</td><td><strong style="color:#C2410C;">⚠️ 無法逆轉已形成纏結</strong><br>Phase 2 顯示早期清乾淨可減速，Phase 3 全體未達顯著</td><td>強調<strong>「趁低 Tau 早期清」</strong>才能搶在纏結擴散前煞車！</td></tr>
+            </tbody>
+          </table>
+          <div class="banner">
+            <span class="blabel">💡 為什麼這反而增加治療信心？</span> 2025 年 DIAN-TU 研究（McDade et al.）證實：只有<strong>真正清除斑塊</strong>的藥物能降 p-tau217，只清單體的舊藥完全無效——代表新一代抗斑塊藥物確實打中了正確靶點！
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Mattsson-Carlgren N et al. <em>EMBO Mol Med</em> (2021) Fig. 7 | DOI: 10.15252/emmm.202114022；McDade E et al. <em>Alzheimers Dement</em> (2025) DOI: 10.1002/alz.70689</span>
+      <span class="pnum">02 / 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== S03 NEW LANDMARK AUTOPSY: BROWN 2026 JAMA ==================== -->
+  <section class="slide" data-title="震撼人腦解剖鐵證：清掉 Aβ 的區域，Tau 也跟著變少！"
+    data-notes="【主持】醫師，在看這張二零二六年 JAMA 的人腦解剖圖之前，先幫大家釐清最重要的一點：新一代抗類澱粉藥物到底清的是哪一種蛋白？這張染色圖又該怎麼看？ 【醫師】這點一定要講清楚！新一代單株抗體藥物就像精準的免疫標籤，它專門清除的是大腦裡的「A beta 類澱粉蛋白（Amyloid）斑塊」，並不是直接去清 Tau 蛋白！看這種免疫染色圖有一個簡單口訣：咖啡色、深褐色染得越深，代表那裡的異常蛋白堆得越濃密；顏色變淡甚至變白，代表幾乎沒有或被清乾淨了。 【主持】那左邊最上面的 A 圖，還有旁邊的 B 圖，分別代表什麼意思呢？ 【醫師】這是一位打過抗類澱粉新藥的病患過世後捐贈的額葉大腦切片。A 圖是整塊腦切片染 A beta 類澱粉蛋白：凸起的腦回頂部已經變白清得很乾淨，只有凹進去的腦溝深處還是深褐色。而 B 圖，就是把「部分清除的皮質交界區」用高倍顯微鏡放大，對比旁邊 C 圖的徹底清除區。 【主持】那既然藥物只清 A beta、沒有直接去打 Tau，下面 D 圖、E 圖跟 F 圖為什麼這麼震撼？ 【醫師】因為 D 圖是同一片大腦切片改染磷酸化 Tau 蛋白，竟然呈現一模一樣的鏡像！A 圖把 A beta 清乾淨變白的腦回頂部，在 D 圖也跟著變淡、幾乎看不到 Tau，放大看 F 圖不只 Tau 稀疏，微膠細胞也恢復平靜；反觀 A beta 還沒清乾淨的深褐色腦溝，在 E 圖裡滿滿都是深褐色 Tau 纏結跟發炎細胞！藥物只清 A beta，卻讓下游 Tau 跟著減少，這就是人類大腦最直接的眼見為憑！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">🔥 震撼人腦解剖鐵證</span>
+      <h2 class="s-title">眼見為憑！同顆大腦切片對照：Aβ 清乾淨處 Tau 大減，未清處仍在！</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.38;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/brown2026_fig2_autopsy_gyri_sulci.png" alt="Brown 2026 JAMA Fig 2 human autopsy">
+          </div>
+          <div class="fig-cap">原圖：同一片額葉大腦切片染色——(A, C) 腦回頂部 Aβ 徹底清除、腦溝深處仍殘留；(D, E, F) 同一位置磷酸化 Tau（pτ）與微膠細胞發炎在清除區大幅減少，未清腦溝仍密集堆積</div>
+        </div>
+        <div class="col" style="flex: 0.9;">
+          <div class="card coral" style="flex: 1;">
+            <h3>2026 <em>JAMA</em> 賓州大學「完美對照」解剖案例</h3>
+            <ul class="bullets">
+              <li>● <strong>先記住關鍵前提：</strong>新一代單株抗體（Lecanemab／Donanemab）<strong>清除的是 Aβ（Amyloid 類澱粉蛋白），並不是直接清 Tau！</strong></li>
+              <li>● <strong>Aβ 清乾淨處（腦回頂部，A→D、F 圖）：</strong>深褐色 Aβ 斑塊變白清乾淨後，同位置的磷酸化 Tau（pτ）竟也跟著極度稀疏，微膠細胞回到<strong>平靜穩態</strong>！</li>
+              <li>● <strong>Aβ 未清乾淨處（腦溝深處，A→D、E 圖）：</strong>仍殘留深褐色 Aβ 的腦溝裡，Tau 纏結與發炎細胞依然密集堆積。</li>
+            </ul>
+          </div>
+          <div class="banner">
+            <span class="blabel">💪 為什麼這張圖最震撼？</span> 藥物本身<strong>只清 Aβ、沒直接打 Tau</strong>；但這片人腦切片用顯微鏡直接證明：<strong>只要把 Aβ 清乾淨，下游的局部 Tau 與腦發炎就會跟著明顯改善！</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Brown CA, Robinson JL, Wolk DA, Lee EB, et al. <em>JAMA</em> (2026) | DOI: 10.1001/jama.2026.13058 (PMC13358878), Fig. 2</span>
+      <span class="pnum">03 / 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== S03 EVIDENCE 1: LU 2025 FIG 3 ==================== -->
+  <section class="slide" data-title="證據一：斑塊清得越低，p-tau217 與發炎 GFAP 降越低"
+    data-notes="【主持】解剖切片真的太有說服力了！那回到大型臨床試驗，在活生生的病人身上，這張一千五百八十二人的分析圖，X 軸跟 Y 軸要怎麼看呢？ 【醫師】教大家一眼看懂這四張圖！X 軸橫軸代表「治療後大腦裡殘留的類澱粉斑塊量」，越往左邊代表清得越乾淨，橘色點是打新藥 Donanemab 的族群；越往右邊代表斑塊留越多，灰色點是安慰劑組。 【主持】那 Y 軸縱軸呢？我發現負值在上面、正值在下面耶！ 【醫師】你眼力超好！這張圖的 Y 軸是血液指標的變化量，而且負值放在上面、正值放在下面。所以你看 A 圖 p-tau217、B 圖 p-tau181、跟 C 圖代表腦發炎的 GFAP：點點越往左上角跑，代表斑塊清越乾淨，同時上游 Tau 跟腦發炎下降越多、改善越明顯！相反地，越往右下角跑，代表斑塊沒清掉，指標還繼續往上升、持續惡化！ 【主持】哇，三張圖的決定係數 R 平方都高達零點八六到零點八八！那右下角 D 圖為什麼點點散開、線幾乎是平的？ 【醫師】D 圖是代表神經軸突損傷的 NfL，R 平方只有零點零三。這也在誠實提醒我們：壞死的神經線沒辦法復活，所以趁早把斑塊清乾淨、把左上角的上游 Tau 與發炎壓下來，最有價值。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">02 上游明確改善</span>
+      <h2 class="s-title">實證一：斑塊清得越乾淨，上游 p-tau217 與腦發炎 GFAP 同步大降！</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.3;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/lu2025_fig3_biomarkers_twotrack.png" alt="Lu 2025 JAMA Neurol Fig 3">
+          </div>
+          <div class="fig-cap">原圖：TRAILBLAZER-ALZ 2（n=1,582）治療後殘留 Amyloid（Centiloids）越低，p-tau217（R²=0.86）、p-tau181（R²=0.88）與 GFAP（R²=0.87）下降越顯著；NfL（R²=0.03）維持穩定</div>
+        </div>
+        <div class="col" style="flex: 0.95;">
+          <div class="card" style="flex: 1;">
+            <h3>這張圖給醫師與家屬的 3 個強心針</h3>
+            <ul class="bullets">
+              <li>● <strong>上游 Tau 真實降溫：</strong>橘點（Donanemab）將 Amyloid 清到 &lt;25 CL 時，血液 <strong>p-tau217（A）與 p-tau181（B）</strong>顯著反轉下降（群體十等分 R² = 0.86–0.88）。</li>
+              <li>● <strong>大腦發炎同步滅火：</strong>代表星狀膠質細胞發炎活化的 <strong>GFAP（C）</strong>也大幅下降（R² = 0.87），證明清除斑塊能改善整體微環境！</li>
+              <li>● <strong>誠實標示邊界（D 圖）：</strong>代表軸突損傷的 <strong>NfL</strong> 幾乎不動（R² = 0.03），告訴我們「壞掉的神經線無法復活」，因此越早清越有價值。</li>
+            </ul>
+          </div>
+          <div class="banner amber">
+            <span class="blabel">🔍 嚴謹加註：</span>圖中 R² 為十等分群體中位數迴歸（反映群體明確方向），不可直接當作單一個人預測公式。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Lu M et al. <em>JAMA Neurology</em> (2025) 82(12):1255, Fig. 3 | DOI: 10.1001/jamaneurol.2025.3869 (PMID: 41082199)</span>
+      <span class="pnum">04 / 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== S04 EVIDENCE 2: SHCHERBININ 2022 FIG 4 ==================== -->
+  <section class="slide" data-title="證據二：早點清乾淨，能幫皮質 Tau 踩煞車嗎？"
+    data-notes="【主持】那大家一定還會問，除了抽血變漂亮，腦部 Tau PET 影像上的纏結累積速度，也會跟著變慢嗎？ 【醫師】這點我們一定要誠實把二期跟三期的結果一起看。左邊這張是二期試驗的分析：二十四週內達成「完全清除斑塊」的淺色柱，七十六週後全腦新皮質的 Tau 累積慢了約四成二，額葉甚至減緩超過七成！ 【主持】那這很棒啊，為什麼右邊紅框特別提醒三期試驗的結果呢？ 【醫師】因為後來規模更大的三期試驗裡，把所有病人混在一起看，額葉 Tau PET 並沒有重現統計顯著。這正好印證了一件事：想要影響下游纏結，光清一半不夠，關鍵就是「早期低 Tau 階段」加上「清除徹底」。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">02 上游明確改善</span>
+      <h2 class="s-title">實證二：24 週內清乾淨斑塊，二期試驗看見 Tau 累積明顯減速</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="height: 350px;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/shcherbinin2022_fig4bc_tau_slowing.png" alt="Shcherbinin 2022 JAMA Neurol Fig 4B-C">
+        </div>
+        <div class="fig-cap">原圖：TRAILBLAZER-ALZ 二期分析——(B) 76 週各腦區 Tau PET 變化量；(C) 24 週達「完全清除（&lt;24.1 CL）」者較部分清除者更能減緩新皮質與額葉 Tau 累積</div>
+      </div>
+      <div class="row">
+        <div class="card" style="flex: 1.25;">
+          <h3>從「完全清除 vs. 部分清除」學到的關鍵</h3>
+          <ul class="bullets">
+            <li>● <strong>清越乾淨、減速越多：</strong>淺色柱（24 週達完全清除 &lt;24.1 CL）在額葉、頂葉與顳葉的 Tau 增幅皆明顯低於深色柱（安慰劑組），24 週斑塊減少中介了約 62% 的 Tau 效應。</li>
+            <li>● <strong>為何部分清除不夠力？</strong>中間色柱（僅部分清除）的減速幅度明顯較小，解釋了為何過去清除力不足的第一代藥物全數失敗。</li>
+          </ul>
+        </div>
+        <div class="banner coral" style="flex: 0.95;">
+          <div class="blabel">⚖️ 誠實呈現三期結果</div>
+          <p style="margin-top:6px;">後續三期試驗（Sims 2023 <em>JAMA</em>）在<strong>全體族群的額葉 Tau PET 未重現顯著差異</strong>（P=.97），顯示一旦纏結已建立便難以單靠清 Aβ 煞停——更突顯「<strong>低 Tau 早期窗口</strong>」的重要性！</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Shcherbinin S et al. <em>JAMA Neurology</em> (2022) 79(10):1021, Fig. 4B–C | DOI: 10.1001/jamaneurol.2022.2793；對照 Sims JR et al. <em>JAMA</em> (2023)</span>
+      <span class="pnum">05 / 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== S05 MECHANISM: HYPERCONNECTIVITY HIGHWAY ==================== -->
+  <section class="slide" data-title="證據三：清掉 Aβ 如何切斷 Tau 蔓延的高速公路？"
+    data-notes="【主持】醫師，為什麼在「低 Tau 早期」把 A beta amyloid 斑塊清乾淨，效果會差這麼多？背後有什麼機轉嗎？ 【醫師】二零二五年發表在科學轉譯醫學的研究，找到了一個超好懂的機轉，我叫它「火種加高速公路」。 【主持】高速公路？這跟大腦神經網路有關嗎？ 【醫師】沒錯！原本 Tau 只安靜待在記憶核心區，但一旦皮質堆滿 Amyloid 斑塊，它會刺激神經網路出現異常的「過度連結」，就像幫 Tau 蓋了一條通往全腦的高速公路！ 【主持】喔！所以早點清掉 Amyloid，就是趁 Tau 還沒開上高速公路前，先把通道關掉！ 【醫師】完全正確！這也是為什麼低到中度 Tau 的早期患者，打藥減緩退化的幅度可以高達百分之三十五到三十六，遠優於晚期患者。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">03 切斷傳播與長期獲益</span>
+      <h2 class="s-title">實證三：Aβ 幫 Tau 蓋了「擴散高速公路」——及早清斑塊才能關掉它！</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.15;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/roemercassiano2025_fig4_hyperconnectivity.png" alt="Roemer-Cassiano 2025 Sci Transl Med Fig 4">
+          </div>
+          <div class="fig-cap">原圖：(A–B) Tau 震央連結越強，全腦 Tau 累積越快；(C–D) Aβ 透過誘發神經元過度連結（Connectivity increase）加速 Tau 跨腦區傳播</div>
+        </div>
+        <div class="col" style="flex: 1;">
+          <div class="card navy" style="flex: 1;">
+            <h3>用「火種＋高速公路」看懂為何要治療 Amyloid</h3>
+            <ul class="bullets">
+              <li>● <strong>Aβ 是「加速器」：</strong>這篇 2025 年研究在 ADNI（n=140）與 A4 臨床前世代（n=345）雙重驗證——Aβ 斑塊會讓神經網路過度活躍同步，加速 Tau 從震央擴散到頂葉與額葉。</li>
+              <li>● <strong>清掉 Aβ 的實質價值：</strong>移除 Aβ 能平息異常過度連結與上游 p-tau217 訊號，減少新的 Tau 跨區播種。</li>
+              <li>● <strong>為何不能等到晚期？</strong>一旦 Tau 已經透過高速公路鋪滿全腦皮質，就會轉為「自我延續」模式，這時才拆掉 Aβ 助燃劑就太慢了。</li>
+            </ul>
+          </div>
+          <div class="banner">
+            <span class="blabel">🚀 治療信心來源：</span>這解釋了為什麼臨床試驗中，<strong>「低／中度 Tau」早期患者</strong>接受抗類澱粉治療的減緩幅度高達 <strong>35%–36%</strong>，遠優於高 Tau 晚期患者！
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Roemer-Cassiano SN et al. <em>Science Translational Medicine</em> (2025) Fig. 4 | PMID: 39841807；另參考 Sims JR et al. <em>JAMA</em> (2023)</span>
+      <span class="pnum">06 / 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== S06 LONG-TERM CLINICAL BENEFIT ==================== -->
+  <section class="slide" data-title="證據四：清得越乾淨、越早治，36 個月差距持續拉大！"
+    data-notes="【主持】講了這麼多抽血跟影像，家屬最在乎的還是：長輩實際的記憶跟生活自理能力真的有差嗎？左邊上下兩張臨床圖，請醫師帶我們一步步看！ 【醫師】先看上面這張 Donanemab 的臨床量表圖，橫軸一樣是殘留斑塊量，縱軸最右邊寫著向下箭頭「惡化」。我們從最左上的橘色點點開始看：這些是斑塊清到接近零的打藥組病人，位置最高，代表認知與生活功能退化最少、多爭取了約七個半月的獨立生活時間！ 【主持】那一路往右下角的灰色點點看過去呢？ 【醫師】越往右下角的灰色點點，代表殘留斑塊越多的安慰劑組病人，認知量表分數一路往下掉、退化越來越嚴重，相關性高達零點八七！ 【主持】那下面這張追蹤三年的 Lecanemab 圖，藍線跟紅線又代表什麼？ 【醫師】下面這張的橫軸是追蹤月數，一直追到第三十六個月；縱軸是「惡化到下一個失智分期的比率」。你可以清楚看到，下方這條淺藍線是持續打 Lecanemab 的治療組，上方這條紅線是未治療的 ADNI 自然病程對照組。隨著時間拉長到三年，藍線跟紅線的距離越拉越開，藍線惡化到下一分期的風險足足比紅線降低百分之三十一！多守住的半年到一年，對家庭來說都是無價的清醒時光。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">03 切斷傳播與長期獲益</span>
+      <h2 class="s-title">實證四：斑塊清越低、越早起步，臨床保護力在 36 個月持續擴大！</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="col" style="flex: 1.25;">
+          <div class="fig-card" style="flex: 1;">
+            <div class="fig-wrap" onclick="openLightbox(this)">
+              <span class="zoom-pill">🔍 點擊放大原圖</span>
+              <img src="assets/figures/lu2025_fig2_amyloid_clinical.png" alt="Lu 2025 Fig 2">
+            </div>
+            <div class="fig-cap">原圖（上）：Donanemab 治療後殘留 Amyloid 越低，76 週認知退化越慢（iADRS R²=0.73；CDR-SB R²=0.87）</div>
+          </div>
+          <div class="fig-card" style="flex: 1;">
+            <div class="fig-wrap" onclick="openLightbox(this)">
+              <span class="zoom-pill">🔍 點擊放大原圖</span>
+              <img src="assets/figures/vandyck2025_fig5_time_to_worsening.png" alt="van Dyck 2025 Fig 5">
+            </div>
+            <div class="fig-cap">原圖（下）：Lecanemab 36 個月延伸——<strong>藍線（Lecanemab）</strong>較<strong>紅線（未治療對照 ADNI）</strong>惡化至下一分期風險降低 31%（HR=0.692, P=0.00003）</div>
+          </div>
+        </div>
+        <div class="col" style="flex: 0.9;">
+          <div class="card" style="flex: 1;">
+            <h3>把數據翻譯成家屬聽得懂的「真實時間」</h3>
+            <ul class="bullets">
+              <li>● <strong>Donanemab（低／中 Tau 組）：</strong>76 週減緩退化 <strong>35%–36%</strong>，相當於幫患者多爭取約 <strong>7.5 個月</strong>的獨立生活時間，且 80% 可達清除後停藥。</li>
+              <li>● <strong>Lecanemab（36 個月追蹤）：</strong>18 個月延緩約 5 個月；持續治療至 3 年，早起步組與延遲組曲線持續分開（進展風險降 30%），且血漿 p-tau217 持續受抑制。</li>
+              <li>● <strong>每多守住半年到一年：</strong>對家庭而言，代表多一年能認得家人、自己吃飯、享受旅行與家庭聚會！</li>
+            </ul>
+          </div>
+          <div class="banner amber">
+            <span class="blabel">📌 誠實附註：</span>36 個月為開放標籤延伸研究（OLE），長期疾病修飾定論仍持續追蹤驗證中。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Lu M et al. <em>JAMA Neurology</em> (2025) Fig. 2 (PMID: 41082199)；van Dyck CH et al. <em>Alzheimers Dement</em> (2025) Fig. 5 | DOI: 10.1002/alz.70905</span>
+      <span class="pnum">07 / 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== S07 HONEST LIMITS & FUTURE ==================== -->
+  <section class="slide" data-title="誠實面對邊界：為何單清 Aβ 無法 100% 停住病程？"
+    data-notes="【主持】聽完這些證據真的安心很多。不過我也想幫家屬問一句實在話：為什麼清掉八成斑塊，還是只能「踩煞車」，沒辦法百分之百停住退化？ 【醫師】真正穩固的信心，來自不誇大、看清邊界。科學界整理出四個原因：第一，斑塊早在發病前十五到三十年就先點火了；第二，已成形的下游纏結會自我延續。 【主持】另外兩個原因呢？ 【醫師】第三是還有基因、腦發炎跟代謝等平行路徑；第四則是高齡長輩常合併腦血管病變等混合病理。就像高血壓藥沒辦法讓血管變回二十歲，但能大幅預防中風一樣，現在先靠抗類澱粉藥物守住腦本，同時迎接未來抗 Tau 藥物的組合拳！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 理性期待與展望</span>
+      <h2 class="s-title">誠實看清邊界：為何清掉 80% 斑塊是「踩煞車」而非「完全停住」？</h2>
+    </div>
+    <div class="s-main" style="justify-content:space-between;">
+      <table>
+        <thead><tr><th style="width:22%;">四大科學原因</th><th style="width:42%;">大腦裡發生的真實機制</th><th style="width:36%;">給病患與家屬的正確治療策略</th></tr></thead>
+        <tbody>
+          <tr><td>1. 時間脫鉤<br>（起跑太晚）</td><td>Aβ 比症狀早 15–30 年堆積，發病時下游 Tau 纏結往往已在海馬迴與顳葉建立。</td><td><strong>把握輕度認知障礙（MCI）或極早期</strong>，不要等到中重度才考慮治療。</td></tr>
+          <tr><td>2. 下游纏結自我延續</td><td>已成形的 NFT 纏結部分脫離 Aβ 驅動（故三期全體額葉 Tau PET 未逆轉、NfL 未降）。</td><td>建立正確期待：目標是<strong>減緩退化 27–36%、多爭取獨立生活時間</strong>，而非回復年輕。</td></tr>
+          <tr><td>3. Aβ 獨立平行路徑</td><td>APOE、微膠細胞發炎、內體與脂質代謝異常也會獨立推動部分 Tau 變化。</td><td>藥物之外，同步<strong>控三高、顧睡眠、規律運動、矯正聽力</strong>，全面降低發炎。</td></tr>
+          <tr><td>4. 未來組合療法趨勢</td><td>單打 Aβ 已證實能降上游 p-tau217 與 GFAP；下一步正是針對下游纏結的「抗 Tau 藥物」。</td><td>現在先靠抗 Aβ <strong>守住大腦本錢、延緩進入中重度</strong>，為未來合併新療法爭取時間！</td></tr>
+        </tbody>
+      </table>
+      <div class="banner">
+        <span class="blabel">🧭 一句話建立健康信心：</span>就像高血壓藥與降膽固醇藥無法讓老化的血管變回 20 歲，但能大幅延緩中風與心臟病一樣——<strong>及早清除 Amyloid 能真實關掉上游 p-tau217 與發炎開關，為家庭爭取最珍貴的清醒歲月！</strong>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>資料綜合：McDade E et al. (2025); Roemer-Cassiano SN et al. (2025); Sims JR et al. (2023); Fox NC et al. <em>Lancet</em> (2025) PMID: 40997839</span>
+      <span class="pnum">08 / 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== S09 3-STAGE VISUAL COMPARISON ==================== -->
+  <section class="slide" data-title="三階段總覽：不同 Tau 起跑點清掉 Amyloid 的效果"
+    data-notes="【主持】這一頁把腦內 Tau 蛋白的三個階段直接並排對照，讓家屬一眼看懂，在不同起跑點清掉 Amyloid 效果差多少！ 【醫師】先看最左邊綠色的「階段一：早期低 Tau 黃金窗」，也就是輕度認知障礙或極早期階段。這時清掉斑塊，上游 p-tau217 跟發炎大幅下降，最有機會切斷過度連結高速公路，臨床退化可以減緩約三成五到三成六，是信心最高的黃金期！ 【主持】那中間黃色的「階段二：中度 Tau 階段」呢？ 【醫師】進入輕度失智的中度階段，清斑塊依然能讓上游指標明顯降溫，雖然消不掉已形成的纏結，但仍能減緩約兩成二到兩成九的退化，三年持續受益，建議搭配非藥物護腦同步進行。 【主持】最後看到最右邊紅色的「階段三：晚期廣泛高 Tau」，也就是中重度失智了。 【醫師】到了這個階段，Tau 纏結已經鋪滿全腦並自我延續，單靠抗類澱粉新藥的效益非常有限，不建議硬打，照護重心應該轉向症狀藥物、安全環境與長照資源。看懂三個階段的差別，就能幫家人做出最不後悔的決定。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 治療時機三階段對照</span>
+      <h2 class="s-title">在不同「Tau 起跑點」清掉 Amyloid，三個階段效果一目了然！</h2>
+    </div>
+    <div class="s-main">
+      <div class="stage3-grid">
+        <div class="st3-card">
+          <div class="st3-pill">🟢 階段一：早期低 Tau 黃金窗</div>
+          <div class="st3-title">MCI ／ 極早期阿茲海默症</div>
+          <div class="st3-sub">Aβ 陽性，Tau 仍局限內側顳葉（Braak I–II）</div>
+          <div class="st3-box"><small>上游 p-tau217 與發炎 GFAP</small><strong>✅ 顯著大幅下降，有效關掉上游毒性開關</strong></div>
+          <div class="st3-box"><small>下游 Tau 纏結擴散</small><strong>🛡️ 最有機會切斷 Aβ 過度連結高速公路</strong></div>
+          <div class="st3-box"><small>臨床減緩幅度與策略</small><strong>📉 減緩約 35–36%（多爭取 7.5 個月以上獨立期）；積極評估早期治療！</strong></div>
+        </div>
+        <div class="st3-card amber">
+          <div class="st3-pill">🟡 階段二：中度 Tau 階段</div>
+          <div class="st3-title">輕度阿茲海默失智</div>
+          <div class="st3-sub">Aβ 陽性，Tau 進入邊緣與側顳葉（Braak III–IV）</div>
+          <div class="st3-box"><small>上游 p-tau217 與發炎 GFAP</small><strong>✅ 仍隨斑塊清除明顯下降，發炎同步降溫</strong></div>
+          <div class="st3-box"><small>下游 Tau 纏結擴散</small><strong>⚖️ 無法消除已存在纏結，但減少新增擴散</strong></div>
+          <div class="st3-box"><small>臨床減緩幅度與策略</small><strong>📉 減緩約 22–29%，36 個月持續受益；搭配非藥物護腦同步進行</strong></div>
+        </div>
+        <div class="st3-card red">
+          <div class="st3-pill">🔴 階段三：晚期廣泛高 Tau</div>
+          <div class="st3-title">中重度阿茲海默失智</div>
+          <div class="st3-sub">Tau 已廣泛鋪滿全腦新皮質（Braak V–VI）</div>
+          <div class="st3-box"><small>上游 p-tau217 與發炎 GFAP</small><strong>⚠️ 雖可能微降，但已難逆轉整體退化</strong></div>
+          <div class="st3-box"><small>下游 Tau 纏結擴散</small><strong>❌ 廣泛纏結與神經損傷（NfL）已自我延續</strong></div>
+          <div class="st3-box"><small>臨床減緩幅度與策略</small><strong>🚫 現行抗類澱粉單藥效益有限，重心轉向症狀藥物與安全長照</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>分期依據：Sims JR et al. <em>JAMA</em> (2023); Lu M et al. <em>JAMA Neurol</em> (2025); Roemer-Cassiano SN et al. <em>Sci Transl Med</em> (2025); van Dyck CH et al. (2025)</span>
+      <span class="pnum">09 / 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== S09 INTERACTIVE QUIZ ==================== -->
+  <section class="slide" data-title="互動快問快答：建立正確治療信心"
+    data-notes="【主持】快到尾聲了，我們用三題快問快答，幫大家把今天最重要的觀念一次鎖進腦袋裡！ 【醫師】第一題：抽血看到 p-tau217 跟 GFAP 大幅下降，是代表所有 Tau 纏結都消失了，還是代表上游開關被關掉了？ 【主持】答案是 B！代表關掉了上游 A beta 驅動的磷酸化與發炎開關。那第二題，二零二五年 DIAN-TU 研究發現，只有清「纖維狀斑塊」的新藥才能降 p-tau217，只清單體的舊藥無效！ 【醫師】沒錯！第三題也提醒大家：早期治療不是讓記憶隔天恢復如初，而是趁低 Tau 黃金窗提早踩煞車，為家庭爭取更多清醒自理的寶貴歲月。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 互動演練</span>
+      <h2 class="s-title">3 題快問快答：確認你已掌握「清 Amyloid 與 Tau」的科學真相！</h2>
+    </div>
+    <div class="s-main">
+      <div class="quiz-grid">
+        <div class="q-card">
+          <h4>Q1. 接受抗類澱粉新藥治療後，抽血發現 p-tau217 與 GFAP 明顯下降，這代表什麼？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 代表大腦裡所有已形成的 Tau 纏結已經 100% 消失</button>
+          <button class="q-opt" data-ans="true" onclick="answerQuiz(this, true)">B. 代表清除斑塊已有效關掉「上游 Aβ 驅動的 Tau 磷酸化與腦發炎開關」</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 代表檢驗誤差，清 Amyloid 不可能影響任何 Tau 指標</button>
+          <div class="q-fb">✅ <strong>解析：</strong>這正是「雙軌模型」的核心：p-tau217 與 GFAP 下降證實上游病理軸確實改善，但已成形的下游纏結無法逆轉，因此治療強調趁早。</div>
+        </div>
+        <div class="q-card">
+          <h4>Q2. 2025 年 DIAN-TU 研究比較不同抗類澱粉藥發現，哪一種策略才能真正讓上游 p-tau217 下降？</h4>
+          <button class="q-opt" data-ans="true" onclick="answerQuiz(this, true)">A. 能實質清除腦內「纖維狀 Aβ 斑塊」的單株抗體</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">B. 只結合游離 Aβ 單體、不清斑塊的第一代抗體（如 Solanezumab）</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 兩者效果完全一樣</button>
+          <div class="q-fb">✅ <strong>解析：</strong>McDade 2025 證實只清單體的 Solanezumab 對所有 Tau 指標皆無效，唯有清掉斑塊才能拉低 p-tau217，大幅強化新一代抗斑塊療法的機轉信心！</div>
+        </div>
+        <div class="q-card">
+          <h4>Q3. 既然單靠清 Amyloid 無法讓退化完全歸零，為什麼早期治療仍具高度價值？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 因為打完一針隔天記憶就會完全恢復如初</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">B. 因為中重度失智階段打的效果比輕度期更好</button>
+          <button class="q-opt" data-ans="true" onclick="answerQuiz(this, true)">C. 趁低 Tau 窗口提早踩煞車，可減緩退化 35% 左右、36 個月持續擴大差距，多爭取寶貴自理歲月</button>
+          <div class="q-fb">✅ <strong>解析：</strong>早期低／中 Tau 窗口介入獲益最大（延緩約 7.5 個月以上獨立期，3 年進展風險降 30%），同時為未來結合抗 Tau 療法保留珍貴腦本。</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>互動評量依據：McDade E et al. (2025); Lu M et al. (2025); Sims JR et al. (2023); van Dyck CH et al. (2025)</span>
+      <span class="pnum">10 / 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== S10 SUMMARY & REFERENCES ==================== -->
+  <section class="slide" data-title="總結與完整學術文獻出處"
+    data-notes="【主持】最後幫大家用四句話把今天的科學實證帶回家！ 【醫師】第一，人腦解剖與大型臨床都證實，清掉 Amyloid 確實能顯著改善局部 Tau 病理、上游 p-tau217 與腦發炎。第二，只有清斑塊的新藥做得到，證明治療方向完全正確。 【主持】第三，越早在低 Tau 黃金窗介入，越能切斷擴散高速公路，在三年追蹤中持續拉大保護差距。第四，搭配控三高、顧睡眠與未來的抗 Tau 療法，我們對抗阿茲海默症的武器正越來越強大！ 【醫師】所有七張國際期刊原圖與 DOI 出處都整理在畫面下方，建議帶著這些資料跟您的神經內科醫師討論。感謝大家的收看，我們下集見！ 【主持】大家拜拜！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">總結與出處</span>
+      <h2 class="s-title">4 句話帶走治療信心 ＆ 本簡報國際期刊原圖與文獻出處</h2>
+    </div>
+    <div class="s-main">
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:16px;">
+        <div class="card" style="padding:14px 18px 14px 22px;">
+          <h3>1. 上游確實改善</h3>
+          <p style="font-size:16.5px; line-height:1.48;">清掉斑塊可讓 p-tau217、p-tau181 與腦發炎 GFAP 同步大幅下降。</p>
+        </div>
+        <div class="card navy" style="padding:14px 18px 14px 22px;">
+          <h3>2. 靶點方向正確</h3>
+          <p style="font-size:16.5px; line-height:1.48;">唯清斑塊能降上游 Tau（舊藥清單體無效），證實新藥確實打中上游開關。</p>
+        </div>
+        <div class="card" style="padding:14px 18px 14px 22px;">
+          <h3>3. 越早清獲益越大</h3>
+          <p style="font-size:16.5px; line-height:1.48;">低 Tau 黃金窗介入可切斷過度連結擴散，36 個月持續擴大保護差距。</p>
+        </div>
+        <div class="card coral" style="padding:14px 18px 14px 22px;">
+          <h3>4. 理性期待＋組合拳</h3>
+          <p style="font-size:16.5px; line-height:1.48;">現階段目標是「踩煞車爭取時間」，並迎接未來抗 Aβ＋抗 Tau 雙管齊下。</p>
+        </div>
+      </div>
+
+      <div style="flex:1; background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:18px 24px; overflow-y:auto;">
+        <h3 style="font-size:19px; color:var(--navy); margin-bottom:12px;">📚 本簡報使用之國際期刊原圖與文獻出處（Peer-Reviewed References）</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px 28px; font-size:15px; line-height:1.5; color:var(--slate);">
+          <div><strong>1.</strong> Lu M, Kim MJ, Collins EC, et al. Posttreatment Amyloid Levels and Clinical Outcomes Following Donanemab (TRAILBLAZER-ALZ 2). <em>JAMA Neurology</em>. 2025;82(12):1251–1256. DOI: <code>10.1001/jamaneurol.2025.3869</code>（原圖：Fig. 2, 3）</div>
+          <div><strong>4.</strong> van Dyck CH, et al. Long-Term Safety and Efficacy of Lecanemab in Early AD (Clarity AD OLE). <em>Alzheimer's &amp; Dementia</em>. 2025. DOI: <code>10.1002/alz.70905</code>（原圖：Fig. 5）</div>
+          <div><strong>2.</strong> Shcherbinin S, Evans CD, Lu M, et al. Association of Amyloid Reduction After Donanemab Treatment With Tau Pathology and Clinical Outcomes (TRAILBLAZER-ALZ). <em>JAMA Neurology</em>. 2022;79(10):1015–1024. DOI: <code>10.1001/jamaneurol.2022.2793</code>（原圖：Fig. 4B–C）</div>
+          <div><strong>5.</strong> Mattsson-Carlgren N, et al. Soluble P-tau217 reflects amyloid and tau pathology and mediates the association of amyloid with tau. <em>EMBO Molecular Medicine</em>. 2021;13:e14022. DOI: <code>10.15252/emmm.202114022</code>（原圖：Fig. 7）</div>
+          <div><strong>3.</strong> Roemer-Cassiano SN, et al. Amyloid-associated hyperconnectivity drives tau spreading across connected brain regions. <em>Science Translational Medicine</em>. 2025. PMID: <code>39841807</code>（原圖：Fig. 4）</div>
+          <div><strong>6.</strong> Brown CA, Wolk DA, Lee EB, et al. Clinicopathologic Evaluation of Amyloid Clearance in Alzheimer Disease. <em>JAMA</em>. 2026. DOI: <code>10.1001/jama.2026.13058</code>（PMC13358878，原圖：Fig. 2）；McDade E et al. (2025); Sims JR et al. <em>JAMA</em> (2023)</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>衛教聲明：本簡報為醫學教育與科普用途，抗類澱粉療法之適用資格、APOE4 檢測與風險效益請諮詢神經內科專科醫師。</span>
+      <span class="pnum">11 / 11</span>
+    </div>
+  </section>
+
+</div>
+
+<div class="notes-drawer" id="notesDrawer">
+  <h5>🎙️ 講者備忘稿（按 N 關閉）</h5>
+  <p id="notesText"></p>
+</div>
+
+<div class="controls">
+  <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">🏠 總目錄</a>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" onclick="prevSlide()">← 上一頁</button>
+  <span id="slideCounter" style="font-weight:700; min-width:56px; text-align:center;">01 / 11</span>
+  <button class="ctrl-btn" onclick="nextSlide()">下一頁 →</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnAudio" onclick="toggleAudio()">🔊 播放語音 (P)</button>
+  <button class="ctrl-btn" id="btnAuto" onclick="toggleAutoPlay()">🔁 自動連播：關</button>
+  <button class="ctrl-btn" id="btnSpeed" onclick="cycleSpeed()">1.0x</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnGrid" onclick="toggleGrid()">📑 目錄 (G)</button>
+  <button class="ctrl-btn" id="btnNotes" onclick="toggleNotes()">🎙️ 講稿 (N)</button>
+  <button class="ctrl-btn" onclick="window.print()">🖨️ PDF</button>
+</div>
+<audio id="slideAudio" preload="metadata"></audio>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt="">
+  <div class="lightbox-cap" id="lbCap"></div>
+</div>
+
+<div class="grid-modal" id="gridModal" onclick="if(event.target===this) toggleGrid()">
+  <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; color:#FFF;">
+    <h2 style="font-size:22px;">📑 投影片總覽（點擊跳轉）</h2>
+    <button class="ctrl-btn" onclick="toggleGrid()">✕ 關閉 (Esc)</button>
+  </div>
+  <div class="grid-list" id="gridList"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const audioEl = document.getElementById('slideAudio');
+  let cur = 0, autoPlay = false, speedIdx = 0;
+  const speeds = [1.0, 1.15, 1.25, 0.9];
+
+  if (new URLSearchParams(location.search).get('video') === '1') {
+    document.body.classList.add('video-mode');
+  }
+
+  function updateAudioBtn(playing) {
+    const btn = document.getElementById('btnAudio');
+    btn.textContent = playing ? '⏸ 暫停語音 (P)' : '🔊 播放語音 (P)';
+    btn.classList.toggle('active', playing);
+  }
+  function loadSlideAudio(idx, shouldPlay = false) {
+    // web-only edition (audio disabled)
+    audioEl.playbackRate = speeds[speedIdx];
+    if (shouldPlay) audioEl.play().then(() => updateAudioBtn(true)).catch(() => updateAudioBtn(false));
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAudio() {
+    if (audioEl.paused) audioEl.play().then(() => updateAudioBtn(true)).catch(() => {});
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAutoPlay() {
+    autoPlay = !autoPlay;
+    const btn = document.getElementById('btnAuto');
+    btn.textContent = autoPlay ? '🔁 自動連播：開' : '🔁 自動連播：關';
+    btn.classList.toggle('active', autoPlay);
+    if (autoPlay && audioEl.paused) toggleAudio();
+  }
+  function cycleSpeed() {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    audioEl.playbackRate = speeds[speedIdx];
+    document.getElementById('btnSpeed').textContent = `${speeds[speedIdx].toFixed(2).replace(/0$/, '')}x`;
+  }
+  audioEl.addEventListener('ended', () => {
+    updateAudioBtn(false);
+    if (autoPlay && cur < slides.length - 1) setTimeout(() => renderSlide(cur + 1, true), 500);
+  });
+
+  function renderSlide(idx, playVoice = false) {
+    cur = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    document.getElementById('slideCounter').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    document.getElementById('progressFill').style.width = `${((cur + 1) / slides.length) * 100}%`;
+    document.getElementById('notesText').textContent = slides[cur].dataset.notes || '';
+    loadSlideAudio(cur, playVoice || autoPlay);
+    buildGrid();
+  }
+  function nextSlide() { renderSlide(cur + 1); }
+  function prevSlide() { renderSlide(cur - 1); }
+  function goSlide(i) { renderSlide(i); document.getElementById('gridModal').classList.remove('open'); }
+  function toggleNotes() {
+    const d = document.getElementById('notesDrawer');
+    d.classList.toggle('open');
+    document.getElementById('btnNotes').classList.toggle('active', d.classList.contains('open'));
+  }
+  function toggleGrid() { document.getElementById('gridModal').classList.toggle('open'); }
+  function buildGrid() {
+    document.getElementById('gridList').innerHTML = slides.map((s, i) => `
+      <div class="grid-item ${i === cur ? 'cur' : ''}" onclick="goSlide(${i})">
+        <div class="gnum">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+        <div class="gtitle">${s.dataset.title || ''}</div>
+      </div>`).join('');
+  }
+  function openLightbox(wrap) {
+    document.getElementById('lbImg').src = wrap.querySelector('img').src;
+    const cap = wrap.parentElement.querySelector('.fig-cap');
+    document.getElementById('lbCap').textContent = cap ? cap.textContent : '';
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+  // Interactive Stage Simulator (Slide 8)
+  const stageData = {
+    low: {
+      border: '#0F766E', bg: '#D1FAE5', col: '#065F46',
+      badge: '🟢 最佳治療黃金窗口（信心最高！）',
+      head: '趁 Tau 高速公路還沒塞滿前關掉 Aβ 開關，獲益最大！',
+      up: '✅ 顯著大幅下降，有效平息上游毒性訊號與發炎（GFAP）',
+      down: '🛡️ 最有機會阻斷 Aβ 過度連結所驅動的新皮質蔓延',
+      clin: '📉 減緩退化約 35%–36%（多爭取 7.5 個月以上獨立期）',
+      act: '建議與神經內科完整評估 APOE4 與 MRI，積極討論早期治療'
+    },
+    med: {
+      border: '#D97706', bg: '#FEF3C7', col: '#92400E',
+      badge: '🟡 仍具明確延緩價值（把握中度窗口）',
+      head: '上游訊號依然顯著下降，但部分已成形纏結會持續緩慢進展',
+      up: '✅ p-tau217、p-tau181 與 GFAP 仍隨斑塊清除明顯下降',
+      down: '⚖️ 無法消除已存在之纏結，但可減少後續新增擴散動能',
+      clin: '📉 整體減緩退化約 22%–29%，36 個月早起步仍具優勢',
+      act: '評估生活功能、ARIA 風險與家庭期待，搭配非藥物護腦同步進行'
+    },
+    high: {
+      border: '#DC2626', bg: '#FEE2E2', col: '#991B1B',
+      badge: '🔴 超出抗類澱粉單藥黃金窗（重點轉向照護）',
+      head: '廣泛新皮質 Tau 已進入自我延續階段，單清 Aβ 效益極有限',
+      up: '⚠️ 雖仍可能部分降低血中 p-tau217，但難以逆轉整體退化',
+      down: '❌ 廣泛纏結與神經退化（NfL）已脫離 Aβ 驅動',
+      clin: '🚫 現行抗類澱粉單株抗體不建議用於中重度失智階段',
+      act: '以傳統症狀治療藥物、非藥物認知促進、安全照護與長照資源為主'
+    }
+  };
+  function setStage(k) {
+    document.querySelectorAll('.stage-btn').forEach(b => b.classList.toggle('active', b.dataset.st === k));
+    const d = stageData[k];
+    document.getElementById('simOut').style.borderColor = d.border;
+    const bg = document.getElementById('simBadge');
+    bg.style.background = d.bg; bg.style.color = d.col; bg.textContent = d.badge;
+    document.getElementById('simHead').textContent = d.head;
+    document.getElementById('simUp').textContent = d.up;
+    document.getElementById('simDown').textContent = d.down;
+    document.getElementById('simClin').textContent = d.clin;
+    document.getElementById('simAct').textContent = d.act;
+  }
+  if (document.getElementById('simOut')) setStage('low');
+
+  function answerQuiz(btn, isCorrect) {
+    const card = btn.closest('.q-card');
+    card.querySelectorAll('.q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    card.querySelector('.q-fb').classList.add('show');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeLightbox(); document.getElementById('gridModal').classList.remove('open'); return; }
+    if (document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key === 'Home') renderSlide(0);
+    else if (e.key === 'End') renderSlide(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'g' || e.key === 'G') toggleGrid();
+    else if (e.key === 'p' || e.key === 'P') toggleAudio();
+  });
+
+  const initHash = Number((location.hash.match(/slide=(\d+)/) || [])[1]);
+  renderSlide(initHash ? initHash - 1 : 0);
+</script>
+</body>
+</html>

@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>抽一管血就能測阿茲海默症？看懂 p-tau217 血液篩檢｜互動式大眾衛教簡報</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --teal: #0F766E;
+    --teal-soft: #E6F4F1;
+    --coral: #C2410C;
+    --coral-soft: #FFF1EB;
+    --amber-soft: #FEF3C7;
+    --ivory: #F8FAFC;
+    --surface: #FFFFFF;
+    --ink: #1E293B;
+    --slate: #475569;
+    --muted: #64748B;
+    --border: #CBD5E1;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; width: 100%;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    background: #0F172A; color: var(--ink); overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: rgba(255,255,255,0.12); z-index: 100; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #14B8A6, #38BDF8); width: 10%; transition: width 0.35s ease; }
+
+  .deck-stage { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px 20px 68px 20px; }
+  .slide {
+    display: none; width: min(1320px, 100%); height: min(760px, 100%);
+    background: var(--ivory); border-radius: 18px;
+    box-shadow: 0 12px 36px rgba(15,23,42,0.18);
+    overflow: hidden; flex-direction: column; position: relative;
+  }
+  .slide.active { display: flex; }
+
+  /* Cover */
+  .slide.cover { background: linear-gradient(135deg, #102440 0%, #1B365D 60%, #115E59 100%); color: #FFF; flex-direction: row; }
+  .cover-s1 { width: 22px; background: #14B8A6; flex-shrink: 0; }
+  .cover-s2 { width: 7px; background: #F97316; flex-shrink: 0; }
+  .cover-body { flex: 1; padding: 50px 60px 38px 54px; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-kicker { color: #5EEAD4; font-size: 16px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 12px; }
+  .cover-title { font-size: clamp(28px, 3.2vw, 44px); font-weight: 800; line-height: 1.22; margin-bottom: 16px; }
+  .cover-sub { color: #E2E8F0; font-size: 17px; line-height: 1.55; max-width: 960px; }
+  .cover-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0; }
+  .cover-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(94,234,212,0.35); border-radius: 12px; padding: 18px; cursor: pointer; transition: all 0.2s; }
+  .cover-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.15); }
+  .cover-card h4 { color: #5EEAD4; font-size: 16px; margin-bottom: 8px; }
+  .cover-card p { color: #F1F5F9; font-size: 13.5px; line-height: 1.45; }
+  .cover-meta { display: flex; justify-content: space-between; color: #94A3B8; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 14px; }
+
+  /* Standard slide */
+  .s-topbar { height: 6px; background: var(--navy); flex-shrink: 0; }
+  .s-header { display: flex; align-items: center; gap: 16px; padding: 15px 36px 12px 36px; border-bottom: 1.5px solid var(--border); background: var(--surface); flex-shrink: 0; }
+  .badge { background: var(--teal); color: #FFF; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+  .badge.coral { background: var(--coral); }
+  .badge.navy { background: var(--navy); }
+  .s-title { font-size: clamp(19px, 1.9vw, 25px); font-weight: 800; color: var(--navy); }
+  .s-main { flex: 1; padding: 18px 36px 14px 36px; display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow-y: auto; }
+  .row { display: flex; gap: 18px; flex: 1; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+
+  .fig-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 10px 14px 8px 14px; display: flex; flex-direction: column; min-height: 0; position: relative; }
+  .fig-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: zoom-in; position: relative; }
+  .fig-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.2s; }
+  .fig-wrap:hover img { transform: scale(1.015); }
+  .zoom-pill { position: absolute; top: 8px; right: 8px; background: rgba(15,23,42,0.72); color: #FFF; font-size: 11.5px; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+  .fig-cap { font-size: 12.5px; color: var(--slate); text-align: center; margin-top: 6px; line-height: 1.35; }
+
+  .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px 18px 14px 22px; position: relative; display: flex; flex-direction: column; justify-content: center; }
+  .card::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 6px; border-radius: 0 4px 4px 0; background: var(--teal); }
+  .card.coral::before { background: var(--coral); }
+  .card.navy::before { background: var(--navy); }
+  .card h3 { font-size: 16.5px; font-weight: 800; color: var(--teal); margin-bottom: 8px; }
+  .card.coral h3 { color: var(--coral); }
+  .card.navy h3 { color: var(--navy); }
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .bullets li { font-size: 14px; line-height: 1.45; color: var(--ink); }
+  .bullets li strong { color: var(--navy); }
+
+  .banner { border-radius: var(--radius); padding: 12px 18px; border: 1.5px solid var(--teal); background: var(--teal-soft); font-size: 14px; line-height: 1.45; }
+  .banner.coral { border-color: var(--coral); background: var(--coral-soft); }
+  .banner.amber { border-color: #D97706; background: var(--amber-soft); }
+  .banner .blabel { font-weight: 800; color: var(--teal); }
+  .banner.coral .blabel { color: var(--coral); }
+  .banner.amber .blabel { color: #B45309; }
+
+  table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+  th { background: var(--navy); color: #FFF; font-size: 13.5px; font-weight: 700; padding: 10px 12px; text-align: left; }
+  td { font-size: 13.2px; line-height: 1.4; padding: 9px 12px; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+  td:first-child { font-weight: 700; color: var(--navy); }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  /* Interactive Traffic-Light & Age Simulator (Slide 8) */
+  .sim-wrap { display: grid; grid-template-columns: 1fr 1.35fr; gap: 18px; flex: 1; min-height: 0; }
+  .sim-panel { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .zone-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .z-btn { border: 2px solid var(--border); background: #F8FAFC; border-radius: 12px; padding: 12px 8px; cursor: pointer; font-family: inherit; text-align: center; transition: all 0.15s; }
+  .z-btn strong { display: block; font-size: 15px; margin-bottom: 3px; }
+  .z-btn span { font-size: 12px; color: var(--slate); }
+  .z-btn.active.green { border-color: #059669; background: #D1FAE5; color: #065F46; }
+  .z-btn.active.yellow { border-color: #D97706; background: #FEF3C7; color: #92400E; }
+  .z-btn.active.red { border-color: #DC2626; background: #FEE2E2; color: #991B1B; }
+  .age-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .a-btn { border: 1.5px solid var(--border); background: #F8FAFC; border-radius: 10px; padding: 10px; font-size: 14px; font-weight: 700; color: var(--navy); cursor: pointer; font-family: inherit; }
+  .a-btn.active { border-color: var(--teal); background: var(--teal); color: #FFF; }
+  .sim-out { background: var(--surface); border: 2px solid var(--teal); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .sim-badge { display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 15px; font-weight: 800; width: fit-content; }
+  .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sim-stat { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .sim-stat small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+  .sim-stat strong { font-size: 16px; color: var(--navy); }
+
+  /* Quiz (Slide 9) */
+  .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; }
+  .q-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .q-card h4 { font-size: 14.5px; color: var(--navy); line-height: 1.38; }
+  .q-opt { text-align: left; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 8px 10px; font-size: 13px; cursor: pointer; font-family: inherit; color: var(--ink); transition: all 0.15s; }
+  .q-opt:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .q-opt.correct { border-color: #059669; background: #D1FAE5; color: #065F46; font-weight: 700; }
+  .q-opt.wrong { border-color: #DC2626; background: #FEE2E2; color: #991B1B; }
+  .q-fb { font-size: 12.5px; line-height: 1.4; color: var(--slate); display: none; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .q-fb.show { display: block; }
+
+  .s-footer { height: 40px; padding: 0 36px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--muted); background: var(--surface); flex-shrink: 0; }
+  .pnum { font-weight: 800; color: var(--navy); font-size: 12.5px; }
+
+  .controls { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.92); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 6px 14px; display: flex; align-items: center; gap: 8px; z-index: 120; color: #F8FAFC; font-size: 13px; }
+  .ctrl-btn { background: rgba(255,255,255,0.1); color: #FFF; border: none; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .ctrl-btn:hover { background: rgba(20,184,166,0.55); }
+  .ctrl-btn.active { background: var(--teal); }
+  .ctrl-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.2); }
+
+  .notes-drawer { position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); width: min(1000px, 92vw); max-height: 210px; overflow-y: auto; background: rgba(15,23,42,0.96); color: #F1F5F9; border: 1px solid rgba(94,234,212,0.45); border-radius: 14px; padding: 16px 22px; z-index: 115; display: none; }
+  .notes-drawer.open { display: block; }
+  .notes-drawer h5 { color: #5EEAD4; font-size: 13px; margin-bottom: 6px; }
+  .notes-drawer p { font-size: 14.5px; line-height: 1.6; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(15,23,42,0.92); z-index: 200; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 28px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 82vh; background: #FFF; border-radius: 12px; padding: 10px; }
+  .lightbox-cap { color: #E2E8F0; font-size: 14px; margin-top: 12px; text-align: center; max-width: 960px; }
+
+  .grid-modal { position: fixed; inset: 0; background: rgba(15,23,42,0.94); z-index: 180; display: none; padding: 40px; overflow-y: auto; }
+  .grid-modal.open { display: block; }
+  .grid-list { max-width: 1100px; margin: 20px auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .grid-item { background: #1E293B; border: 1.5px solid #334155; border-radius: 12px; padding: 16px; color: #F8FAFC; cursor: pointer; }
+  .grid-item:hover, .grid-item.cur { border-color: #14B8A6; background: #134E4A; }
+  .grid-item .gnum { color: #5EEAD4; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .grid-item .gtitle { font-size: 15px; font-weight: 700; }
+
+  /* Video capture mode (?video=1) */
+  body.video-mode { background: var(--ivory); }
+  body.video-mode .progress-track, body.video-mode .controls, body.video-mode .notes-drawer, body.video-mode .zoom-pill { display: none !important; }
+  body.video-mode .deck-stage { padding: 0; width: 100vw; height: 100vh; }
+  body.video-mode .slide { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+
+  @media print {
+    body { background: #FFF; overflow: visible; }
+    .progress-track, .controls, .notes-drawer, .lightbox, .grid-modal, .zoom-pill { display: none !important; }
+    .deck-stage { display: block; padding: 0; height: auto; }
+    .slide { display: flex !important; width: 100%; height: 100vh; page-break-after: always; box-shadow: none; border-radius: 0; }
+  }
+
+  #btnAudio, #btnAuto, #btnSpeed, .ctrl-audio-sep { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="deck-stage">
+
+  <!-- ==================== S01 COVER ==================== -->
+  <section class="slide cover active" data-title="封面：看懂 p-tau217 血液篩檢"
+    data-notes="大家好！最近新聞常說，以後不用做昂貴的腦部正子掃描，也不用抽龍骨水，只要抽一管血就能篩檢阿茲海默症！這個聽起來很神奇的指標，就叫做 p-tau217。今天我們用十分鐘，搭配國際頂尖醫學期刊的真實原圖與生活比喻，帶一般民眾一次搞懂：p-tau217 是怎麼從大腦跑到血液裡的？它到底有多準？以及在門診實務上，該怎麼正確看待抽血報告！">
+    <div class="cover-s1"></div>
+    <div class="cover-s2"></div>
+    <div class="cover-body">
+      <div>
+        <div class="cover-kicker">大眾醫學衛教｜阿茲海默症血液檢測白話解析</div>
+        <h1 class="cover-title">抽一管血就能測阿茲海默症？<br>看懂 p-tau217 的機轉、作用與門診實務</h1>
+        <p class="cover-sub">
+          不用開刀、不用抽腰椎腦脊液，也能提早看見大腦裡的阿茲海默變化！<br>
+          透過 2021–2026 年國際頂尖期刊原圖、紅綠燈雙切點互動模擬器與常見迷思快問快答，帶您安心看懂這項最新診斷工具。
+        </p>
+      </div>
+      <div class="cover-grid">
+        <div class="cover-card" onclick="goSlide(1)">
+          <h4>01 為什麼要抽血？</h4>
+          <p>比對腦部 PET、抽脊髓液與抽血 p-tau217 的差別</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(2)">
+          <h4>02 背後科學機轉</h4>
+          <p>大腦裡的 Aβ 斑塊與發炎，如何把 p-tau217 送進血管？</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(4)">
+          <h4>03 準確度與作用</h4>
+          <p>從醫學中心到基層診所，為何比直接驗血中 Aβ 還準？</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(6)">
+          <h4>04 門診實務與迷思</h4>
+          <p>紅綠燈雙切點互動模擬、腎臟病干擾與誰該驗？</p>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>📚 本簡報所有科學圖片皆取材自國際同行審查期刊原圖（零合成圖），每頁附完整出處與 DOI</span>
+        <span>🔊 鍵盤 ← → 換頁 ｜ 點擊圖片可放大</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S02 WHY BLOOD TEST ==================== -->
+  <section class="slide" data-title="為什麼抽血檢測是重大突破？"
+    data-notes="過去想確認長輩的健忘是不是阿茲海默症，只能靠兩招：做要價數萬元的腦部正子掃描 Amyloid PET，或是從下背部抽腦脊髓液，也就是俗稱的抽龍骨水，很多長輩光聽就嚇壞了。請看這張時間軸：大腦變化在失智前十五到二十年就開始了，而血液裡的 p-tau217 在症狀出現前十二到十四年就會悄悄上升！只要在手肘抽一管血，就能大幅降低檢查門檻。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">01 為什麼要抽血</span>
+      <h2 class="s-title">告別「抽龍骨水」恐懼：為什麼抽血驗 p-tau217 是診斷大突破？</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="height: 295px;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/hampel2021_fig2_biomarker_timeline.png" alt="Hampel 2021 Fig 2">
+        </div>
+        <div class="fig-cap">原圖：阿茲海默病生物標誌時間軸——Aβ 斑塊最早異常，隨後可溶性 p-tau217 在失智症狀前約 12–14 年即開始上升</div>
+      </div>
+      <table>
+        <thead><tr><th>檢查方式</th><th>怎麼做？</th><th>優點</th><th>現實門檻（一般民眾痛點）</th></tr></thead>
+        <tbody>
+          <tr><td>腦部 Amyloid PET</td><td>靜脈注射微量示蹤劑＋掃描</td><td>活體黃金標準，看得到 3D 斑塊分佈</td><td>費用高昂（台灣多自費）、需大醫院核醫設備</td></tr>
+          <tr><td>腦脊髓液（CSF）</td><td>下背部腰椎穿刺抽液體</td><td>準確度高、最早反映異常</td><td>具侵入性，長輩與家屬普遍害怕「抽龍骨水」</td></tr>
+          <tr><td><strong>血漿 p-tau217</strong></td><td><strong>一般手臂靜脈抽血</strong></td><td><strong>幾乎無痛、成本低、可大規模初篩（AUC > 0.90）</strong></td><td><strong>需搭配醫師判讀、存在灰區與腎病等干擾</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="s-footer">
+      <span>出處：Hampel H et al. <em>Molecular Psychiatry</em> (2021) 26:5481–5503, Fig. 2 | DOI: 10.1038/s41380-021-01249-0；Teunissen CE et al. <em>Nat Rev Neurol</em> (2026)</span>
+      <span class="pnum">02 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S03 MECHANISM 1: Aβ -> p-tau217 -> TAU ==================== -->
+  <section class="slide" data-title="機轉一：大腦蛋白怎麼跑到血液裡？"
+    data-notes="很多人好奇，大腦裡的病變，為什麼抽手臂的血測得到？請看這張二零二一年發表在 EMBO 分子醫學期刊的機制圖。當大腦開始堆積 A beta 類澱粉斑塊時，神經細胞會受到刺激，在 Tau 蛋白的第兩百一十七號位置貼上磷酸標籤，變成可溶性的 p-tau217，接著釋放到腦脊液並進入血液循環！更神奇的是，它不只是警報器，研究證實它還橋接了高達百分之六十到七十七的皮質 Tau 蔓延效應。而且看右邊兩個紅叉叉：其他失智症不會讓它亂升高，專一性極高！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">02 背後科學機轉</span>
+      <h2 class="s-title">機轉一：大腦裡的阿茲海默訊號，怎麼會跑到手臂血管裡？</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="height: 345px;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/mattsson2021_fig7_ptau217_bridge.png" alt="Mattsson-Carlgren 2021 Fig 7">
+        </div>
+        <div class="fig-cap">原圖：Aβ 斑塊沉積 → 神經細胞釋放可溶性 p-tau217（中介 60–77% 效應）→ 全腦皮質 Tau 蔓延；右方紅叉顯示非 AD 腦病變不會推升 p-tau217</div>
+      </div>
+      <div class="row">
+        <div class="card" style="flex: 1.45;">
+          <h3>白話三步驟看懂「p-tau217」的由來</h3>
+          <ul class="bullets">
+            <li>● <strong>什麼是「217」？</strong>Tau 是維持神經細胞骨架的蛋白；當大腦堆了 Aβ 斑塊，Tau 的第 <strong>217 號位置</strong>會被貼上化學標籤（磷酸化），變成可溶的 <strong>p-tau217</strong>。</li>
+            <li>● <strong>為什麼抽血驗得到？</strong>這些可溶性 p-tau217 會從受壓力的神經細胞釋出，隨腦脊液流進血液，就像大腦發出的「<strong>火警煙霧訊號</strong>」。</li>
+            <li>● <strong>極高專一性（紅叉處）：</strong>單純老化局部 Tau 或其他退化疾病（如 PSP、CBD）<strong>不會</strong>讓 p-tau217 升高，因此極適合區分是不是阿茲海默症！</li>
+          </ul>
+        </div>
+        <div class="banner coral" style="flex: 0.9;">
+          <div class="blabel">🔥 關鍵橋樑角色</div>
+          <p style="margin-top:6px;">研究證實：Aβ 斑塊之所以能引發全腦 Tau 蛋白像野火般蔓延，高達 <strong>60%–77%</strong> 的效應正是透過可溶性 p-tau217 傳遞！</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Mattsson-Carlgren N et al. <em>EMBO Molecular Medicine</em> (2021) 13:e14022, Fig. 7 | DOI: 10.15252/emmm.202114022</span>
+      <span class="pnum">03 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S04 MECHANISM 2: INFLAMMATION & CALCIUM ==================== -->
+  <section class="slide" data-title="機轉二：老化與腦發炎如何催生 p-tau217"
+    data-notes="除了 A beta 斑塊，二零二五年最新靈長類研究也發現了更上游的源頭！看左邊這張原圖：上圖綠色是健康神經元，細胞內的鈣離子有好幾道安全煞車保護；但看下圖紅色，當老化加上大腦慢性發炎，煞車失靈、鈣離子像水庫洩洪一樣過載，就會啟動破壞酵素，把正常的 Tau 變成有毒的 p-tau217！這也說明了為什麼抽血看到 p-tau217 升高，代表大腦神經元的生理平衡已經被推歪了。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">02 背後科學機轉</span>
+      <h2 class="s-title">機轉二：老化與「腦發炎」怎麼推倒骨牌、催生 p-tau217？</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.2;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/datta2025_p6_fig.png" alt="Datta & Arnsten 2025 Fig 3">
+          </div>
+          <div class="fig-cap">原圖：(A) 健康神經元穩定控制鈣離子；(B) 老化與發炎（Inflammation）使鈣離子過載 → 活化酵素 → 生成 pT217Tau</div>
+        </div>
+        <div class="col" style="flex: 1;">
+          <div class="card coral" style="flex: 1;">
+            <h3>神經細胞裡的「煞車失靈」故事</h3>
+            <ul class="bullets">
+              <li>● <strong>健康大腦（A 圖）：</strong>管記憶與思考的神經元需要精密的鈣離子運作，平時有多道煞車保護不過載。</li>
+              <li>● <strong>老化＋發炎（B 圖）：</strong>慢性發炎破壞煞車後，細胞內鈣離子像淹水一樣暴衝，啟動破壞酵素（Calpain-2、GSK3β/cdk5）。</li>
+              <li>● <strong>雙重角色：</strong>被催生出來的可溶性 <strong>p-tau217</strong> 不只是血液裡的警報器，還會在神經元之間傳遞、干擾細胞運輸並反過來增加 Aβ！</li>
+            </ul>
+          </div>
+          <div class="banner amber">
+            <span class="blabel">💡 生活連結：</span>既然發炎與老化會推動這條路徑，平時<strong>控三高、顧睡眠、規律運動</strong>來降低慢性發炎，就是最根本的護腦防線！
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Datta D &amp; Arnsten AFT. <em>Alzheimer's &amp; Dementia</em> (2025) 21:e14477, Fig. 3 | DOI: 10.1002/alz.14477</span>
+      <span class="pnum">04 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S05 ROLE 1: WHY p-tau217 BEATS BLOOD Aβ ==================== -->
+  <section class="slide" data-title="作用一：為何驗 p-tau217 比直接驗血中 Aβ 還準？"
+    data-notes="許多民眾會問：既然阿茲海默症是 A beta 斑塊堆積，為什麼不直接抽血驗 A beta 就好？請看二零二六年發表在阿茲海默症與失智症期刊的實證圖！右邊兩張準確度曲線圖非常明顯：直接驗血漿 A beta 42 比 40，辨識早期腦部斑塊的 AUC 只有 0.72；但驗血漿 p-tau217，AUC 一口氣衝上 0.964！因為血液裡的 A beta 非常脆弱、容易分解又會黏在試管壁上，而 p-tau217 既穩定、升高幅度又高達十多倍，訊號非常清楚！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">03 作用與準確度</span>
+      <h2 class="s-title">作用一：為什麼抽血驗 p-tau217，比直接驗血中 Aβ 還準？</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.25;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/kim2026_fig1_pet_vs_ptau217.png" alt="Kim 2026 Fig 1">
+          </div>
+          <div class="fig-cap">原圖：對照腦部 Amyloid PET 早期分期（Thal I–II），血漿 p-tau217 準確度（AUC 0.964）大幅勝過血漿 Aβ42/40（AUC 0.720）</div>
+        </div>
+        <div class="col" style="flex: 1;">
+          <table>
+            <thead><tr><th>比較項目</th><th>血漿 Aβ42/40</th><th>血漿 p-tau217</th></tr></thead>
+            <tbody>
+              <tr><td>訊號變化幅度</td><td>僅下降約 15–20%（變化微小）</td><td><strong>上升幅度大（可達數倍至 13 倍）</strong></td></tr>
+              <tr><td>檢體穩定度</td><td>易隨室溫降解、易吸附塑膠管壁</td><td><strong>相對穩定，適合醫院常規抽血運送</strong></td></tr>
+              <tr><td>早期偵測準確度</td><td>AUC 約 0.72（容易與正常重疊）</td><td><strong>AUC 0.91–0.96（媲美腦脊液與 PET）</strong></td></tr>
+              <tr><td>法規進展</td><td>較少作為單一確診依據</td><td><strong>2026 年美歐已核准首批臨床檢驗試劑</strong></td></tr>
+            </tbody>
+          </table>
+          <div class="banner">
+            <span class="blabel">🎯 白話總結：</span>血中 Aβ 像「微弱的雜訊」，很容易受干擾；<strong>p-tau217 則像大聲又穩定的警報器</strong>，目前公認是單一表現最優異的阿茲海默血液指標！
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Kim et al. <em>Alzheimer's &amp; Dementia</em> (2026) Fig. 1 | DOI: 10.1002/alz.71199；Teunissen CE et al. <em>Nat Rev Neurol</em> (2026) DOI: 10.1038/s41582-026-01215-w</span>
+      <span class="pnum">05 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S06 ROLE 2: PRIMARY & SECONDARY CARE ==================== -->
+  <section class="slide" data-title="作用二：從大醫院到基層診所都準嗎？"
+    data-notes="過去有人擔心，這麼精密的抽血檢測是不是只能在頂尖大學醫院才做得準？二零二五年六月發表在《自然醫學》期刊的大型跨國研究，追蹤了一千七百六十七位有記憶困擾的民眾，橫跨四家專科記憶門診與基層家庭醫師診所，全部使用全自動商業檢驗儀器。結果顯示不論在大醫院還是基層診所，有阿茲海默病理跟沒有病理的人，p-tau217 數值都清清楚楚地分開，證明它真的準備好走進一般民眾的日常醫療！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">03 作用與準確度</span>
+      <h2 class="s-title">作用二：不只大醫院，基層診所抽血也準！——1,767 人真實世界實證</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.2;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/palmqvist2025_extfig1_cohorts.png" alt="Palmqvist 2025 Extended Data Fig 1">
+          </div>
+          <div class="fig-cap">原圖：橫跨 4 家醫院記憶門診（A–D）與基層診所（E），全自動血漿 p-tau217 皆顯著區分 AD 陰性與陽性（p &lt; 0.0001）</div>
+        </div>
+        <div class="col" style="flex: 1;">
+          <div class="card navy" style="flex: 1;">
+            <h3>對一般民眾與家屬的三大實務好處</h3>
+            <ul class="bullets">
+              <li>● <strong>縮短漫長確診等待：</strong>在基層門診或神經科初診就能快速分流，不必苦等數月排隊做昂貴影像。</li>
+              <li>● <strong>減少 8 成昂貴／侵入檢查：</strong>研究證實搭配雙切點策略，約 <strong>80%–84%</strong> 的患者可透過抽血明確分類，大幅減少對腰椎穿刺與 PET 的依賴。</li>
+              <li>● <strong>協助篩選新藥適合對象：</strong>抗類澱粉單株抗體（如 Lecanemab、Donanemab）必須確認腦內有 AD 病理才能使用，抽血是最有效率的前置關卡。</li>
+            </ul>
+          </div>
+          <div class="banner">
+            <span class="blabel">🏥 台灣現況提醒：</span>血漿 p-tau217 目前在台灣多為<strong>自費檢查</strong>（不同檢驗所與醫院平台不同），尚未納入健保常規給付，抽血前請先與神經內科或記憶門診醫師討論。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Palmqvist S et al. <em>Nature Medicine</em> (2025) 31:2036–2043, Extended Data Fig. 1 | DOI: 10.1038/s41591-025-03622-w</span>
+      <span class="pnum">06 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S07 CLINICAL PRACTICE: 2-CUTOFF & CKD ==================== -->
+  <section class="slide" data-title="實務判讀：「紅綠燈雙切點」與腎臟病干擾"
+    data-notes="實務上醫師怎麼看 p-tau217 報告？不是只畫一條及格線！請看《自然醫學》同一篇研究的實證圖：如果只用單一切點，準確度大約八成三到八成八；但如果改用「紅綠燈雙切點」，也就是分出明確低值綠燈、中間灰區黃燈、明確高值紅燈，準確度會一口氣躍升到百分之九十到九十三！同時請注意右下角 D 圖：一般人落入灰區大約一成五到一成八，但如果有慢性腎臟病（CKD），灰區比例會提高到百分之二十四，因為腎臟排泄變慢會讓血液裡的蛋白濃度稍微偏高，這也是必須由醫師判讀的關鍵原因！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 門診實務判讀</span>
+      <h2 class="s-title">實務怎麼看報告？——聰明的「紅綠燈雙切點」與腎臟病提醒</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.25;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/palmqvist2025_extfig3_2cutoffs_ckd.png" alt="Palmqvist 2025 Extended Data Fig 3">
+          </div>
+          <div class="fig-cap">原圖：(A–B) 單一切點準確度 83–88%；(C) 雙切點紅綠燈策略準確度躍升至 90–93%；(D) 灰區比例在慢性腎病（CKD）升至 24%</div>
+        </div>
+        <div class="col" style="flex: 1;">
+          <div class="card" style="flex: 1;">
+            <h3>為什麼醫師偏愛「紅綠燈三區」判讀？</h3>
+            <ul class="bullets">
+              <li>● <strong>🟢 綠燈（低於下切點）：</strong>高度排除阿茲海默病理，醫師可放心轉往排查其他可治療原因（如甲狀腺、B12 缺乏、憂鬱、血管問題）。</li>
+              <li>● <strong>🟡 黃燈（中間灰區，約佔 15–20%）：</strong>單靠抽血不硬猜！安排 <strong>Amyloid PET</strong> 或腦脊液做進一步確認，避免誤診。</li>
+              <li>● <strong>🔴 紅燈（高於上切點）：</strong>高度指向腦內存在阿茲海默病理，結合認知測驗與 MRI 討論後續追蹤或標靶治療評估。</li>
+            </ul>
+          </div>
+          <div class="banner amber">
+            <span class="blabel">⚠️ 特別留意慢性腎臟病（CKD）：</span>腎功能不佳會減少血液蛋白清除，可能讓 p-tau217 稍微偏高或落入灰區（24%），醫師會同步參考腎功能或改看比例指標（%p-tau217）。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Palmqvist S et al. <em>Nature Medicine</em> (2025) 31:2036–2043, Extended Data Fig. 3 | DOI: 10.1038/s41591-025-03622-w</span>
+      <span class="pnum">07 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S08 INTERACTIVE REPORT SIMULATOR ==================== -->
+  <section class="slide" data-title="互動模擬器：報告紅綠燈與年齡風險怎麼看？"
+    data-notes="接下來請大家動手玩玩看這個互動模擬器！左邊可以切換抽血報告是綠燈、黃燈灰區還是紅燈高值，下方還可以切換長輩的年齡：六十五歲、七十五歲或八十五歲。二零二六年 JAMA Neurology 研究發現，就算抽血數值一樣高，年齡本身仍是最大的風險放大器——例如在認知正常的長者中，高 p-tau217 在六十五歲的十年輕度認知障礙風險約一成七，到八十五歲則高達六成六！試著點點看不同組合的臨床建議吧。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 門診實務判讀</span>
+      <h2 class="s-title">🎛️ 互動體驗：拿到 p-tau217 抽血報告，下一步該怎麼辦？</h2>
+    </div>
+    <div class="s-main">
+      <div class="sim-wrap">
+        <div class="sim-panel">
+          <div>
+            <h3 style="font-size:15.5px; color:var(--navy); margin-bottom:10px;">步驟 1：選擇抽血 p-tau217 落點區間</h3>
+            <div class="zone-btns">
+              <button class="z-btn green" data-z="green" onclick="setZone('green')"><strong>🟢 綠燈</strong><span>低於下切點</span></button>
+              <button class="z-btn yellow active" data-z="yellow" onclick="setZone('yellow')"><strong>🟡 黃燈灰區</strong><span>介於兩切點</span></button>
+              <button class="z-btn red" data-z="red" onclick="setZone('red')"><strong>🔴 紅燈</strong><span>高於上切點</span></button>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size:15.5px; color:var(--navy); margin-bottom:10px;">步驟 2：選擇受檢者年齡（影響絕對風險）</h3>
+            <div class="age-btns">
+              <button class="a-btn" data-a="65" onclick="setAge(65)">65 歲</button>
+              <button class="a-btn active" data-a="75" onclick="setAge(75)">75 歲</button>
+              <button class="a-btn" data-a="85" onclick="setAge(85)">85 歲</button>
+            </div>
+          </div>
+          <div class="banner" style="margin-top:auto;">
+            <span class="blabel">📌 為什麼不寫死固定數值？</span><br>
+            不同檢驗廠牌（如 Lumipulse、ALZpath、質譜儀）的數值單位與切點<strong>完全不同，不可互相套用</strong>，請務必看該醫院檢驗報告標註的切點區間！
+          </div>
+        </div>
+
+        <div class="sim-out" id="simOut">
+          <div>
+            <div class="sim-badge" id="simBadge" style="background:#FEF3C7; color:#92400E;">🟡 黃燈：中間灰區（不確定）</div>
+            <h3 id="simHead" style="font-size:20px; color:var(--navy); margin-top:10px;">單靠抽血無法下定論，建議安排進階確認</h3>
+          </div>
+          <div class="sim-grid">
+            <div class="sim-stat"><small>代表的大腦狀態</small><strong id="simBrain">可能處於早期累積邊緣，或受腎功能／共病影響</strong></div>
+            <div class="sim-stat"><small>參考風險提醒（結合年齡）</small><strong id="simRisk">75 歲屬中度警戒區，需結合記憶測驗與 MRI</strong></div>
+          </div>
+          <div class="banner" id="simNext">
+            <span class="blabel">👉 門診實務建議下一步：</span><span id="simNextTxt">若已有明顯記憶退化且考慮新藥評估，醫師通常會建議安排 Amyloid PET 或腦脊髓液檢查確認；若無症狀則以控三高、顧睡眠與定期追蹤為主。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>模擬依據：Palmqvist S et al. <em>Nat Med</em> (2025); Algeciras-Schimnich A et al. <em>JAMA Neurology</em> (2026) DOI: 10.1001/jamaneurol.2026.4292</span>
+      <span class="pnum">08 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S09 MYTHS & INTERACTIVE QUIZ ==================== -->
+  <section class="slide" data-title="民眾最常見 3 大迷思：互動快問快答"
+    data-notes="最後我們用三個門診最常被民眾問到的迷思，來做互動快問快答！第一題問：身體健康、完全沒有忘東忘西的五十歲民眾，該不該自費抽血檢驗 p-tau217？第二題問：如果抽血報告陽性，是不是就代表症狀百分百都是阿茲海默症引起的？第三題問：在 A 檢驗所驗的數字，能不能直接拿去套網路上 B 廠牌的標準？快點擊選項看看答案吧！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 迷思破解</span>
+      <h2 class="s-title">門診最常被問的 3 個問題：點擊選項，立刻破解迷思！</h2>
+    </div>
+    <div class="s-main">
+      <div class="banner" style="padding:10px 18px;">
+        <span class="blabel">🩺 國際指引黃金原則：</span>目前建議針對<strong>「已有客觀記憶或認知困擾、就醫評估中」</strong>的民眾使用 p-tau217 血液篩檢；<strong>不建議</strong>完全無症狀的健康民眾常規自費健檢，以免造成不必要的心理焦慮！
+      </div>
+      <div class="quiz-grid">
+        <div class="q-card">
+          <h4>Q1. 55 歲王先生完全沒有記憶問題，只是看到新聞想「順便抽血驗 p-tau217 當健檢」，建議嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 非常建議！每個人 50 歲都應該每年抽一次</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 目前不建議無症狀者常規篩檢，因尚無針對無症狀者的預防核准用藥</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 只要驗過一次陰性，這輩子就保證不會失智</button>
+          <div class="q-fb">✅ <strong>解析：</strong>2026 年國際專家指引皆強調，在針對無症狀期的預防藥物試驗完成前，不建議認知正常者常規篩檢；專心顧睡眠、控三高、運動更有實質幫助。</div>
+        </div>
+        <div class="q-card">
+          <h4>Q2. 82 歲林阿嬤記憶力變差，抽血 p-tau217 明顯偏高（紅燈）。這代表她的症狀 100% 全是 AD 嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 是的，不用再做腦部 MRI 或其他檢查，直接開藥就好</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 不一定！高齡長輩常同時有腦小血管病變、路易氏體或可逆共病，仍須完整評估</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 代表她一定是家族遺傳型失智症</button>
+          <div class="q-fb">✅ <strong>解析：</strong>p-tau217 陽性代表腦內有 AD 病理，但高齡長輩極常合併「混合病理」或甲狀腺／藥物／中風問題，仍須結合醫師問診、認知測驗與腦部 MRI。</div>
+        </div>
+        <div class="q-card">
+          <h4>Q3. 網路上說「p-tau217 超過 0.324 pg/mL 就是高風險」，我能把任何醫院的抽血數字直接拿來比嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, true)">A. 不能！不同試劑平台（Lumipulse、ALZpath、質譜儀）切點完全不同</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">B. 可以，全世界所有抽血儀器的標準數字都一模一樣</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 只要自己除以 2 就可以換算</button>
+          <div class="q-fb">✅ <strong>解析：</strong>各廠牌抗體與校正標準差異大（例如不同平台切點可從 0.23 到 2.5 pg/mL），必須以該檢驗實驗室對應平台的參考區間為準。</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>資料依據：Teunissen CE et al. <em>Nat Rev Neurol</em> (2026); Algeciras-Schimnich A et al. <em>JAMA Neurol</em> (2026); Palmqvist S et al. <em>Nat Med</em> (2025)</span>
+      <span class="pnum">09 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S10 SUMMARY & REFERENCES ==================== -->
+  <section class="slide" data-title="總結與完整學術文獻出處"
+    data-notes="最後用四句話幫大家把今天整支影片打包帶走：第一，p-tau217 是大腦出現 A beta 斑塊與發炎後釋放到血液的專一煙霧警報器；第二，它比直接抽血驗 A beta 更穩定、準確度超過九成；第三，門診採用紅綠燈雙切點判讀，能讓八成患者免除不必要的侵入檢查，灰區再交給 PET 確認；第四，有記憶困擾再與神經內科醫師討論檢測，別拿不同廠牌數字自己嚇自己！感謝您的收看！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">總結與出處</span>
+      <h2 class="s-title">4 句話帶走重點 ＆ 本簡報國際期刊原圖與文獻出處</h2>
+    </div>
+    <div class="s-main">
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;">
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>1. 專一火警訊號</h3>
+          <p style="font-size:13.2px; line-height:1.45;">Aβ 斑塊與發炎促使神經釋出 p-tau217 進血液，非 AD 失智不會亂升高。</p>
+        </div>
+        <div class="card navy" style="padding:12px 14px 12px 18px;">
+          <h3>2. 穩定且高準確</h3>
+          <p style="font-size:13.2px; line-height:1.45;">比血中 Aβ 穩定、幅度大 13 倍，偵測早期 AD 病理 AUC 達 0.91–0.96。</p>
+        </div>
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>3. 紅綠燈雙切點</h3>
+          <p style="font-size:13.2px; line-height:1.45;">準確度達 90–93%，減少 8 成腰穿／PET 需求；黃燈灰區再做進階確認。</p>
+        </div>
+        <div class="card coral" style="padding:12px 14px 12px 18px;">
+          <h3>4. 醫病一起解讀</h3>
+          <p style="font-size:13.2px; line-height:1.45;">有症狀再驗、注意腎功能與廠牌切點差異，須結合臨床與腦部 MRI。</p>
+        </div>
+      </div>
+
+      <div style="flex:1; background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:16px 22px; overflow-y:auto;">
+        <h3 style="font-size:15.5px; color:var(--navy); margin-bottom:10px;">📚 本簡報使用之國際期刊原圖與文獻出處（Peer-Reviewed References）</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 26px; font-size:12.6px; line-height:1.48; color:var(--slate);">
+          <div><strong>1.</strong> Mattsson-Carlgren N, Janelidze S, Bateman RJ, et al. Soluble P-tau217 reflects amyloid and tau pathology and mediates the association of amyloid with tau. <em>EMBO Molecular Medicine</em>. 2021;13:e14022. DOI: <code>10.15252/emmm.202114022</code>（原圖：Fig. 7）</div>
+          <div><strong>4.</strong> Palmqvist S, Tideman P, Mattsson-Carlgren N, et al. Plasma phospho-tau217 for Alzheimer's disease diagnosis in primary and secondary care using a fully automated platform. <em>Nature Medicine</em>. 2025;31:2036–2043. DOI: <code>10.1038/s41591-025-03622-w</code>（原圖：Ext. Fig. 1, 3）</div>
+          <div><strong>2.</strong> Hampel H, Hardy J, Blennow K, et al. The Amyloid-β Pathway in Alzheimer's Disease. <em>Molecular Psychiatry</em>. 2021;26:5481–5503. DOI: <code>10.1038/s41380-021-01249-0</code>（原圖：Fig. 2）</div>
+          <div><strong>5.</strong> Kim et al. Plasma p-tau217 predicts PET-based pathological staging for precision Alzheimer disease assessment. <em>Alzheimer's &amp; Dementia</em>. 2026. DOI: <code>10.1002/alz.71199</code>（原圖：Fig. 1）</div>
+          <div><strong>3.</strong> Datta D, Arnsten AFT. Calcium dysregulation, inflammation, and p-tau217 pathology in aging rhesus macaques. <em>Alzheimer's &amp; Dementia</em>. 2025;21:e14477. DOI: <code>10.1002/alz.14477</code>（原圖：Fig. 3）</div>
+          <div><strong>6.</strong> Algeciras-Schimnich A, et al. Absolute Risk of Progression to Cognitive Impairment Based on Plasma p-tau217, Age, Sex, and APOE ε4. <em>JAMA Neurology</em>. 2026. DOI: <code>10.1001/jamaneurol.2026.4292</code>；Teunissen CE et al. <em>Nat Rev Neurol</em> (2026)</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>衛教聲明：本簡報為大眾醫學科普用途，實際是否需要抽血檢測與報告解讀請諮詢神經內科或記憶門診專科醫師。</span>
+      <span class="pnum">10 / 10</span>
+    </div>
+  </section>
+
+</div>
+
+<div class="notes-drawer" id="notesDrawer">
+  <h5>🎙️ 講者備忘稿（按 N 關閉）</h5>
+  <p id="notesText"></p>
+</div>
+
+<div class="controls">
+  <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">🏠 總目錄</a>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" onclick="prevSlide()">← 上一頁</button>
+  <span id="slideCounter" style="font-weight:700; min-width:56px; text-align:center;">01 / 10</span>
+  <button class="ctrl-btn" onclick="nextSlide()">下一頁 →</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnAudio" onclick="toggleAudio()">🔊 播放語音 (P)</button>
+  <button class="ctrl-btn" id="btnAuto" onclick="toggleAutoPlay()">🔁 自動連播：關</button>
+  <button class="ctrl-btn" id="btnSpeed" onclick="cycleSpeed()">1.0x</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnGrid" onclick="toggleGrid()">📑 目錄 (G)</button>
+  <button class="ctrl-btn" id="btnNotes" onclick="toggleNotes()">🎙️ 講稿 (N)</button>
+  <button class="ctrl-btn" onclick="window.print()">🖨️ PDF</button>
+</div>
+<audio id="slideAudio" preload="metadata"></audio>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt="">
+  <div class="lightbox-cap" id="lbCap"></div>
+</div>
+
+<div class="grid-modal" id="gridModal" onclick="if(event.target===this) toggleGrid()">
+  <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; color:#FFF;">
+    <h2 style="font-size:22px;">📑 投影片總覽（點擊跳轉）</h2>
+    <button class="ctrl-btn" onclick="toggleGrid()">✕ 關閉 (Esc)</button>
+  </div>
+  <div class="grid-list" id="gridList"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const audioEl = document.getElementById('slideAudio');
+  let cur = 0, autoPlay = false, speedIdx = 0;
+  const speeds = [1.0, 1.15, 1.25, 0.9];
+
+  if (new URLSearchParams(location.search).get('video') === '1') {
+    document.body.classList.add('video-mode');
+  }
+
+  function updateAudioBtn(playing) {
+    const btn = document.getElementById('btnAudio');
+    btn.textContent = playing ? '⏸ 暫停語音 (P)' : '🔊 播放語音 (P)';
+    btn.classList.toggle('active', playing);
+  }
+  function loadSlideAudio(idx, shouldPlay = false) {
+    // web-only edition (audio disabled)
+    audioEl.playbackRate = speeds[speedIdx];
+    if (shouldPlay) audioEl.play().then(() => updateAudioBtn(true)).catch(() => updateAudioBtn(false));
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAudio() {
+    if (audioEl.paused) audioEl.play().then(() => updateAudioBtn(true)).catch(() => {});
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAutoPlay() {
+    autoPlay = !autoPlay;
+    const btn = document.getElementById('btnAuto');
+    btn.textContent = autoPlay ? '🔁 自動連播：開' : '🔁 自動連播：關';
+    btn.classList.toggle('active', autoPlay);
+    if (autoPlay && audioEl.paused) toggleAudio();
+  }
+  function cycleSpeed() {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    audioEl.playbackRate = speeds[speedIdx];
+    document.getElementById('btnSpeed').textContent = `${speeds[speedIdx].toFixed(2).replace(/0$/, '')}x`;
+  }
+  audioEl.addEventListener('ended', () => {
+    updateAudioBtn(false);
+    if (autoPlay && cur < slides.length - 1) setTimeout(() => renderSlide(cur + 1, true), 500);
+  });
+
+  function renderSlide(idx, playVoice = false) {
+    cur = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    document.getElementById('slideCounter').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    document.getElementById('progressFill').style.width = `${((cur + 1) / slides.length) * 100}%`;
+    document.getElementById('notesText').textContent = slides[cur].dataset.notes || '';
+    loadSlideAudio(cur, playVoice || autoPlay);
+    buildGrid();
+  }
+  function nextSlide() { renderSlide(cur + 1); }
+  function prevSlide() { renderSlide(cur - 1); }
+  function goSlide(i) { renderSlide(i); document.getElementById('gridModal').classList.remove('open'); }
+  function toggleNotes() {
+    const d = document.getElementById('notesDrawer');
+    d.classList.toggle('open');
+    document.getElementById('btnNotes').classList.toggle('active', d.classList.contains('open'));
+  }
+  function toggleGrid() { document.getElementById('gridModal').classList.toggle('open'); }
+  function buildGrid() {
+    document.getElementById('gridList').innerHTML = slides.map((s, i) => `
+      <div class="grid-item ${i === cur ? 'cur' : ''}" onclick="goSlide(${i})">
+        <div class="gnum">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+        <div class="gtitle">${s.dataset.title || ''}</div>
+      </div>`).join('');
+  }
+  function openLightbox(wrap) {
+    document.getElementById('lbImg').src = wrap.querySelector('img').src;
+    const cap = wrap.parentElement.querySelector('.fig-cap');
+    document.getElementById('lbCap').textContent = cap ? cap.textContent : '';
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+  // Interactive Traffic-Light & Age Simulator (Slide 8)
+  let simZone = 'yellow', simAge = 75;
+  function setZone(z) {
+    simZone = z;
+    document.querySelectorAll('.z-btn').forEach(b => b.classList.toggle('active', b.dataset.z === z));
+    updateSim();
+  }
+  function setAge(a) {
+    simAge = a;
+    document.querySelectorAll('.a-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.a) === a));
+    updateSim();
+  }
+  function updateSim() {
+    const badge = document.getElementById('simBadge');
+    const head = document.getElementById('simHead');
+    const brain = document.getElementById('simBrain');
+    const risk = document.getElementById('simRisk');
+    const nextTxt = document.getElementById('simNextTxt');
+    const out = document.getElementById('simOut');
+
+    if (simZone === 'green') {
+      out.style.borderColor = '#059669';
+      badge.style.background = '#D1FAE5'; badge.style.color = '#065F46';
+      badge.textContent = '🟢 綠燈：低於下切點（低風險）';
+      head.textContent = '高度排除阿茲海默病理，請安心找尋其他健忘原因';
+      brain.textContent = '腦內存在顯著 Aβ 斑塊的機率極低（高陰性預測值）';
+      risk.textContent = simAge === 65 ? '65 歲低值組未來 10 年進展風險極低' : (simAge === 75 ? '75 歲低值組 5 年 MCI 風險約 5–7%' : '85 歲仍須留意血管性或共病因素');
+      nextTxt.textContent = '若仍有記憶困擾，建議與醫師排查可治癒的「假失智」原因（甲狀腺、B12、睡眠障礙、憂鬱、藥物副作用）或腦血管問題。';
+    } else if (simZone === 'yellow') {
+      out.style.borderColor = '#D97706';
+      badge.style.background = '#FEF3C7'; badge.style.color = '#92400E';
+      badge.textContent = '🟡 黃燈：中間灰區（約佔 15–20%）';
+      head.textContent = '單靠抽血不硬猜，建議依症狀決定是否做進階確認';
+      brain.textContent = '可能處於早期累積邊緣，或受慢性腎臟病（CKD）干擾';
+      risk.textContent = `${simAge} 歲落入灰區：需同步核對腎功能、認知測驗與腦部 MRI`;
+      nextTxt.textContent = '若有明顯記憶退化或考慮抗類澱粉新藥，醫師會安排 Amyloid PET 或腦脊髓液做最終確認；若無症狀則先控制三高、顧睡眠並定期回診。';
+    } else {
+      out.style.borderColor = '#DC2626';
+      badge.style.background = '#FEE2E2'; badge.style.color = '#991B1B';
+      badge.textContent = '🔴 紅燈：高於上切點（高度陽性）';
+      head.textContent = '高度指向腦內已有阿茲海默病理，建議神經內科完整評估';
+      brain.textContent = '大腦極可能已出現 Aβ 斑塊與早期 Tau 磷酸化反應';
+      risk.textContent = simAge === 65 ? '65 歲高值無症狀者：10 年 MCI 風險約 17%（年齡較輕風險相對緩和）'
+        : (simAge === 75 ? '75 歲高值無症狀者：5 年 MCI 風險約 17%、10 年約 35%'
+        : '85 歲高值無症狀者：5 年 MCI 風險約 37%、10 年達 66%（年齡放大效應顯著）');
+      nextTxt.textContent = '請勿驚慌！紅燈不等於當下失智。若有輕度症狀，可與神經內科討論進一步確認與早期介入（含生活護腦、藥物或新世代標靶治療評估）。';
+    }
+  }
+  updateSim();
+
+  function answerQuiz(btn, isCorrect) {
+    const card = btn.closest('.q-card');
+    card.querySelectorAll('.q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    card.querySelector('.q-fb').classList.add('show');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeLightbox(); document.getElementById('gridModal').classList.remove('open'); return; }
+    if (document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key === 'Home') renderSlide(0);
+    else if (e.key === 'End') renderSlide(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'g' || e.key === 'G') toggleGrid();
+    else if (e.key === 'p' || e.key === 'P') toggleAudio();
+  });
+
+  const initHash = Number((location.hash.match(/slide=(\d+)/) || [])[1]);
+  renderSlide(initHash ? initHash - 1 : 0);
+</script>
+</body>
+</html>

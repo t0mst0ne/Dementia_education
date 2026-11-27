@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amyloid PET 在阿茲海默病診斷的價值｜互動式醫學衛教簡報</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --navy-dark: #102440;
+    --teal: #0F766E;
+    --teal-soft: #E6F4F1;
+    --coral: #C2410C;
+    --coral-soft: #FFF1EB;
+    --amber-soft: #FEF3C7;
+    --bg: #F1F5F9;
+    --surface: #FFFFFF;
+    --ivory: #F8FAFC;
+    --ink: #1E293B;
+    --slate: #475569;
+    --muted: #64748B;
+    --border: #CBD5E1;
+    --shadow: 0 12px 36px rgba(15, 23, 42, 0.12);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; width: 100%;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    background: #0F172A; color: var(--ink);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Progress Bar */
+  .progress-track {
+    position: fixed; top: 0; left: 0; right: 0; height: 4px;
+    background: rgba(255,255,255,0.12); z-index: 100;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, #14B8A6, #38BDF8);
+    width: 10%; transition: width 0.35s ease;
+  }
+
+  /* Deck viewport */
+  .deck-stage {
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px 20px 68px 20px;
+  }
+
+  .slide {
+    display: none;
+    width: min(1320px, 100%);
+    height: min(760px, 100%);
+    background: var(--ivory);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    flex-direction: column;
+    position: relative;
+    animation: fadeIn 0.25s ease;
+  }
+  .slide.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cover slide */
+  .slide.cover {
+    background: linear-gradient(135deg, #102440 0%, #1B365D 65%, #134E4A 100%);
+    color: #FFFFFF;
+    flex-direction: row;
+  }
+  .cover-strip-1 { width: 22px; background: #14B8A6; flex-shrink: 0; }
+  .cover-strip-2 { width: 7px; background: #F97316; flex-shrink: 0; }
+  .cover-body {
+    flex: 1; padding: 52px 64px 40px 56px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cover-kicker {
+    color: #5EEAD4; font-size: 16px; font-weight: 700; letter-spacing: 1.5px;
+    margin-bottom: 14px;
+  }
+  .cover-title {
+    font-size: clamp(28px, 3.3vw, 44px); font-weight: 800; line-height: 1.22;
+    margin-bottom: 18px;
+  }
+  .cover-sub {
+    color: #E2E8F0; font-size: 17px; line-height: 1.55; max-width: 960px;
+  }
+  .cover-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    margin: 22px 0;
+  }
+  .cover-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(94, 234, 212, 0.35);
+    border-radius: 12px; padding: 18px;
+    cursor: pointer; transition: transform 0.2s, background 0.2s;
+  }
+  .cover-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.14); }
+  .cover-card h4 { color: #5EEAD4; font-size: 16px; margin-bottom: 8px; }
+  .cover-card p { color: #F1F5F9; font-size: 13.5px; line-height: 1.45; }
+  .cover-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    color: #94A3B8; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 14px;
+  }
+
+  /* Standard slide layout */
+  .s-topbar { height: 6px; background: var(--navy); flex-shrink: 0; }
+  .s-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 36px 12px 36px;
+    border-bottom: 1.5px solid var(--border);
+    background: var(--surface);
+    flex-shrink: 0;
+  }
+  .badge {
+    background: var(--teal); color: #FFF; font-size: 13px; font-weight: 700;
+    padding: 6px 14px; border-radius: 999px; white-space: nowrap;
+  }
+  .badge.coral { background: var(--coral); }
+  .badge.navy { background: var(--navy); }
+  .s-title { font-size: clamp(19px, 1.9vw, 25px); font-weight: 800; color: var(--navy); }
+
+  .s-main {
+    flex: 1; padding: 18px 36px 14px 36px;
+    display: flex; flex-direction: column; gap: 14px;
+    min-height: 0; overflow-y: auto;
+  }
+  .row { display: flex; gap: 18px; flex: 1; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+
+  /* Figure card with zoom hint */
+  .fig-card {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: 10px 14px 8px 14px;
+    display: flex; flex-direction: column; min-height: 0;
+    position: relative;
+  }
+  .fig-wrap {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; cursor: zoom-in; position: relative;
+  }
+  .fig-wrap img {
+    max-width: 100%; max-height: 100%; object-fit: contain;
+    transition: transform 0.2s;
+  }
+  .fig-wrap:hover img { transform: scale(1.015); }
+  .zoom-pill {
+    position: absolute; top: 8px; right: 8px;
+    background: rgba(15, 23, 42, 0.72); color: #FFF;
+    font-size: 11.5px; padding: 4px 10px; border-radius: 999px;
+    pointer-events: none; opacity: 0.85;
+  }
+  .fig-cap {
+    font-size: 12.5px; color: var(--slate); text-align: center;
+    margin-top: 6px; line-height: 1.35;
+  }
+
+  /* Text cards */
+  .card {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: 14px 18px 14px 22px;
+    position: relative; display: flex; flex-direction: column; justify-content: center;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 0; top: 12px; bottom: 12px;
+    width: 6px; border-radius: 0 4px 4px 0; background: var(--teal);
+  }
+  .card.coral::before { background: var(--coral); }
+  .card.navy::before { background: var(--navy); }
+  .card h3 { font-size: 16.5px; font-weight: 800; color: var(--teal); margin-bottom: 8px; }
+  .card.coral h3 { color: var(--coral); }
+  .card.navy h3 { color: var(--navy); }
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .bullets li { font-size: 14px; line-height: 1.45; color: var(--ink); }
+  .bullets li strong { color: var(--navy); }
+
+  .banner {
+    border-radius: var(--radius); padding: 12px 18px;
+    border: 1.5px solid var(--teal); background: var(--teal-soft);
+    font-size: 14px; line-height: 1.45;
+  }
+  .banner.coral { border-color: var(--coral); background: var(--coral-soft); }
+  .banner.amber { border-color: #D97706; background: var(--amber-soft); }
+  .banner .blabel { font-weight: 800; color: var(--teal); }
+  .banner.coral .blabel { color: var(--coral); }
+  .banner.amber .blabel { color: #B45309; }
+
+  /* Tables */
+  table {
+    width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--surface);
+  }
+  th {
+    background: var(--navy); color: #FFF; font-size: 13.5px; font-weight: 700;
+    padding: 10px 12px; text-align: left;
+  }
+  td {
+    font-size: 13.2px; line-height: 1.4; padding: 9px 12px;
+    border-bottom: 1px solid #E2E8F0; vertical-align: middle;
+  }
+  td:first-child { font-weight: 700; color: var(--navy); }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  /* Interactive Centiloid Explorer */
+  .cl-box {
+    background: var(--surface); border: 2px solid var(--teal);
+    border-radius: var(--radius); padding: 14px 18px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .cl-head { display: flex; justify-content: space-between; align-items: center; }
+  .cl-val {
+    font-size: 24px; font-weight: 800; color: var(--navy);
+    background: var(--teal-soft); padding: 3px 14px; border-radius: 999px;
+  }
+  .cl-slider {
+    width: 100%; accent-color: var(--teal); cursor: pointer; height: 8px;
+  }
+  .cl-ticks {
+    display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted);
+  }
+  .cl-readout {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  }
+  .cl-pill {
+    background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 12px;
+  }
+  .cl-pill span { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 2px; }
+  .cl-pill strong { font-size: 13.5px; color: var(--navy); }
+
+  /* Interactive Quiz */
+  .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; }
+  .q-card {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: 14px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .q-card h4 { font-size: 14.5px; color: var(--navy); line-height: 1.38; }
+  .q-opt {
+    text-align: left; background: #F8FAFC; border: 1.5px solid #CBD5E1;
+    border-radius: 8px; padding: 8px 10px; font-size: 13px; cursor: pointer;
+    font-family: inherit; color: var(--ink); transition: all 0.15s;
+  }
+  .q-opt:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .q-opt.correct { border-color: #059669; background: #D1FAE5; color: #065F46; font-weight: 700; }
+  .q-opt.wrong { border-color: #DC2626; background: #FEE2E2; color: #991B1B; }
+  .q-fb { font-size: 12.5px; line-height: 1.4; color: var(--slate); display: none; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .q-fb.show { display: block; }
+
+  /* Footer */
+  .s-footer {
+    height: 40px; padding: 0 36px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11.5px; color: var(--muted); background: var(--surface); flex-shrink: 0;
+  }
+  .s-footer a { color: var(--teal); text-decoration: none; }
+  .s-footer a:hover { text-decoration: underline; }
+  .pnum { font-weight: 800; color: var(--navy); font-size: 12.5px; }
+
+  /* Bottom Floating Controls */
+  .controls {
+    position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 999px; padding: 6px 14px;
+    display: flex; align-items: center; gap: 10px; z-index: 120;
+    color: #F8FAFC; font-size: 13px;
+  }
+  .ctrl-btn {
+    background: rgba(255,255,255,0.1); color: #FFF; border: none;
+    border-radius: 999px; padding: 6px 13px; font-size: 13px; cursor: pointer;
+    font-family: inherit; transition: background 0.15s;
+  }
+  .ctrl-btn:hover { background: rgba(20, 184, 166, 0.55); }
+  .ctrl-btn.active { background: var(--teal); }
+  .ctrl-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.2); }
+
+  /* Speaker Notes Drawer */
+  .notes-drawer {
+    position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%);
+    width: min(1000px, 92vw); max-height: 210px; overflow-y: auto;
+    background: rgba(15, 23, 42, 0.96); color: #F1F5F9;
+    border: 1px solid rgba(94, 234, 212, 0.45); border-radius: 14px;
+    padding: 16px 22px; z-index: 115; display: none;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  }
+  .notes-drawer.open { display: block; }
+  .notes-drawer h5 { color: #5EEAD4; font-size: 13px; margin-bottom: 6px; }
+  .notes-drawer p { font-size: 14.5px; line-height: 1.6; }
+
+  /* Lightbox for figures */
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.92);
+    z-index: 200; display: none; align-items: center; justify-content: center;
+    flex-direction: column; padding: 28px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 94vw; max-height: 82vh; background: #FFF;
+    border-radius: 12px; padding: 10px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  .lightbox-cap { color: #E2E8F0; font-size: 14px; margin-top: 12px; text-align: center; max-width: 960px; }
+
+  /* Overview Grid Modal */
+  .grid-modal {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.94);
+    z-index: 180; display: none; padding: 40px; overflow-y: auto;
+  }
+  .grid-modal.open { display: block; }
+  .grid-list {
+    max-width: 1100px; margin: 20px auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px;
+  }
+  .grid-item {
+    background: #1E293B; border: 1.5px solid #334155; border-radius: 12px;
+    padding: 16px; color: #F8FAFC; cursor: pointer; transition: all 0.15s;
+  }
+  .grid-item:hover, .grid-item.cur { border-color: #14B8A6; background: #134E4A; }
+  .grid-item .gnum { color: #5EEAD4; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .grid-item .gtitle { font-size: 15px; font-weight: 700; line-height: 1.35; }
+
+  /* Clean video-capture mode (?video=1 hides controls & fills 1920x1080) */
+  body.video-mode { background: var(--ivory); }
+  body.video-mode .progress-track,
+  body.video-mode .controls,
+  body.video-mode .notes-drawer,
+  body.video-mode .zoom-pill { display: none !important; }
+  body.video-mode .deck-stage { padding: 0; width: 100vw; height: 100vh; }
+  body.video-mode .slide { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; animation: none; }
+
+  /* Print support */
+  @media print {
+    body { background: #FFF; overflow: visible; }
+    .progress-track, .controls, .notes-drawer, .lightbox, .grid-modal, .zoom-pill { display: none !important; }
+    .deck-stage { display: block; padding: 0; height: auto; }
+    .slide { display: flex !important; width: 100%; height: 100vh; page-break-after: always; box-shadow: none; border-radius: 0; }
+  }
+
+  #btnAudio, #btnAuto, #btnSpeed, .ctrl-audio-sep { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="deck-stage">
+
+  <!-- ==================== SLIDE 1: COVER ==================== -->
+  <section class="slide cover active" data-title="封面：Amyloid PET 在 AD 診斷的價值"
+    data-notes="歡迎來到本場專題簡報！過去要確診阿茲海默症（AD），往往得等到身後解剖才能看到腦中的類澱粉斑塊。Amyloid PET 的出現，讓我們第一次能在「活體」直接看見並量化大腦裡的 Aβ 斑塊。今天我們用 10 頁互動簡報與國際頂尖期刊原圖，帶您一次看懂 Amyloid PET 的診斷價值、Centiloid 量尺、與抽血 p-tau217 的分工，以及新藥時代的關鍵角色。">
+    <div class="cover-strip-1"></div>
+    <div class="cover-strip-2"></div>
+    <div class="cover-body">
+      <div>
+        <div class="cover-kicker">阿茲海默病精準診斷｜互動式醫學簡報</div>
+        <h1 class="cover-title">看見大腦裡的類澱粉斑塊：<br>Amyloid PET 在阿茲海默病診斷的價值</h1>
+        <p class="cover-sub">
+          從「單憑症狀猜測」走向「活體病理確認」——整合 2021–2026 年國際核心文獻原圖、Centiloid 定量互動模擬器與臨床比較表，完整解析 Amyloid PET 的診斷定位、優勢與限制。
+        </p>
+      </div>
+      <div class="cover-grid">
+        <div class="cover-card" onclick="goSlide(1)">
+          <h4>01 診斷定位與原理</h4>
+          <p>為什麼它是活體病理黃金標準？示蹤劑如何點亮大腦斑塊？</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(3)">
+          <h4>02 Centiloid 定量量尺</h4>
+          <p>0–100 CL 互動模擬與屍檢／視覺判讀準確度實證</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(5)">
+          <h4>03 血檢比較與新藥門檻</h4>
+          <p>對比血漿 p-tau217、CSF 與抗類澱粉單株抗體停藥標準</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(7)">
+          <h4>04 臨床盲點與互動測驗</h4>
+          <p>4 大判讀限制、臨床分流路徑與即時情境題演練</p>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>📚 全部醫學圖片取材自國際同行審查期刊原圖（零合成圖），每頁皆附完整出處與 DOI</span>
+        <span>⌨️ 鍵盤 ← → 換頁 ｜ 點擊圖片可放大檢視 ｜ 按 N 開啟講者講稿</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: WHY AMYLOID PET ==================== -->
+  <section class="slide" data-title="為什麼需要 Amyloid PET？活體診斷的起點"
+    data-notes="為什麼不能只靠問診和傳統核磁共振（MRI）診斷阿茲海默病？請看這張經典時間軸：紅線代表的類澱粉蛋白 Aβ，在失智症狀出現前 14 到 19 年就開始異常！而 MRI 看到的腦萎縮（藍線）要到非常晚期才出現。2024 年阿茲海默症協會修訂標準，更正式將 Amyloid PET 列為 Core 1 核心診斷工具——只要異常即可在活體確立 AD 生物學病理。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">01 診斷定位</span>
+      <h2 class="s-title">為什麼需要 Amyloid PET？——比症狀早 15 年看見 AD 病理</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="height: 360px;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/hampel2021_fig2_biomarker_timeline.png" alt="Hampel 2021 Fig 2 ATN timeline">
+        </div>
+        <div class="fig-cap">原圖：AD 生物標誌物瀑布時序（紅線 Aβ 累積最先異常，早於 Tau 綠線、MRI 萎縮藍線與臨床失智棕線）</div>
+      </div>
+      <div class="row">
+        <div class="card" style="flex: 1.6;">
+          <h3>Amyloid PET 在診斷上的三大不可取代價值</h3>
+          <ul class="bullets">
+            <li>● <strong>活體直接確認病理（Rule-in / Rule-out）：</strong>過去需身後解剖才能確診；Amyloid PET 可在活體直接視覺化皮質纖維狀 Aβ 斑塊（敏感度 89–97%、陰性排除價值極高）。</li>
+            <li>● <strong>2024 AA 指引 Core 1 黃金錨點：</strong>被確立為 AD 生物學診斷核心標準之一，於症狀出現前 <strong>14–17 年</strong>即可轉陽。</li>
+            <li>● <strong>改寫臨床診斷決策：</strong>區分 AD 與非 AD 失智（如額顳葉失智 FTD、單純血管性失智），並作為啟動抗類澱粉新藥的必要前提。</li>
+          </ul>
+        </div>
+        <div class="banner coral" style="flex: 1;">
+          <div class="blabel">💡 白話比喻</div>
+          <p style="margin-top:6px;">傳統 MRI 像是在火災後看「房子有沒有倒塌（腦萎縮）」；<strong>Amyloid PET 則像紅外線熱像儀</strong>，在火勢剛點燃、外觀還完全正常時，就能精準標出斑塊位置與濃度！</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Hampel H et al. <em>Molecular Psychiatry</em> (2021) 26:5481–5503, Fig. 2 | DOI: 10.1038/s41380-021-01249-0（另參考 2024 AA Revised Criteria）</span>
+      <span class="pnum">02 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: TRACERS & REGIONAL STAGING ==================== -->
+  <section class="slide" data-title="如何看見斑塊？示蹤劑與 3D 腦部分期"
+    data-notes="Amyloid PET 的原理是透過靜脈注射極微量的放射性示蹤劑，它會穿過血腦障壁、專一性地黏在纖維狀 Aβ 斑塊上發光。目前臨床最常使用的是半衰期約 110 分鐘的 18F 標記示蹤劑（如 Florbetapir、Florbetaben、Flutemetamol）。這張 3D 腦圖呈現斑塊從早期（綠）、中期（藍）到晚期（紅）在大腦皮質的空間分佈。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">01 診斷定位</span>
+      <h2 class="s-title">Amyloid PET 如何點亮大腦？——示蹤劑與 3D 空間分期</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.25;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/hampel2021_fig6_amyloid_pet_staging.png" alt="Hampel 2021 Fig 6 Amyloid PET staging">
+          </div>
+          <div class="fig-cap">原圖：[¹⁸F]-Florbetapir Amyloid PET 3D 腦部影像分期（綠：Stage 1 早期 → 藍：Stage 2 中期 → 紅：Stage 3 晚期）</div>
+        </div>
+        <div class="col" style="flex: 1;">
+          <table>
+            <thead><tr><th>常見示蹤劑</th><th>核種 / 特點</th><th>臨床地位</th></tr></thead>
+            <tbody>
+              <tr><td>¹¹C-PiB</td><td>半衰期僅 20 分鐘（需院內迴旋加速器）</td><td>研究黃金標準、Centiloid 校準基準</td></tr>
+              <tr><td>¹⁸F-Florbetapir<br>(Amyvid)</td><td>半衰期 110 分鐘、可跨院配送</td><td>FDA/臨床核准、常用於新藥試驗</td></tr>
+              <tr><td>¹⁸F-Florbetaben<br>(Neuraceq)</td><td>半衰期 110 分鐘、灰白質對比佳</td><td>FDA/台灣臨床常用核准製劑</td></tr>
+              <tr><td>¹⁸F-Flutemetamol<br>(Vizamyl)</td><td>半衰期 110 分鐘、彩色視覺判讀</td><td>FDA 核准、廣泛用於歐洲/亞洲中心</td></tr>
+            </tbody>
+          </table>
+          <div class="banner">
+            <span class="blabel">🧭 視覺判讀（Visual Read）重點：</span>正常大腦訊號僅留在「白質」，灰白質界線分明；一旦大腦皮質「灰質」亮起來、界線模糊，即判讀為 Amyloid PET 陽性！
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Hampel H et al. <em>Molecular Psychiatry</em> (2021) 26:5481–5503, Fig. 6 | DOI: 10.1038/s41380-021-01249-0；Iaccarino L et al. <em>NeuroImage: Clinical</em> (2025)</span>
+      <span class="pnum">03 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: CENTILOID SCALE + INTERACTIVE SLIDER ==================== -->
+  <section class="slide" data-title="定量革命：Centiloid（CL）量尺與互動解讀"
+    data-notes="過去不同醫院用不同示蹤劑算出的 SUVr 數值無法互相比較（同一個 SUVr=1.15 在不同流程下可換算成 -22 到 +33 CL！）。因此 2015 年誕生了 Centiloid（CL）通用量尺：把年輕健康人的平均定為 0 CL，典型輕中度 AD 定為 100 CL。大家可以試著拉動下方的互動滑桿，體驗不同 CL 數值在臨床上代表什麼意義！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">02 Centiloid 定量</span>
+      <h2 class="s-title">把不同示蹤劑統一成「公分尺」：看懂 Centiloid（CL）量表</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="height: 335px;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/iaccarino2025_fig1_centiloid_scale.png" alt="Iaccarino 2025 Fig 1 Centiloid scale">
+        </div>
+        <div class="fig-cap">原圖：0–100 Centiloid 連續譜系對應之視覺判讀、流體生物標誌、解剖病理與新皮質 Tau 擴散風險</div>
+      </div>
+
+      <!-- Interactive Centiloid Explorer -->
+      <div class="cl-box">
+        <div class="cl-head">
+          <div>
+            <strong style="color:var(--teal); font-size:15.5px;">🎛️ 互動體驗：拖曳滑桿，看看不同 Centiloid（CL）數值代表什麼？</strong>
+            <span style="font-size:12.5px; color:var(--muted); margin-left:8px;">（註：0 CL = 年輕健康平均，100 CL = 典型輕中度 AD 平均）</span>
+          </div>
+          <div class="cl-val" id="clDisplay">25 CL</div>
+        </div>
+        <input type="range" min="0" max="120" value="25" class="cl-slider" id="clSlider">
+        <div class="cl-ticks">
+          <span>0 CL（健康基準）</span><span>12 CL（極早期）</span><span>24–30 CL（陽性切點）</span><span>50 CL（Tau 擴散風險）</span><span>75 CL（A+ MCI）</span><span>100+ CL（典型 AD）</span>
+        </div>
+        <div class="cl-readout">
+          <div class="cl-pill"><span>視覺判讀與斑塊負荷</span><strong id="clVisual">灰區上緣／轉為陽性（中度斑塊）</strong></div>
+          <div class="cl-pill"><span>新皮質 Tau 擴散風險</span><strong id="clTau">低至剛起步（A+/T− 過渡區）</strong></div>
+          <div class="cl-pill"><span>臨床／治療決策意義</span><strong id="clAction">接近抗類澱粉新藥清除停藥門檻（~24.1 CL）</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Iaccarino L et al. <em>NeuroImage: Clinical</em> (2025) 46:103765, Fig. 1 | DOI: 10.1016/j.nicl.2025.103765</span>
+      <span class="pnum">04 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: DIAGNOSTIC ACCURACY & CUTOFFS ==================== -->
+  <section class="slide" data-title="診斷準確度實證：對照屍檢與視覺判讀"
+    data-notes="Amyloid PET 到底有多準？2025 年 Iaccarino 團隊系統彙整了多項屍檢對照與視覺判讀研究。在偵測「中度以上類澱粉斑塊（CERAD C2 / Thal A2）」時，準確度皆達 87% 以上、中位切點為 24.1 CL；與核醫科醫師視覺判讀的一致性 AUC 全數 ≥ 0.89、整體一致性 ≥ 92%，中位切點 25.9 CL。但要小心 10–30 CL 灰區與 ±3–4 CL 的技術誤差。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">02 Centiloid 定量</span>
+      <h2 class="s-title">Amyloid PET 有多準？——屍檢病理與視覺判讀的實證成績</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.3;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/iaccarino2025_fig4_accuracy_thresholds.png" alt="Iaccarino 2025 Fig 4 accuracy">
+          </div>
+          <div class="fig-cap">原圖：(A–D) 對照死後解剖病理之 CL 切點、準確度、敏感度與特異度；(E–H) 對照醫師視覺判讀之 AUC、PPA 與 NPA</div>
+        </div>
+        <div class="col" style="flex: 1;">
+          <table>
+            <thead><tr><th>參考標準</th><th>CL 範圍（中位數）</th><th>核心效能數據</th></tr></thead>
+            <tbody>
+              <tr><td>早期斑塊（排除 AD）</td><td>7.4–12.2（<strong>10.8</strong>）</td><td>&lt;10 CL 可穩健排除神經炎性斑塊</td></tr>
+              <tr><td>中度解剖斑塊（C2/A2）</td><td>12.2–38（<strong>24.1</strong>）</td><td>準確度 <strong>≥87%</strong>；多數 Sens ≥83%、Spec ≥85%</td></tr>
+              <tr><td>醫師視覺判讀（Visual）</td><td>12.4–40（<strong>25.9</strong>）</td><td>AUC <strong>≥0.89</strong>；整體一致率 OPA <strong>≥92%</strong></td></tr>
+              <tr><td>新皮質 Tau 顯著上升</td><td>40–60（<strong>50.0</strong>）</td><td>超過此區間伴隨高皮質 Tau 擴散風險</td></tr>
+            </tbody>
+          </table>
+          <div class="banner amber">
+            <span class="blabel">⚠️ 判讀「灰區（10–30 CL）」的關鍵提醒：</span>
+            CL 的測試-再測試變異約 <strong>±3–4 CL</strong>（高負荷者達 ±7.4 CL），且 8.6–23 CL 存在統計高原。切勿將單一數字（如 24.1 CL）當成非黑即白的絕對界線！
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Iaccarino L et al. <em>NeuroImage: Clinical</em> (2025) 46:103765, Fig. 4 &amp; Table 1 | DOI: 10.1016/j.nicl.2025.103765</span>
+      <span class="pnum">05 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: PET vs BLOOD p-tau217 vs CSF ==================== -->
+  <section class="slide" data-title="Amyloid PET vs. 抽血 p-tau217 vs. 腦脊液"
+    data-notes="2025–2026 年血液 p-tau217 檢測大爆發，甚至偵測早期 Thal I–II 期類澱粉的 AUC 達到 0.964！大家一定會問：那抽血會完全取代 Amyloid PET 嗎？答案是「互補分工，而非完全取代」。血檢適合做便宜、無痛的第一線篩檢與分流；但面對灰區、腎功能共病干擾、空間定位以及治療後斑塊清除追蹤，Amyloid PET 仍是無可取代的最終確認工具。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">03 血檢比較與新藥</span>
+      <h2 class="s-title">有了抽血 p-tau217，還需要做 Amyloid PET 嗎？——三大工具比一比</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.15;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/kim2026_fig1_pet_vs_ptau217.png" alt="Kim 2026 Fig 1 PET vs p-tau217">
+          </div>
+          <div class="fig-cap">原圖：(A) ¹⁸F-Florbetaben PET Thal 0 / I–II / III–V 3D 腦圖；(B–G) 血漿 p-tau217 偵測早期 PET 陽性 AUC 達 0.964</div>
+        </div>
+        <div class="col" style="flex: 1.1;">
+          <table>
+            <thead><tr><th>比較面向</th><th>Amyloid PET</th><th>血漿 p-tau217</th><th>腦脊液（CSF）</th></tr></thead>
+            <tbody>
+              <tr><td>看見什麼？</td><td>腦內不溶性斑塊的<strong>精確空間分佈與定量（CL）</strong></td><td>周邊血中可溶性磷酸化 Tau（間接反映 Aβ/Tau）</td><td>Aβ42/40 比值下降與 p-tau 上升（無空間圖）</td></tr>
+              <tr><td>侵入性</td><td>低（靜脈注射＋低劑量輻射掃描）</td><td>極低（一般靜脈抽血）</td><td>中（需腰椎穿刺）</td></tr>
+              <tr><td>優勢</td><td>活體黃金標準、不受腎病干擾、可追蹤<strong>斑塊清除</strong></td><td>便宜快速、適合<strong>基層分流</strong>（AUC 0.90–0.96）</td><td>最早異常（早於 PET 約 1–2 年）、成本較 PET 低</td></tr>
+              <tr><td>限制</td><td>費用高昂（台灣多自費）、設備可近性有限</td><td>存在灰區、受腎功能/平台差異影響、無法看清斑塊清除</td><td>民眾接受度低、需防採檢管吸附前分析誤差</td></tr>
+            </tbody>
+          </table>
+          <div class="banner">
+            <span class="blabel">🤝 最佳臨床策略（兩階段漏斗）：</span>先用<strong>抽血 p-tau217</strong> 做高效率初篩，結果落入灰區或準備啟動高價單株抗體治療時，再以 <strong>Amyloid PET</strong> 精準確認！
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Kim et al. <em>Alzheimer's &amp; Dementia</em> (2026) Fig. 1 | DOI: 10.1002/alz.71199；Teunissen CE et al. <em>Nat Rev Neurol</em> (2026) DOI: 10.1038/s41582-026-01215-w</span>
+      <span class="pnum">06 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: ANTI-AMYLOID THERAPY & CLEARANCE ==================== -->
+  <section class="slide" data-title="新藥時代守門員：抗類澱粉治療與清除追蹤"
+    data-notes="隨著 Lecanemab 與 Donanemab 等抗類澱粉單株抗體問世，Amyloid PET 的價值從「診斷」進一步延伸到「治療導航」。首先，沒有確認 Aβ 陽性絕不能開藥；其次，請看 2025 年 JAMA Neurology 針對 Donanemab（TRAILBLAZER-ALZ 2）的分析圖：治療後 Amyloid PET 的 Centiloid 降得越低，76 週後的臨床退化越慢（CDR-SB 相關性 R² 高達 0.87）！當 CL 降到 24.1 以下達成清除，甚至可以評估「停藥」，大幅減少副作用與醫療花費。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">03 血檢比較與新藥</span>
+      <h2 class="s-title">新藥時代的守門員：抗類澱粉單株抗體的「入場券」與「停藥尺」</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="height: 340px;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/donanemab2025_fig2_clearance_outcomes.png" alt="Lu 2025 JAMA Neurol Fig 2">
+        </div>
+        <div class="fig-cap">原圖：TRAILBLAZER-ALZ 2（n=1,582）治療後最低 Amyloid PET Centiloid 與 76 週臨床退化高度相關（iADRS R²=0.73；CDR-SB R²=0.87）</div>
+      </div>
+      <div class="row">
+        <div class="card" style="flex: 1.2;">
+          <h3>Amyloid PET 在疾病修飾治療（DMT）的三重任務</h3>
+          <ul class="bullets">
+            <li>● <strong>1. 治療入場券（Eligibility）：</strong>多數第三期試驗納入標準為 <strong>20–50 CL（中位 35.2 CL）</strong>，確保「打對人」，避免無斑塊病患白承擔 ARIA 腦水腫／微出血風險。</li>
+            <li>● <strong>2. 療效確認（Target Engagement）：</strong>客觀量化藥物是否真正把腦內斑塊清乾淨。</li>
+            <li>● <strong>3. 達成清除即可停藥（Stopping Rule）：</strong>Donanemab 試驗以 <strong>&lt;24.1 CL</strong>（或連續兩次 &lt;11–25 CL）作為停藥指標，減少長期點滴負擔（停藥後再累積率約 3.4 CL/年）。</li>
+          </ul>
+        </div>
+        <div class="banner coral" style="flex: 0.85;">
+          <div class="blabel">⚖️ 實證判讀平衡</div>
+          <p style="margin-top:6px;">群體層級顯示「斑塊清越低、退化越慢」，但個別病患的臨床獲益仍高度受<strong>下游 Tau 嚴重度</strong>與<strong>混合病理</strong>影響——因此「及早（輕度期）」確認並介入至關重要。</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Lu M et al. <em>JAMA Neurology</em> (2025) 82(12):1254, Fig. 2 (PMID: 41082199)；Iaccarino L et al. <em>NeuroImage: Clinical</em> (2025)</span>
+      <span class="pnum">07 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: LIMITATIONS & CAVEATS ==================== -->
+  <section class="slide" data-title="臨床盲點與限制：Amyloid PET 不能回答的事"
+    data-notes="任何好工具都有邊界，懂得「什麼時候不要過度解讀」才是專業！Amyloid PET 有四大限制：第一，它看的是不溶性纖維斑塊，看不到最具突觸毒性的可溶性寡聚體；第二，高齡長輩常有「無症狀陽性」或血管／路易氏體混合病理，PET 陽性不等於症狀全由 AD 造成；第三，看左圖可知自然累積率平均只有每年 2–5 CL，而技術雜訊達 4–5 CL，所以自然病程下「隔 1 年重掃」往往測不出真實變化！第四，費用與健保給付仍是台灣實務門檻。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 臨床盲點與限制</span>
+      <h2 class="s-title">什麼時候不該過度解讀？——Amyloid PET 的四大臨床盲點</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.1;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/iaccarino2025_fig2_annual_change.png" alt="Iaccarino 2025 Fig 2 annualized change">
+          </div>
+          <div class="fig-cap">原圖：自然病程下 Amyloid PET 年累積率彙整（中位 +2.81 CL/年；晚期高負荷 &gt;80–100 CL 趨近高原停滯）</div>
+        </div>
+        <div class="col" style="flex: 1.2;">
+          <table>
+            <thead><tr><th style="width:27%;">臨床盲點</th><th>背後的科學原因與實務警示</th></tr></thead>
+            <tbody>
+              <tr><td>1. 陽性 ≠ 症狀全由 AD 引起</td><td>高齡長輩常見無症狀 A+ 或<strong>混合病理</strong>（血管病變、路易氏體、LATE/TDP-43）；認知正常者不建議常規篩檢。</td></tr>
+              <tr><td>2. 看不見可溶性毒物</td><td>PET 示蹤劑主要結合<strong>纖維狀斑塊</strong>，無法直接反映可溶性寡聚體／原纖維毒性，對少數特殊突變（Arctic APP）亦不敏感。</td></tr>
+              <tr><td>3. 不適合 1 年內頻繁重掃</td><td>自然累積中位僅 <strong>~2.8 CL/年</strong>，晚期更進入高原期；而縱向誤差達 4–5 CL，自然史下僅隔 1 年難以區分真變化或雜訊。</td></tr>
+              <tr><td>4. 成本與轉化限制</td><td>台灣目前健保尚未常規給付（多需自費或臨床試驗），且不同軟體／掃描儀若誤套 Centiloid 公式可致高達 55 CL 誤差。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Iaccarino L et al. <em>NeuroImage: Clinical</em> (2025) 46:103765, Fig. 2 &amp; Box 1；Hampel H et al. <em>Mol Psychiatry</em> (2021)</span>
+      <span class="pnum">08 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: INTERACTIVE QUIZ ==================== -->
+  <section class="slide" data-title="互動情境小測驗：檢驗你的臨床判讀力"
+    data-notes="最後我們用三題真實臨床與衛教常見的情境題，帶大家立即複習今天學到的核心觀念！請直接點擊你認為正確的選項，系統會立刻顯示詳細解析。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 互動演練</span>
+      <h2 class="s-title">臨床情境快問快答：點擊選項，立即檢驗判讀觀念！</h2>
+    </div>
+    <div class="s-main">
+      <div class="banner" style="padding:10px 18px;">
+        <span class="blabel">🧭 標準分層路徑：</span> 記憶門診評估（排除可逆假失智） ➔ <strong>血漿 p-tau217 初篩分流</strong> ➔ 灰區或準備用藥者接受 <strong>Amyloid PET 確認（CL 定量）</strong> ➔ 結合臨床與 MRI 決策。
+      </div>
+      <div class="quiz-grid">
+        <!-- Q1 -->
+        <div class="q-card" data-q="1">
+          <h4>Q1. 74 歲長輩記憶門診評估疑似早期 AD，Amyloid PET 報告顯示 8 CL、視覺判讀陰性。最合理的解讀是？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 仍高度懷疑典型 AD，建議立刻開立抗類澱粉單株抗體</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 可穩健排除顯著類澱粉斑塊，應尋找其他失智病因</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 建議 6 個月後再做一次 Amyloid PET 確認</button>
+          <div class="q-fb">✅ <strong>解析：</strong>&lt;10 CL 可穩健排除神經炎性斑塊（高陰性預測值），此時不適用抗類澱粉藥物，應轉向排查血管性、FTD、LBD 或可逆性病因。</div>
+        </div>
+        <!-- Q2 -->
+        <div class="q-card" data-q="2">
+          <h4>Q2. 承上，若另一位 78 歲長輩完全沒有記憶問題，自費做了 Amyloid PET 卻發現 35 CL（陽性），代表什麼？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 代表已經確診「阿茲海默失智症」，明年一定會失智</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">B. 代表檢驗出錯，正常人不可能出現陽性</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">C. 屬於臨床前 A+ 狀態，未來風險上升但不等於當下失智</button>
+          <div class="q-fb">✅ <strong>解析：</strong>Aβ 累積可早於症狀 15–30 年，無症狀長者可能處於臨床前期（Preclinical A+）。現行指引不建議無症狀者常規篩檢，重點為控制三高、睡眠與追蹤。</div>
+        </div>
+        <!-- Q3 -->
+        <div class="q-card" data-q="3">
+          <h4>Q3. 接受抗類澱粉單株抗體（如 Donanemab）治療期間，為什麼還會追蹤 Amyloid PET？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, true)">A. 確認斑塊是否已清除至 &lt;24.1 CL 門檻，作為評估停藥依據</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">B. 為了取代腦部 MRI 監測 ARIA 腦水腫副作用</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 因為抽血 p-tau217 比 Amyloid PET 貴</button>
+          <div class="q-fb">✅ <strong>解析：</strong>TRAILBLAZER-ALZ 2 顯示 Amyloid PET 降到 &lt;24.1 CL 可啟動停藥機制；而 ARIA 安全性監測仍必須依靠「腦部 MRI」，不能用 PET 取代。</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>互動評量設計依據：Iaccarino L et al. (2025); Lu M et al. (2025); Jack CR et al. (2023/2024); Hampel H et al. (2021)</span>
+      <span class="pnum">09 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: SUMMARY & REFERENCES ==================== -->
+  <section class="slide" data-title="總結與完整學術文獻出處"
+    data-notes="最後用四句話幫大家總結 Amyloid PET 在 AD 診斷的核心價值：第一，它能早於症狀十多年在活體確立病理、排除非 AD 失智；第二，Centiloid（0–100 CL）讓不同示蹤劑與醫療中心擁有統一語言，24–26 CL 為經典陽性與清除門檻；第三，它與血漿 p-tau217 形成「血檢分流＋PET 確認」的精準分工；第四，陽性不等於症狀全由 AD 驅動，須結合臨床、MRI 與共病整體判讀。感謝聆聽！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">總結與出處</span>
+      <h2 class="s-title">4 句話帶走重點 ＆ 本簡報國際期刊原圖與文獻出處</h2>
+    </div>
+    <div class="s-main">
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;">
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>1. 活體黃金標準</h3>
+          <p style="font-size:13.2px; line-height:1.45;">早於症狀 14–17 年偵測斑塊，對照屍檢準確度 ≥87%，高陰性排除價值。</p>
+        </div>
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>2. Centiloid 統一尺</h3>
+          <p style="font-size:13.2px; line-height:1.45;">&lt;10 CL 排除、~24–26 CL 轉陽與清除門檻、&gt;40–50 CL 警戒 Tau 擴散。</p>
+        </div>
+        <div class="card navy" style="padding:12px 14px 12px 18px;">
+          <h3>3. 血檢＋PET 分工</h3>
+          <p style="font-size:13.2px; line-height:1.45;">血漿 p-tau217 適合一線分流；Amyloid PET 負責灰區確認與新藥清除追蹤。</p>
+        </div>
+        <div class="card coral" style="padding:12px 14px 12px 18px;">
+          <h3>4. 莫忘臨床邊界</h3>
+          <p style="font-size:13.2px; line-height:1.45;">A+ 不等於症狀全由 AD 引起，需防混合病理誤判與 10–30 CL 灰區誤差。</p>
+        </div>
+      </div>
+
+      <div style="flex:1; background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:16px 22px; overflow-y:auto;">
+        <h3 style="font-size:15.5px; color:var(--navy); margin-bottom:10px;">📚 本互動簡報使用之原圖與文獻出處（Peer-Reviewed References）</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 26px; font-size:12.8px; line-height:1.48; color:var(--slate);">
+          <div><strong>1.</strong> Iaccarino L, Burnham SC, Dell'Agnello G, et al. A practical overview of the use of amyloid-PET Centiloid values in clinical trials and research. <em>NeuroImage: Clinical</em>. 2025;46:103765. DOI: <code>10.1016/j.nicl.2025.103765</code>（使用原圖：Fig. 1, 2, 4）</div>
+          <div><strong>4.</strong> Lu M, Kim MJ, Collins EC, et al. Posttreatment Amyloid Levels and Clinical Outcomes Following Donanemab for Early Symptomatic Alzheimer Disease (TRAILBLAZER-ALZ 2). <em>JAMA Neurology</em>. 2025;82(12):1254. PMID: <code>41082199</code>（使用原圖：Fig. 2）</div>
+          <div><strong>2.</strong> Hampel H, Hardy J, Blennow K, et al. The Amyloid-β Pathway in Alzheimer's Disease. <em>Molecular Psychiatry</em>. 2021;26:5481–5503. DOI: <code>10.1038/s41380-021-01249-0</code>（使用原圖：Fig. 2, 6）</div>
+          <div><strong>5.</strong> Jack CR Jr, Wiste HJ, Algeciras-Schimnich A, et al. Predicting amyloid PET and tau PET stages with plasma biomarkers. <em>Brain</em>. 2023. DOI: <code>10.1093/brain/awad042</code></div>
+          <div><strong>3.</strong> Kim et al. Plasma p-tau217 predicts PET-based pathological staging for precision Alzheimer disease assessment. <em>Alzheimer's &amp; Dementia</em>. 2026. DOI: <code>10.1002/alz.71199</code>（使用原圖：Fig. 1）</div>
+          <div><strong>6.</strong> Teunissen CE, et al. Plasma biomarkers for Alzheimer disease: the road from laboratory results to clinical practice. <em>Nature Reviews Neurology</em>. 2026. DOI: <code>10.1038/s41582-026-01215-w</code></div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>衛教聲明：本互動簡報為醫學教育與科普用途，實際檢查選擇與用藥決策請諮詢神經內科或核子醫學科專科醫師。</span>
+      <span class="pnum">10 / 10</span>
+    </div>
+  </section>
+
+</div>
+
+<!-- Speaker Notes Drawer -->
+<div class="notes-drawer" id="notesDrawer">
+  <h5>🎙️ 講者備忘稿（按 N 關閉）</h5>
+  <p id="notesText"></p>
+</div>
+
+<!-- Bottom Floating Controls -->
+<div class="controls">
+  <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">🏠 總目錄</a>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" onclick="prevSlide()">← 上一頁</button>
+  <span id="slideCounter" style="font-weight:700; min-width:56px; text-align:center;">01 / 10</span>
+  <button class="ctrl-btn" onclick="nextSlide()">下一頁 →</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnAudio" onclick="toggleAudio()">🔊 播放語音 (P)</button>
+  <button class="ctrl-btn" id="btnAuto" onclick="toggleAutoPlay()">🔁 自動連播：關</button>
+  <button class="ctrl-btn" id="btnSpeed" onclick="cycleSpeed()">1.0x</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnGrid" onclick="toggleGrid()">📑 目錄 (G)</button>
+  <button class="ctrl-btn" id="btnNotes" onclick="toggleNotes()">🎙️ 講稿 (N)</button>
+  <button class="ctrl-btn" onclick="window.print()">🖨️ PDF</button>
+</div>
+<audio id="slideAudio" preload="metadata"></audio>
+
+<!-- Figure Zoom Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt="">
+  <div class="lightbox-cap" id="lbCap"></div>
+</div>
+
+<!-- Overview Grid Modal -->
+<div class="grid-modal" id="gridModal" onclick="if(event.target===this) toggleGrid()">
+  <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; color:#FFF;">
+    <h2 style="font-size:22px;">📑 投影片總覽（點擊跳轉）</h2>
+    <button class="ctrl-btn" onclick="toggleGrid()">✕ 關閉 (Esc)</button>
+  </div>
+  <div class="grid-list" id="gridList"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const audioEl = document.getElementById('slideAudio');
+  let cur = 0;
+  let autoPlay = false;
+  const speeds = [1.0, 1.15, 1.25, 0.9];
+  let speedIdx = 0;
+
+  if (new URLSearchParams(location.search).get('video') === '1') {
+    document.body.classList.add('video-mode');
+  }
+
+  function updateAudioBtn(playing) {
+    const btn = document.getElementById('btnAudio');
+    btn.textContent = playing ? '⏸ 暫停語音 (P)' : '🔊 播放語音 (P)';
+    btn.classList.toggle('active', playing);
+  }
+
+  function loadSlideAudio(idx, shouldPlay = false) {
+    const num = String(idx + 1).padStart(2, '0');
+    // web-only edition (audio disabled)
+    audioEl.playbackRate = speeds[speedIdx];
+    if (shouldPlay) {
+      audioEl.play().then(() => updateAudioBtn(true)).catch(() => updateAudioBtn(false));
+    } else {
+      audioEl.pause();
+      updateAudioBtn(false);
+    }
+  }
+
+  function toggleAudio() {
+    if (audioEl.paused) {
+      if (!audioEl.src) loadSlideAudio(cur, true);
+      else audioEl.play().then(() => updateAudioBtn(true)).catch(() => {});
+    } else {
+      audioEl.pause();
+      updateAudioBtn(false);
+    }
+  }
+
+  function toggleAutoPlay() {
+    autoPlay = !autoPlay;
+    const btn = document.getElementById('btnAuto');
+    btn.textContent = autoPlay ? '🔁 自動連播：開' : '🔁 自動連播：關';
+    btn.classList.toggle('active', autoPlay);
+    if (autoPlay && audioEl.paused) toggleAudio();
+  }
+
+  function cycleSpeed() {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    audioEl.playbackRate = speeds[speedIdx];
+    document.getElementById('btnSpeed').textContent = `${speeds[speedIdx].toFixed(2).replace(/0$/, '')}x`;
+  }
+
+  audioEl.addEventListener('ended', () => {
+    updateAudioBtn(false);
+    if (autoPlay && cur < slides.length - 1) {
+      setTimeout(() => renderSlide(cur + 1, true), 500);
+    }
+  });
+
+  function renderSlide(idx, playVoice = false) {
+    cur = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    document.getElementById('slideCounter').textContent =
+      `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    document.getElementById('progressFill').style.width = `${((cur + 1) / slides.length) * 100}%`;
+    document.getElementById('notesText').textContent = slides[cur].dataset.notes || '';
+    loadSlideAudio(cur, playVoice || autoPlay);
+    buildGrid();
+  }
+
+  function nextSlide() { renderSlide(cur + 1); }
+  function prevSlide() { renderSlide(cur - 1); }
+  function goSlide(i) { renderSlide(i); document.getElementById('gridModal').classList.remove('open'); }
+
+  function toggleNotes() {
+    const d = document.getElementById('notesDrawer');
+    const b = document.getElementById('btnNotes');
+    d.classList.toggle('open');
+    b.classList.toggle('active', d.classList.contains('open'));
+  }
+
+  function toggleGrid() {
+    document.getElementById('gridModal').classList.toggle('open');
+  }
+
+  function buildGrid() {
+    const list = document.getElementById('gridList');
+    list.innerHTML = slides.map((s, i) => `
+      <div class="grid-item ${i === cur ? 'cur' : ''}" onclick="goSlide(${i})">
+        <div class="gnum">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+        <div class="gtitle">${s.dataset.title || ''}</div>
+      </div>
+    `).join('');
+  }
+
+  function openLightbox(wrap) {
+    const img = wrap.querySelector('img');
+    const cap = wrap.parentElement.querySelector('.fig-cap');
+    document.getElementById('lbImg').src = img.src;
+    document.getElementById('lbCap').textContent = cap ? cap.textContent : '';
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+  // Interactive Centiloid Explorer (Slide 4)
+  const clSlider = document.getElementById('clSlider');
+  function updateCL(v) {
+    const cl = Number(v);
+    document.getElementById('clDisplay').textContent = `${cl} CL`;
+    let vis, tau, act;
+    if (cl < 10) {
+      vis = '明確陰性（無顯著神經炎性斑塊）';
+      tau = '極低（A−/T−，非 AD 病理）';
+      act = '可穩健排除顯著 AD 斑塊，排查其他病因';
+    } else if (cl < 24) {
+      vis = '灰區下緣（視覺多仍陰性，CSF 可能初現異常）';
+      tau = '低（A+/T− 早期累積階段）';
+      act = '臨床灰區（±3–4 CL 誤差）；建議結合血檢/追蹤';
+    } else if (cl < 40) {
+      vis = '視覺判讀轉陽性（對應中度解剖斑塊）';
+      tau = '低至剛起步（多仍局限於內側顳葉）';
+      act = '達臨床試驗納入下緣／抗類澱粉治療清除停藥線（~24.1 CL）';
+    } else if (cl < 70) {
+      vis = '明確陽性（中至高度皮質斑塊沉積）';
+      tau = '中高風險（新皮質 Tau 開始加速擴散）';
+      act = '符合早期 AD 生物學確認；若有輕度症狀可評估標靶治療';
+    } else {
+      vis = '高度陽性（廣泛濃密斑塊，A+ MCI 至典型 AD）';
+      tau = '高風險（多伴隨廣泛新皮質 Tau 纏結）';
+      act = '典型有症狀 AD 負荷區間（100 CL 為輕中度 AD 平均）';
+    }
+    document.getElementById('clVisual').textContent = vis;
+    document.getElementById('clTau').textContent = tau;
+    document.getElementById('clAction').textContent = act;
+  }
+  clSlider.addEventListener('input', e => updateCL(e.target.value));
+  updateCL(25);
+
+  // Interactive Quiz (Slide 9)
+  function answerQuiz(btn, isCorrect) {
+    const card = btn.closest('.q-card');
+    card.querySelectorAll('.q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    card.querySelector('.q-fb').classList.add('show');
+  }
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeLightbox();
+      document.getElementById('gridModal').classList.remove('open');
+      return;
+    }
+    if (document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key === 'Home') renderSlide(0);
+    else if (e.key === 'End') renderSlide(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'g' || e.key === 'G') toggleGrid();
+    else if (e.key === 'p' || e.key === 'P') toggleAudio();
+  });
+
+  const initHash = Number((location.hash.match(/slide=(\d+)/) || [])[1]);
+  renderSlide(initHash ? initHash - 1 : 0);
+</script>
+</body>
+</html>

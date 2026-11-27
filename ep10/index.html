@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爸媽有失智，我要去驗 APOE ε4 基因或抽血嗎？｜互動式大眾衛教簡報</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --teal: #0F766E;
+    --teal-soft: #E6F4F1;
+    --coral: #C2410C;
+    --coral-soft: #FFF1EB;
+    --amber-soft: #FEF3C7;
+    --ivory: #F8FAFC;
+    --surface: #FFFFFF;
+    --ink: #1E293B;
+    --slate: #475569;
+    --muted: #64748B;
+    --border: #CBD5E1;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; width: 100%;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    background: #0F172A; color: var(--ink); overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: rgba(255,255,255,0.12); z-index: 100; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #14B8A6, #38BDF8); width: 10%; transition: width 0.35s ease; }
+
+  .deck-stage { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px 20px 68px 20px; }
+  .slide {
+    display: none; width: min(1320px, 100%); height: min(760px, 100%);
+    background: var(--ivory); border-radius: 18px;
+    box-shadow: 0 12px 36px rgba(15,23,42,0.18);
+    overflow: hidden; flex-direction: column; position: relative;
+  }
+  .slide.active { display: flex; }
+
+  /* Cover */
+  .slide.cover { background: linear-gradient(135deg, #102440 0%, #1B365D 60%, #115E59 100%); color: #FFF; flex-direction: row; }
+  .cover-s1 { width: 22px; background: #14B8A6; flex-shrink: 0; }
+  .cover-s2 { width: 7px; background: #F97316; flex-shrink: 0; }
+  .cover-body { flex: 1; padding: 48px 60px 36px 54px; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-kicker { color: #5EEAD4; font-size: 16px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 12px; }
+  .cover-title { font-size: clamp(27px, 3.1vw, 42px); font-weight: 800; line-height: 1.24; margin-bottom: 16px; }
+  .cover-sub { color: #E2E8F0; font-size: 16.5px; line-height: 1.55; max-width: 980px; }
+  .cover-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0; }
+  .cover-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(94,234,212,0.35); border-radius: 12px; padding: 18px; cursor: pointer; transition: all 0.2s; }
+  .cover-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.15); }
+  .cover-card h4 { color: #5EEAD4; font-size: 16px; margin-bottom: 8px; }
+  .cover-card p { color: #F1F5F9; font-size: 13.5px; line-height: 1.45; }
+  .cover-meta { display: flex; justify-content: space-between; color: #94A3B8; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 14px; }
+
+  /* Standard slide */
+  .s-topbar { height: 6px; background: var(--navy); flex-shrink: 0; }
+  .s-header { display: flex; align-items: center; gap: 16px; padding: 15px 36px 12px 36px; border-bottom: 1.5px solid var(--border); background: var(--surface); flex-shrink: 0; }
+  .badge { background: var(--teal); color: #FFF; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+  .badge.coral { background: var(--coral); }
+  .badge.navy { background: var(--navy); }
+  .s-title { font-size: clamp(18.5px, 1.85vw, 24px); font-weight: 800; color: var(--navy); }
+  .s-main { flex: 1; padding: 16px 36px 14px 36px; display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow-y: auto; }
+  .row { display: flex; gap: 18px; flex: 1; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+
+  .fig-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 10px 14px 8px 14px; display: flex; flex-direction: column; min-height: 0; position: relative; }
+  .fig-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: zoom-in; position: relative; }
+  .fig-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.2s; }
+  .fig-wrap:hover img { transform: scale(1.015); }
+  .zoom-pill { position: absolute; top: 8px; right: 8px; background: rgba(15,23,42,0.72); color: #FFF; font-size: 11.5px; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+  .fig-cap { font-size: 12.2px; color: var(--slate); text-align: center; margin-top: 6px; line-height: 1.35; }
+
+  .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 13px 18px 13px 22px; position: relative; display: flex; flex-direction: column; justify-content: center; }
+  .card::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 6px; border-radius: 0 4px 4px 0; background: var(--teal); }
+  .card.coral::before { background: var(--coral); }
+  .card.navy::before { background: var(--navy); }
+  .card h3 { font-size: 16px; font-weight: 800; color: var(--teal); margin-bottom: 7px; }
+  .card.coral h3 { color: var(--coral); }
+  .card.navy h3 { color: var(--navy); }
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 6.5px; }
+  .bullets li { font-size: 13.8px; line-height: 1.44; color: var(--ink); }
+  .bullets li strong { color: var(--navy); }
+
+  .banner { border-radius: var(--radius); padding: 11px 16px; border: 1.5px solid var(--teal); background: var(--teal-soft); font-size: 13.6px; line-height: 1.44; }
+  .banner.coral { border-color: var(--coral); background: var(--coral-soft); }
+  .banner.amber { border-color: #D97706; background: var(--amber-soft); }
+  .banner .blabel { font-weight: 800; color: var(--teal); }
+  .banner.coral .blabel { color: var(--coral); }
+  .banner.amber .blabel { color: #B45309; }
+
+  table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+  th { background: var(--navy); color: #FFF; font-size: 13px; font-weight: 700; padding: 8px 11px; text-align: left; }
+  td { font-size: 12.8px; line-height: 1.38; padding: 8px 11px; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+  td:first-child { font-weight: 700; color: var(--navy); }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  /* Interactive Decision Readiness Evaluator (Slide 8) */
+  .sim-wrap { display: grid; grid-template-columns: 1.08fr 1.25fr; gap: 18px; flex: 1; min-height: 0; }
+  .sim-panel { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 13px; }
+  .opt-group h3 { font-size: 14.5px; color: var(--navy); margin-bottom: 8px; }
+  .opt-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .opt-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .d-btn { border: 1.5px solid var(--border); background: #F8FAFC; border-radius: 10px; padding: 9px 8px; cursor: pointer; font-family: inherit; text-align: center; transition: all 0.15s; color: var(--ink); }
+  .d-btn strong { display: block; font-size: 13.5px; margin-bottom: 2px; color: var(--navy); }
+  .d-btn span { font-size: 11.5px; color: var(--slate); display: block; line-height: 1.3; }
+  .d-btn:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .d-btn.active { border-color: var(--teal); background: var(--teal); color: #FFF; }
+  .d-btn.active strong, .d-btn.active span { color: #FFF; }
+
+  .sim-out { background: var(--surface); border: 2px solid var(--teal); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 11px; }
+  .sim-badge { display: inline-block; padding: 6px 15px; border-radius: 999px; font-size: 14.5px; font-weight: 800; width: fit-content; }
+  .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .sim-stat { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; }
+  .sim-stat small { display: block; color: var(--muted); font-size: 11.8px; margin-bottom: 4px; font-weight: 700; }
+  .sim-stat strong { font-size: 13.5px; color: var(--navy); line-height: 1.42; display: block; font-weight: 600; }
+
+  /* Quiz (Slide 9) */
+  .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; }
+  .q-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .q-card h4 { font-size: 14.2px; color: var(--navy); line-height: 1.38; }
+  .q-opt { text-align: left; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 8px 10px; font-size: 12.8px; cursor: pointer; font-family: inherit; color: var(--ink); transition: all 0.15s; line-height: 1.35; }
+  .q-opt:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .q-opt.correct { border-color: #059669; background: #D1FAE5; color: #065F46; font-weight: 700; }
+  .q-opt.wrong { border-color: #DC2626; background: #FEE2E2; color: #991B1B; }
+  .q-fb { font-size: 12.3px; line-height: 1.4; color: var(--slate); display: none; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .q-fb.show { display: block; }
+
+  .s-footer { height: 40px; padding: 0 36px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--muted); background: var(--surface); flex-shrink: 0; }
+  .pnum { font-weight: 800; color: var(--navy); font-size: 12.5px; }
+
+  .controls { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.92); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 6px 14px; display: flex; align-items: center; gap: 8px; z-index: 120; color: #F8FAFC; font-size: 13px; }
+  .ctrl-btn { background: rgba(255,255,255,0.1); color: #FFF; border: none; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .ctrl-btn:hover { background: rgba(20,184,166,0.55); }
+  .ctrl-btn.active { background: var(--teal); }
+  .ctrl-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.2); }
+
+  .notes-drawer { position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); width: min(1000px, 92vw); max-height: 210px; overflow-y: auto; background: rgba(15,23,42,0.96); color: #F1F5F9; border: 1px solid rgba(94,234,212,0.45); border-radius: 14px; padding: 16px 22px; z-index: 115; display: none; }
+  .notes-drawer.open { display: block; }
+  .notes-drawer h5 { color: #5EEAD4; font-size: 13px; margin-bottom: 6px; }
+  .notes-drawer p { font-size: 14.5px; line-height: 1.6; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(15,23,42,0.92); z-index: 200; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 28px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 82vh; background: #FFF; border-radius: 12px; padding: 10px; }
+  .lightbox-cap { color: #E2E8F0; font-size: 14px; margin-top: 12px; text-align: center; max-width: 960px; }
+
+  .grid-modal { position: fixed; inset: 0; background: rgba(15,23,42,0.94); z-index: 180; display: none; padding: 40px; overflow-y: auto; }
+  .grid-modal.open { display: block; }
+  .grid-list { max-width: 1100px; margin: 20px auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .grid-item { background: #1E293B; border: 1.5px solid #334155; border-radius: 12px; padding: 16px; color: #F8FAFC; cursor: pointer; }
+  .grid-item:hover, .grid-item.cur { border-color: #14B8A6; background: #134E4A; }
+  .grid-item .gnum { color: #5EEAD4; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .grid-item .gtitle { font-size: 15px; font-weight: 700; }
+
+  /* Video capture mode (?video=1) */
+  body.video-mode { background: var(--ivory); }
+  body.video-mode .progress-track, body.video-mode .controls, body.video-mode .notes-drawer, body.video-mode .zoom-pill { display: none !important; }
+  body.video-mode .deck-stage { padding: 0; width: 100vw; height: 100vh; }
+  body.video-mode .slide { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+
+  @media print {
+    body { background: #FFF; overflow: visible; }
+    .progress-track, .controls, .notes-drawer, .lightbox, .grid-modal, .zoom-pill { display: none !important; }
+    .deck-stage { display: block; padding: 0; height: auto; }
+    .slide { display: flex !important; width: 100%; height: 100vh; page-break-after: always; box-shadow: none; border-radius: 0; }
+  }
+
+  #btnAudio, #btnAuto, #btnSpeed, .ctrl-audio-sep { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="deck-stage">
+
+  <!-- ==================== S01 COVER ==================== -->
+  <section class="slide cover active" data-title="封面：爸媽有失智，我要去驗基因或抽血嗎？"
+    data-notes="大家好！在神經科記憶門診，常常有子女在陪失智的爸媽看完診後，悄悄問醫師一句：醫師，爸媽有失智症，我是不是也該去驗 APOE ε4 基因，或是自費抽血驗 p-tau217 呢？今天我們用十分鐘，透過二零二五到二零二六年最新國際頂尖期刊的真實原圖，帶大家一次搞懂三個核心真相：基因到底佔多大比重？為什麼年齡比基因更能決定風險？以及在檢測前，我們該做好哪些心理準備！">
+    <div class="cover-s1"></div>
+    <div class="cover-s2"></div>
+    <div class="cover-body">
+      <div>
+        <div class="cover-kicker">大眾醫學衛教｜阿茲海默症遺傳風險與檢測告知指南</div>
+        <h1 class="cover-title">爸媽有失智，我要去驗 APOE ε4 基因或抽血嗎？<br>遺傳真相、年齡風險與告知心理準備</h1>
+        <p class="cover-sub">
+          有家族史不等於命中註定！帶您用 2025–2026 年 <em>Brain</em>、<em>JAMA Neurology</em> 與 <em>Alzheimer's &amp; Dementia</em> 真實期刊原圖，<br>
+          看懂「基因體質 vs. 當下血液指標 vs. 年齡風險」的差別，並用互動評估器判斷自己現在適不適合做檢測。
+        </p>
+      </div>
+      <div class="cover-grid">
+        <div class="cover-card" onclick="goSlide(1)">
+          <h4>01 遺傳真相</h4>
+          <p>爸媽失智會遺傳嗎？APOE ε4 帶 1 個與帶 2 個差在哪？</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(2)">
+          <h4>02 基因 vs. 抽血</h4>
+          <p>為什麼「看腦中有沒有斑塊」比「驗基因」更能預測未來？</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(4)">
+          <h4>03 年齡風險真相</h4>
+          <p>2026 大型世代實證：年齡才是最大風險放大器，而非基因本身</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(5)">
+          <h4>04 告知與心理準備</h4>
+          <p>提早知道結果會焦慮崩潰嗎？互動決策評估器＋常見迷思破解</p>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>📚 本簡報所有科學圖片皆取材自國際同行審查期刊原圖（零合成圖），每頁附完整出處與 DOI</span>
+        <span>🔊 鍵盤 ← → 換頁 ｜ 點擊圖片可放大</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S02 GENETIC TRUTH & ALLELE DOSE ==================== -->
+  <section class="slide" data-title="遺傳真相：帶 1 個與帶 2 個 APOE ε4 差很大！"
+    data-notes="首先請放心：絕大多數六十五歲以後發病的阿茲海默症屬於散發型，並不是那種百分百遺傳的罕見顯性基因！大家常聽到的 APOE ε4 是風險因子，不是命運判決書。請看左邊二零二五年發表在《大腦》期刊的原圖：藍色是沒帶基因、綠色是帶一個 ε4、紅色是帶兩個 ε4。您會發現，帶一個 ε4 的綠線，在相同類澱粉蛋白量下的 Tau 累積速度幾乎跟沒帶的人一樣！只有帶兩個 ε4 的同合子，在台灣人口中僅佔百分之一到二，累積速度才明顯變快。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">01 遺傳真相</span>
+      <h2 class="s-title">爸媽失智就會遺傳嗎？先分清「帶 1 個」與「帶 2 個」APOE ε4 的差別</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.15;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/cicognola2025_fig3_allele_dose.png" alt="Cicognola 2025 Fig 3">
+          </div>
+          <div class="fig-cap">原圖：BioFINDER-2 世代依 APOE ε4 數量分組（藍=0、綠=1、紅=2）——僅同合子（帶 2 個）在相同 Aβ 下 Tau 累積顯著較快</div>
+        </div>
+        <div class="col" style="flex: 1.05;">
+          <table>
+            <thead><tr><th>遺傳類型</th><th>台灣估算比例</th><th>風險意義（白話解讀）</th></tr></thead>
+            <tbody>
+              <tr><td>早發顯性基因<br><small style="color:var(--muted);">APP / PSEN1 / PSEN2</small></td><td>&lt; 1% 患者<br>（極罕見）</td><td>多在 60 歲前發病，子女遺傳率 50%；需透過遺傳專科諮詢。</td></tr>
+              <tr><td>APOE ε4 異合子<br><small style="color:var(--muted);">帶 1 個 ε4</small></td><td>約 10%–15%</td><td>風險增加約 2 倍（歐裔 3–4 倍），<strong>不等於一定會失智</strong>；同 Aβ 下 Tau 速度與常人無異。</td></tr>
+              <tr><td>APOE ε4 同合子<br><small style="color:var(--muted);">帶 2 個 ε4/ε4</small></td><td>約 1%–2%</td><td>風險較高（8–12 倍）、發病可能提早；為特殊高風險亞群，仍非百分之百發病。</td></tr>
+            </tbody>
+          </table>
+          <div class="banner">
+            <span class="blabel">💡 關鍵心安點：</span>超過 95% 的晚發型失智不是「單基因必然遺傳」！而且亞裔族群中 APOE ε4 的風險倍數（約 2 倍）比歐美研究更溫和。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Cicognola C et al. <em>Brain</em> (2025) 148:2373–2383, Fig. 3 | DOI: 10.1093/brain/awaf016</span>
+      <span class="pnum">02 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S03 APOE4 MEDIATED BY AMYLOID ==================== -->
+  <section class="slide" data-title="科學機制：APOE ε4 其實是透過 Aβ 斑塊才傷腦"
+    data-notes="許多人以為，只要帶有 APOE ε4 基因，大腦就會直接壞掉。但二零二五年《大腦》期刊分析了三個大型世代、總共一千八百一十九位受試者，得出一個非常振奮人心的結論！請看上方散點圖和下方縱向追蹤線：一旦把大腦裡真正的 A beta 斑塊量算進去，有帶基因的紅線和沒帶基因的藍線幾乎完全平行！中介分析證實，APOE ε4 對下游 Tau 蛋白破壞的影響，高達百分之九十三到九十九都是透過 A beta 斑塊間接造成的。白話說，只要腦袋裡沒有堆積斑塊，就算帶有基因，近期退化風險也很低！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">02 基因 vs. 抽血</span>
+      <h2 class="s-title">有基因就完蛋了嗎？1,819 人實證：APOE ε4 主要透過 Aβ 斑塊才傷腦！</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="height: 320px;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/cicognola2025_fig1_apoe4_ab_tau.png" alt="Cicognola 2025 Fig 1">
+        </div>
+        <div class="fig-cap">原圖：BioFINDER-2 與 WRAP 雙世代——控制連續 Aβ 負荷後，APOE ε4+（紅／紫）與 ε4−（藍／青）的 Tau 累積斜率幾乎平行（P = 0.64–1.0）</div>
+      </div>
+      <div class="row">
+        <div class="card" style="flex: 1.4;">
+          <h3>用「清運垃圾車」比喻看懂基因與斑塊</h3>
+          <ul class="bullets">
+            <li>● <strong>APOE ε4 只是「清運車開得慢」：</strong>它讓大腦清除 Aβ 類澱粉蛋白的效率變低，使斑塊容易提早堆積。</li>
+            <li>● <strong>93%–99% 效應由 Aβ 介導：</strong>研究證實，APOE ε4 本身幾乎不直接破壞 Tau 神經纖維；控制腦內 Aβ 量後，APOE ε4 的直接效應從 β=0.308 驟降至 <strong>0.003（幾乎歸零）</strong>！</li>
+          </ul>
+        </div>
+        <div class="banner coral" style="flex: 0.95;">
+          <div class="blabel">🎯 這對一般人的意義</div>
+          <p style="margin-top:6px;"><strong>當下的大腦狀態（有沒有 Aβ 斑塊）遠比天生基因更能預測進展！</strong>若帶有 ε4 但 Aβ 維持陰性，近期 Tau 累積風險極低。</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Cicognola C et al. <em>Brain</em> (2025) 148:2373–2383, Fig. 1 | DOI: 10.1093/brain/awaf016</span>
+      <span class="pnum">03 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S04 GENE VS BLOOD p-tau217 ==================== -->
+  <section class="slide" data-title="基因 vs. 抽血：知道 p-tau217 後，基因影響變極小"
+    data-notes="既然當下的大腦病理比天生基因更重要，那驗 APOE 基因跟抽血驗 p-tau217 差在哪裡？請看左邊二零二六年發表在《美國醫學會神經醫學期刊》的梅奧診所大型研究原圖！這張圖預測認知正常長者未來五年與十年的發病機率。您仔細看：實線代表沒有 APOE ε4，虛線代表有 APOE ε4。一旦知道了血漿 p-tau217 的數值，有帶基因和沒帶基因的曲線幾乎疊在一起！因為 p-tau217 已經把基因造成的下游病理結果直接呈現在血液裡了。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">02 基因 vs. 抽血</span>
+      <h2 class="s-title">驗基因 vs. 抽血驗 p-tau217：知道血液指標後，APOE ε4 的曲線幾乎重疊！</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.25;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/algeciras2026_fig3_apoe_sex_risk.png" alt="Algeciras-Schimnich 2026 Fig 3">
+          </div>
+          <div class="fig-cap">原圖：MCSA 世代（n=1,644）5 年與 10 年 MCI／失智絕對風險——在相同血漿 p-tau217 濃度下，ε4+（虛線）與 ε4−（實線）曲線幾乎重疊</div>
+        </div>
+        <div class="col" style="flex: 1;">
+          <table>
+            <thead><tr><th>比較項目</th><th>APOE ε4 基因檢測</th><th>血漿 p-tau217 檢測</th></tr></thead>
+            <tbody>
+              <tr><td>測的是什麼？</td><td>天生體質（終生不變）</td><td><strong>當下大腦是否已出現 AD 病理</strong></td></tr>
+              <tr><td>能否診斷失智？</td><td>完全不能（只算風險機率）</td><td><strong>可輔助專科醫師確認／排除 AD</strong></td></tr>
+              <tr><td>預測 5–10 年風險</td><td>單獨看準確度有限</td><td><strong>數值越高風險越明確（HR 2.6–3.0）</strong></td></tr>
+              <tr><td>臨床主要用途</td><td>研究分層、新藥評估 ARIA 副作用風險</td><td><strong>記憶門診鑑別診斷、篩選新藥對象</strong></td></tr>
+            </tbody>
+          </table>
+          <div class="banner amber">
+            <span class="blabel">⚠️ 台灣門診提醒：</span>一般人若沒有準備接受抗類澱粉單株抗體新藥治療（需評估腦水腫 ARIA 風險），<strong>國際指引不建議常規自費驗 APOE 基因</strong>，以免徒增焦慮！
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Algeciras-Schimnich A et al. <em>JAMA Neurology</em> (2026), Fig. 3 | DOI: 10.1001/jamaneurol.2026.4292</span>
+      <span class="pnum">04 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S05 AGE IS THE BIGGEST AMPLIFIER ==================== -->
+  <section class="slide" data-title="年齡風險真相：年齡才是最大的風險放大器"
+    data-notes="如果基因不是最大的決定因素，那真正放大風險的是什麼？答案是：年齡！請看同一篇二零二六年《美國醫學會神經醫學期刊》的第四張原圖，三條線分別代表六十五歲、七十五歲和八十五歲，曲線瞬間拉得超開！舉個具體數字：就算兩個人抽血的 p-tau217 都一樣高，六十五歲長者未來十年進入輕度認知障礙的風險大約是一成七，五年內只有百分之六；但八十五歲長者十年風險就會跳升到六成六！而且這項研究還納入死亡競爭風險，避免過度嚇唬高齡長輩。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">03 年齡風險真相</span>
+      <h2 class="s-title">真正的風險放大器是「年齡」而非基因！——看懂 5 年與 10 年絕對風險</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.25;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/algeciras2026_fig4_age_risk.png" alt="Algeciras-Schimnich 2026 Fig 4">
+          </div>
+          <div class="fig-cap">原圖：固定相同血漿 p-tau217 濃度，65 歲（深灰）、75 歲（橘）與 85 歲（藍）之 5 年與 10 年 MCI／失智絕對風險大幅分離</div>
+        </div>
+        <div class="col" style="flex: 1;">
+          <div class="card navy" style="flex: 1;">
+            <h3>同樣偏高（0.324 pg/mL），不同年齡差 4 倍！</h3>
+            <ul class="bullets">
+              <li>● <strong>65 歲認知正常者：</strong>5 年 MCI 風險僅 <strong>6%</strong>，10 年約 <strong>17%</strong>——年輕族群短期內發病機率仍低，不必提早自我恐嚇。</li>
+              <li>● <strong>75 歲認知正常者：</strong>5 年 MCI 風險 <strong>17%</strong>，10 年約 <strong>35%</strong>；若數值低（0.072）則僅 7% 與 15%。</li>
+              <li>● <strong>85 歲認知正常者：</strong>5 年 MCI 風險 <strong>37%</strong>，10 年達 <strong>66%</strong>；但研究同時納入「死亡競爭風險」，呈現真實世界機率而非誇張高估。</li>
+            </ul>
+          </div>
+          <div class="banner">
+            <span class="blabel">📌 檢驗平台提醒：</span>圖中數值僅適用於研究採用的 <strong>Fujirebio Lumipulse</strong> 平台，不同醫院試劑切點不同，切勿直接拿自己的報告套用數字！
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Algeciras-Schimnich A et al. <em>JAMA Neurology</em> (2026), Fig. 4 | DOI: 10.1001/jamaneurol.2026.4292</span>
+      <span class="pnum">05 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S06 PLASMAR RCT: DISCLOSURE & EMOTIONAL SAFETY ==================== -->
+  <section class="slide" data-title="告知與心理安全：2026 PLASMAR 隨機試驗打破迷思"
+    data-notes="很多家屬最糾結的是：萬一真的有健忘去抽血，提早知道結果會不會讓自己或長輩焦慮崩潰？二零二六年發表在《美國醫學會神經醫學期刊》的 PLASMAR 隨機臨床試驗給了非常清楚的答案！研究把兩百二十位記憶門診患者隨機分成三個月早期告知與九個月延遲告知兩組。看左邊原圖：提早揭露血液結果，讓醫師對病因達到九成以上極高確定性的比例，從百分之四點六一口氣躍升到百分之五十！而且更重要的是，焦慮與憂鬱量表完全沒有惡化，反而是被迫空等的延遲組知覺壓力明顯上升！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 告知與心理準備</span>
+      <h2 class="s-title">提早知道抽血結果會崩潰嗎？——2026 PLASMAR 隨機臨床試驗實證</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 0.92;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/plasmar2026_fig2_disclosure_certainty.png" alt="Estragues-Gazquez 2026 Fig 2">
+          </div>
+          <div class="fig-cap">原圖：PLASMAR 隨機試驗（n=220）——3 個月早期告知組醫師極高診斷確定性（≥90%）達 50.0% vs. 延遲組 4.6%（P &lt; .001）</div>
+        </div>
+        <div class="col" style="flex: 1.18;">
+          <div class="card coral">
+            <h3>打破迷思：製造壓力的其實是「懸而未決的等待」</h3>
+            <ul class="bullets">
+              <li>● <strong>焦慮與憂鬱未惡化（HADS）：</strong>早期告知組（−1.5 分）與延遲組（−1.0 分）無統計差異（<em>P</em> = .78），生活品質亦保持穩定。</li>
+              <li>● <strong>知覺壓力反倒減輕（PSS）：</strong>第 3 個月時早期組壓力下降 <strong>−4.0 分</strong>，延遲空等組反而升高 <strong>+4.0 分</strong>（<em>P</em> &lt; .001）。</li>
+            </ul>
+          </div>
+          <div class="card navy">
+            <h3>提早確立病因，帶來哪些實質醫療好處？</h3>
+            <ul class="bullets">
+              <li>● <strong>避免誤診：</strong>初判為 AD 者中，高達 <strong>30.6%</strong> 經抽血改判為非 AD（對照組 6.5%）。</li>
+              <li>● <strong>提早安心或早治療：</strong><strong>31.3%</strong> 非退化個案提早結案轉回基層、少做 22.4% 重複測驗；確診者提早啟動藥物與認知刺激治療。</li>
+              <li>● <strong>中間灰區不硬猜：</strong>落在中間似然度者確定性未提升（7.7%），須銜接 PET 或腦脊液確認。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Estragués-Gázquez I et al. <em>JAMA Neurology</em> (2026), Fig. 2 &amp; Table 2 | DOI: 10.1001/jamaneurol.2026.3497</span>
+      <span class="pnum">06 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S07 SAFE DISCLOSURE PROTOCOL ==================== -->
+  <section class="slide" data-title="安全告知三部曲：為什麼一定要醫師當面解說？"
+    data-notes="為什麼在臨床試驗裡，提早知道結果不會崩潰，但醫師卻很擔心民眾自己偷偷去檢驗所抽血或在手機 App 直接看到紅字呢？差別就在於有沒有專業的解說與後續計畫！請看上方二零二五年《阿茲海默症與失智症》期刊原圖：由專科醫師結合臨床評估與血漿 p-tau217，診斷信心曲線下面積從 0.93 躍升到 0.97，尤其在排除阿茲海默症時陰性預測值高達百分之九十六點七。下方表格整理了國際專家共識的「安全告知三部曲」，幫您在檢測前、中、後保護好自己的心理健康！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 告知與心理準備</span>
+      <h2 class="s-title">為什麼「醫師當面解說」比「自己看報告」重要？——安全告知三部曲</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="height: 235px;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/cantoni2025_fig1_roc_confidence.png" alt="Cantoni 2025 Fig 1">
+        </div>
+        <div class="fig-cap">原圖：臨床評估（紅，AUC 0.93）加入血漿 p-tau217（綠，AUC 0.97, P=0.01）顯著提升診斷信心，接近傳統 CSF／PET（藍，AUC 0.99），排除 AD 的陰性預測值達 96.7%</div>
+      </div>
+      <table>
+        <thead><tr><th style="width:16%;">階段</th><th style="width:42%;">AGREEDementia 專家共識提醒</th><th style="width:42%;">民眾與家屬該怎麼準備？</th></tr></thead>
+        <tbody>
+          <tr><td>檢測前<br>心理評估</td><td>雖有 &gt;95% 民眾想盡快知道結果，但嚴重焦慮、憂鬱或精神病史者須先評估承受度。</td><td>先問自己：「<strong>如果結果偏高，我打算怎麼調整生活與醫療？</strong>」並找信任的家人同行。</td></tr>
+          <tr><td>報告釋出<br>避免獨自看紅字</td><td>電子病歷自動推播報告可能造成「未受監督的揭露」，缺乏背景解讀易引發恐慌。</td><td><strong>約定門診當面聽報告</strong>，避免在無醫師陪伴下上網亂查單一數字或拿不同廠牌亂比。</td></tr>
+          <tr><td>檢測後<br>整合行動計畫</td><td>判讀須合併認知測驗、腦部 MRI 與腎功能（CKD 會干擾數值），並視需要轉介專科。</td><td>無論結果高低，皆與醫師訂定<strong>具體護腦行動</strong>（控三高、運動、睡眠、追蹤或新藥評估）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="s-footer">
+      <span>出處：Cantoni V et al. <em>Alzheimer's &amp; Dementia</em> (2025) Fig. 1 | DOI: 10.1002/alz.70289；Bolton CJ et al. <em>JPAD</em> (2025) DOI: 10.1016/j.tjpad.2025.100310</span>
+      <span class="pnum">07 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S08 DECISION READINESS FRAMEWORK ==================== -->
+  <section class="slide" data-title="檢測決策評估：我要不要做基因／血液檢測？"
+    data-notes="到底該不該花錢驗基因或抽血？我們用畫面上這個三步驟決策框架來幫您判斷！步驟一，先看目前的認知狀況：是完全無症狀、只因家族史擔心，還是主觀健忘，或者已經有明顯記憶退化影響生活；步驟二，區分您想驗的是看遺傳風險的 APOE 基因，還是看當下腦病變的血漿 p-tau217；步驟三，誠實評估自己的心理準備度。以畫面右邊最常見的「無症狀、因爸媽失智想驗 APOE 基因」為例：國際指引目前暫不建議常規自費檢測，因為 APOE 只是風險因子、不等於會發病，也無法改變現階段處置；與其買焦慮，不如把心力放在控三高、每週運動一百五十分鐘、顧睡眠與聽力等十四項護腦行動，效益遠勝驗基因！若已經出現明顯記憶退化，才建議到記憶門診與專科醫師討論 p-tau217 與完整評估。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 決策評估三步驟</span>
+      <h2 class="s-title">🧭 檢測決策評估：我要不要做基因／血液檢測？——三步驟判斷指南</h2>
+    </div>
+    <div class="s-main">
+      <div class="sim-wrap">
+        <div class="sim-panel">
+          <div class="opt-group">
+            <h3>步驟 1：您目前的認知狀況？</h3>
+            <div class="opt-row-3">
+              <button class="d-btn active" data-g="sym" data-v="none" onclick="setEval('sym','none')"><strong>完全無症狀</strong><span>只因爸媽失智擔心</span></button>
+              <button class="d-btn" data-g="sym" data-v="scd" onclick="setEval('sym','scd')"><strong>主觀健忘</strong><span>自覺變慢但生活自理</span></button>
+              <button class="d-btn" data-g="sym" data-v="mci" onclick="setEval('sym','mci')"><strong>明顯退化</strong><span>記憶變差影響日常</span></button>
+            </div>
+          </div>
+          <div class="opt-group">
+            <h3>步驟 2：您最想驗哪一項？</h3>
+            <div class="opt-row-2">
+              <button class="d-btn active" data-g="test" data-v="apoe" onclick="setEval('test','apoe')"><strong>🧬 APOE ε4 基因</strong><span>想知道是否遺傳風險</span></button>
+              <button class="d-btn" data-g="test" data-v="ptau" onclick="setEval('test','ptau')"><strong>🩸 血漿 p-tau217</strong><span>想看現在有無腦病變</span></button>
+            </div>
+          </div>
+          <div class="opt-group">
+            <h3>步驟 3：您的心理準備度？</h3>
+            <div class="opt-row-2">
+              <button class="d-btn" data-g="psy" data-v="anxious" onclick="setEval('psy','anxious')"><strong>😟 很焦慮怕紅字</strong><span>看到高風險會睡不著</span></button>
+              <button class="d-btn active" data-g="psy" data-v="ready" onclick="setEval('psy','ready')"><strong>🙂 已準備好面對</strong><span>願與家人及醫師規劃</span></button>
+            </div>
+          </div>
+          <div class="banner" style="margin-top:auto; font-size:12.6px; padding:9px 13px;">
+            <span class="blabel">📌 溫馨提醒：</span>本工具依國際指引整理，協助您整理看診前的想法，實際檢測決定請與神經內科或記憶門診專科醫師共同討論。
+          </div>
+        </div>
+
+        <div class="sim-out" id="evalOut">
+          <div>
+            <div class="sim-badge" id="evalBadge" style="background:#FEF3C7; color:#92400E;">⏸ 暫不建議常規自費檢測</div>
+            <h3 id="evalHead" style="font-size:19px; color:var(--navy); margin-top:9px;">無症狀者驗 APOE 基因無法改變現階段處置</h3>
+          </div>
+          <div class="sim-grid">
+            <div class="sim-stat"><small>🔬 科學實證怎麼說</small><strong id="evalWhy">APOE ε4 只是風險因子（亞裔約 2 倍），不等於會發病；真正決定進展的是當下腦內 Aβ 與年齡。</strong></div>
+            <div class="sim-stat"><small>💬 門診必問醫師 2 件事</small><strong id="evalAsk">1. 我需要建立認知基準線嗎？<br>2. 我的血壓、血糖、睡眠與聽力有哪些可立即改善？</strong></div>
+          </div>
+          <div class="banner" id="evalAction">
+            <span class="blabel">👉 現在最有價值的護腦行動：</span><span id="evalActTxt">與其花錢買焦慮，不如把心力放在「14 項可改變失智風險因子」（控三高、每週運動 150 分鐘、顧好深層睡眠與社交活動），效益遠勝驗基因！</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>評估依據：Cicognola (2025) <em>Brain</em>; Algeciras-Schimnich (2026) &amp; Estragués-Gázquez (2026) <em>JAMA Neurol</em>; Bolton (2025) <em>JPAD</em></span>
+      <span class="pnum">08 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S09 MYTHS & QUIZ ==================== -->
+  <section class="slide" data-title="家屬最常問 3 大迷思：快問快答"
+    data-notes="最後我們用三個記憶門診家屬最常問的問題，一次破解迷思！第一題：五十二歲陳小姐因媽媽失智去驗基因，結果帶一個 APOE ε4，代表她以後一定會失智嗎？答案是 B，不是！APOE ε4 只是風險因子，若腦內斑塊維持陰性，近期退化風險很低。第二題：五十八歲張先生完全沒有記憶問題，只因家族史適合現在自費抽血驗 p-tau217 當健檢嗎？答案是 B，目前不建議！無症狀者尚無核准預防藥物，重點應放在生活護腦。第三題：七十歲王伯伯最近明顯健忘就醫，由專科醫師提早揭露抽血結果會害他焦慮崩潰嗎？答案是 C，不會！PLASMAR 試驗證明由醫師當面清楚告知未增焦慮，反而大幅減輕空等壓力！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 迷思破解</span>
+      <h2 class="s-title">門診家屬最常問的 3 個問題：一次破解基因與抽血迷思！</h2>
+    </div>
+    <div class="s-main">
+      <div class="banner" style="padding:10px 18px;">
+        <span class="blabel">🩺 核心原則：</span><strong>「有症狀再找專科評估檢測，無症狀先把護腦生活做好」</strong>——檢驗的目的是幫助醫療決策與減輕不確定感，而不是製造恐慌！
+      </div>
+      <div class="quiz-grid">
+        <div class="q-card">
+          <h4>Q1. 52 歲陳小姐因媽媽失智去驗基因，結果帶「1 個 APOE ε4」。這代表她以後一定會失智嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 是的，帶 1 個就幾乎百分之百會發病</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 不是！APOE ε4 只是風險因子，若腦內 Aβ 維持陰性，近期退化風險很低</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 代表她應該立刻開始吃失智症處方藥</button>
+          <div class="q-fb">✅ <strong>解析：</strong><em>Brain</em> (2025) 證實 APOE ε4 對 Tau 破壞 93–99% 經由 Aβ 介導，且帶 1 個 ε4 與沒帶者在同 Aβ 下進展無異；控制三高與生活護腦最重要！</div>
+        </div>
+        <div class="q-card">
+          <h4>Q2. 58 歲張先生完全沒有記憶困擾，只因爸爸失智，適合現在就自費抽血驗 p-tau217 當健檢嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 非常適合，越年輕驗越能立刻開藥預防</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 目前不建議！無症狀者尚無核准預防藥物，且年輕族群短期發病率低，易徒增焦慮</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 只要驗過一次陰性，以後永遠不用管三高</button>
+          <div class="q-fb">✅ <strong>解析：</strong>國際指引目前建議對「有客觀認知困擾就醫者」使用 p-tau217；65 歲以下無症狀者 5 年風險極低，重點應放在預防性生活介入。</div>
+        </div>
+        <div class="q-card">
+          <h4>Q3. 70 歲王伯伯最近明顯健忘就醫，由專科醫師提早揭露 p-tau217 血液結果，會害他焦慮崩潰嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 會，研究顯示提早告知一定會讓憂鬱指數暴增</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">B. 檢驗結果最好由病人自己上 App 偷看，不用聽醫師解釋</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">C. 不會！PLASMAR 試驗顯示由醫師清楚告知未增焦慮，反而大幅減輕「空等壓力」</button>
+          <div class="q-fb">✅ <strong>解析：</strong><em>JAMA Neurol</em> (2026) 證實早期告知未惡化 HADS 焦慮憂鬱，反而讓知覺壓力顯著下降（−4 分 vs. 延遲組 +4 分），前提是由醫師當面解說！</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>資料依據：Cicognola (2025) <em>Brain</em>; Algeciras-Schimnich (2026) &amp; Estragués-Gázquez (2026) <em>JAMA Neurol</em>; Bolton (2025) <em>JPAD</em></span>
+      <span class="pnum">09 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S10 SUMMARY & REFERENCES ==================== -->
+  <section class="slide" data-title="總結與完整學術文獻出處"
+    data-notes="最後用四句話幫大家把今天這支衛教影片打包帶走：第一，APOE ε4 是風險因子不是命運判決書，帶一個的人在相同斑塊下退化速度與常人無異；第二，當下的血液指標 p-tau217 遠比天生基因更能反映大腦現況；第三，年齡才是真正的風險放大器，年輕無症狀者不必急著自費篩檢；第四，若已有明顯記憶困擾，由專科醫師當面清楚告知結果，不但不會崩潰，反而能終結等待的焦慮並及早規劃照護！感謝您的收看！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">總結與出處</span>
+      <h2 class="s-title">4 句話帶走重點 ＆ 本簡報國際期刊原圖與文獻出處</h2>
+    </div>
+    <div class="s-main">
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;">
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>1. 基因非判決書</h3>
+          <p style="font-size:13px; line-height:1.44;">APOE ε4 93–99% 經由 Aβ 影響 Tau；帶 1 個與沒帶在同 Aβ 下進展無異。</p>
+        </div>
+        <div class="card navy" style="padding:12px 14px 12px 18px;">
+          <h3>2. 看當下勝基因</h3>
+          <p style="font-size:13px; line-height:1.44;">得知血漿 p-tau217 後，APOE ε4 曲線幾乎重疊；抽血更能反映真實病理。</p>
+        </div>
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>3. 年齡放大風險</h3>
+          <p style="font-size:13px; line-height:1.44;">相同高值下 65 歲 10 年 MCI 風險 17%、85 歲達 66%；無症狀不建議常規篩檢。</p>
+        </div>
+        <div class="card coral" style="padding:12px 14px 12px 18px;">
+          <h3>4. 醫師當面告知</h3>
+          <p style="font-size:13px; line-height:1.44;">有症狀者及早清楚揭露未增焦慮，反能減輕空等壓力、減少誤診與重複檢查。</p>
+        </div>
+      </div>
+
+      <div style="flex:1; background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:16px 22px; overflow-y:auto;">
+        <h3 style="font-size:15.5px; color:var(--navy); margin-bottom:10px;">📚 本簡報使用之國際期刊原圖與文獻出處（Peer-Reviewed References）</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 26px; font-size:12.5px; line-height:1.48; color:var(--slate);">
+          <div><strong>1.</strong> Cicognola C, Salvadó G, Smith R, et al. APOE4 impact on soluble and insoluble tau pathology is mostly influenced by amyloid-β. <em>Brain</em>. 2025;148:2373–2383. DOI: <code>10.1093/brain/awaf016</code>（原圖：Fig. 1, Fig. 3）</div>
+          <div><strong>4.</strong> Cantoni V, Cotelli MS, Rota M, et al. Disclosure of plasma p-tau217 measure improves diagnostic confidence in patients with Alzheimer's disease versus syndromes associated with frontotemporal lobar degeneration. <em>Alzheimer's &amp; Dementia</em>. 2025. DOI: <code>10.1002/alz.70289</code>（原圖：Fig. 1）</div>
+          <div><strong>2.</strong> Algeciras-Schimnich A, et al. Absolute Risk of Progression to Cognitive Impairment Based on Plasma Phosphorylated Tau 217, Age, Sex, and APOE ε4. <em>JAMA Neurology</em>. 2026. DOI: <code>10.1001/jamaneurol.2026.4292</code>（原圖：Fig. 3, Fig. 4）</div>
+          <div><strong>5.</strong> Bolton CJ, et al. (AGREEDementia). Disclosure of Alzheimer's Disease Blood-Based Biomarker Results in a Primary Care Setting: Opportunities and Challenges. <em>J Prev Alzheimers Dis</em>. 2025. DOI: <code>10.1016/j.tjpad.2025.100310</code>（安全告知共識）</div>
+          <div><strong>3.</strong> Estragués-Gázquez I, et al. Earlier Disclosure of Blood-Based Biomarkers, Diagnostic Certainty, and Clinical Management: A Randomized Clinical Trial (PLASMAR). <em>JAMA Neurology</em>. 2026. DOI: <code>10.1001/jamaneurol.2026.3497</code>（原圖：Fig. 2）</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>衛教聲明：本簡報為大眾醫學科普用途，基因與血液檢測之必要性及結果判讀請務必諮詢神經內科或記憶門診專科醫師。</span>
+      <span class="pnum">10 / 10</span>
+    </div>
+  </section>
+
+</div>
+
+<div class="notes-drawer" id="notesDrawer">
+  <h5>🎙️ 講者備忘稿（按 N 關閉）</h5>
+  <p id="notesText"></p>
+</div>
+
+<div class="controls">
+  <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">🏠 總目錄</a>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" onclick="prevSlide()">← 上一頁</button>
+  <span id="slideCounter" style="font-weight:700; min-width:56px; text-align:center;">01 / 10</span>
+  <button class="ctrl-btn" onclick="nextSlide()">下一頁 →</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnAudio" onclick="toggleAudio()">🔊 播放語音 (P)</button>
+  <button class="ctrl-btn" id="btnAuto" onclick="toggleAutoPlay()">🔁 自動連播：關</button>
+  <button class="ctrl-btn" id="btnSpeed" onclick="cycleSpeed()">1.0x</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnGrid" onclick="toggleGrid()">📑 目錄 (G)</button>
+  <button class="ctrl-btn" id="btnNotes" onclick="toggleNotes()">🎙️ 講稿 (N)</button>
+  <button class="ctrl-btn" onclick="window.print()">🖨️ PDF</button>
+</div>
+<audio id="slideAudio" preload="metadata"></audio>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt="">
+  <div class="lightbox-cap" id="lbCap"></div>
+</div>
+
+<div class="grid-modal" id="gridModal" onclick="if(event.target===this) toggleGrid()">
+  <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; color:#FFF;">
+    <h2 style="font-size:22px;">📑 投影片總覽（點擊跳轉）</h2>
+    <button class="ctrl-btn" onclick="toggleGrid()">✕ 關閉 (Esc)</button>
+  </div>
+  <div class="grid-list" id="gridList"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const audioEl = document.getElementById('slideAudio');
+  let cur = 0, autoPlay = false, speedIdx = 0;
+  const speeds = [1.0, 1.15, 1.25, 0.9];
+
+  if (new URLSearchParams(location.search).get('video') === '1') {
+    document.body.classList.add('video-mode');
+  }
+
+  function updateAudioBtn(playing) {
+    const btn = document.getElementById('btnAudio');
+    btn.textContent = playing ? '⏸ 暫停語音 (P)' : '🔊 播放語音 (P)';
+    btn.classList.toggle('active', playing);
+  }
+  function loadSlideAudio(idx, shouldPlay = false) {
+    // web-only edition (audio disabled)
+    audioEl.playbackRate = speeds[speedIdx];
+    if (shouldPlay) audioEl.play().then(() => updateAudioBtn(true)).catch(() => updateAudioBtn(false));
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAudio() {
+    if (audioEl.paused) audioEl.play().then(() => updateAudioBtn(true)).catch(() => {});
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAutoPlay() {
+    autoPlay = !autoPlay;
+    const btn = document.getElementById('btnAuto');
+    btn.textContent = autoPlay ? '🔁 自動連播：開' : '🔁 自動連播：關';
+    btn.classList.toggle('active', autoPlay);
+    if (autoPlay && audioEl.paused) toggleAudio();
+  }
+  function cycleSpeed() {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    audioEl.playbackRate = speeds[speedIdx];
+    document.getElementById('btnSpeed').textContent = `${speeds[speedIdx].toFixed(2).replace(/0$/, '')}x`;
+  }
+  audioEl.addEventListener('ended', () => {
+    updateAudioBtn(false);
+    if (autoPlay && cur < slides.length - 1) setTimeout(() => renderSlide(cur + 1, true), 500);
+  });
+
+  function renderSlide(idx, playVoice = false) {
+    cur = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    document.getElementById('slideCounter').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    document.getElementById('progressFill').style.width = `${((cur + 1) / slides.length) * 100}%`;
+    document.getElementById('notesText').textContent = slides[cur].dataset.notes || '';
+    loadSlideAudio(cur, playVoice || autoPlay);
+    buildGrid();
+  }
+  function nextSlide() { renderSlide(cur + 1); }
+  function prevSlide() { renderSlide(cur - 1); }
+  function goSlide(i) { renderSlide(i); document.getElementById('gridModal').classList.remove('open'); }
+  function toggleNotes() {
+    const d = document.getElementById('notesDrawer');
+    d.classList.toggle('open');
+    document.getElementById('btnNotes').classList.toggle('active', d.classList.contains('open'));
+  }
+  function toggleGrid() { document.getElementById('gridModal').classList.toggle('open'); }
+  function buildGrid() {
+    document.getElementById('gridList').innerHTML = slides.map((s, i) => `
+      <div class="grid-item ${i === cur ? 'cur' : ''}" onclick="goSlide(${i})">
+        <div class="gnum">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+        <div class="gtitle">${s.dataset.title || ''}</div>
+      </div>`).join('');
+  }
+  function openLightbox(wrap) {
+    document.getElementById('lbImg').src = wrap.querySelector('img').src;
+    const cap = wrap.parentElement.querySelector('.fig-cap');
+    document.getElementById('lbCap').textContent = cap ? cap.textContent : '';
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+  // Interactive Decision Readiness Evaluator (Slide 8)
+  const evalState = { sym: 'none', test: 'apoe', psy: 'ready' };
+  function setEval(group, val) {
+    evalState[group] = val;
+    document.querySelectorAll(`.d-btn[data-g="${group}"]`).forEach(b => b.classList.toggle('active', b.dataset.v === val));
+    updateEval();
+  }
+  function updateEval() {
+    const { sym, test, psy } = evalState;
+    const out = document.getElementById('evalOut');
+    const badge = document.getElementById('evalBadge');
+    const head = document.getElementById('evalHead');
+    const why = document.getElementById('evalWhy');
+    const ask = document.getElementById('evalAsk');
+    const act = document.getElementById('evalActTxt');
+
+    if (psy === 'anxious' && sym !== 'mci') {
+      out.style.borderColor = '#D97706';
+      badge.style.background = '#FEF3C7'; badge.style.color = '#92400E';
+      badge.textContent = '💛 先緩一緩：心理還沒準備好，不急著抽血或驗基因';
+      head.textContent = '先穩定情緒與釐清健忘原因，比急著看檢驗數字更重要';
+      why.textContent = 'Bolton (2025) 提醒：高焦慮者若缺乏完善心理支持就檢驗，容易對機率數字產生災難化恐慌；且無症狀者目前尚無預防核准用藥。';
+      ask.innerHTML = '1. 我的健忘會不會其實是睡眠、壓力或焦慮造成的？<br>2. 需要先做一次基礎記憶量表讓自己安心嗎？';
+      act.textContent = '先安排一次一般神經科或家醫科諮詢，排查睡眠障礙、甲狀腺、維生素 B12 與情緒壓力，等心理踏實後再決定是否需要進階檢測。';
+      return;
+    }
+
+    if (sym === 'none') {
+      out.style.borderColor = '#D97706';
+      badge.style.background = '#FEF3C7'; badge.style.color = '#92400E';
+      badge.textContent = '⏸ 暫不建議常規自費篩檢';
+      if (test === 'apoe') {
+        head.textContent = '無症狀者驗 APOE ε4 基因，無法改變現階段醫療處置';
+        why.textContent = 'APOE ε4 只是風險因子（台灣帶 1 個約增 2 倍風險），不等於必然發病；Cicognola (2025) 證實當下腦內 Aβ 與年齡才決定實際進展。';
+        ask.innerHTML = '1. 爸媽發病年齡是否小於 60 歲（是否需評估早發顯性基因）？<br>2. 我的心血管三高與生活風險該怎麼控管？';
+        act.textContent = '把預算與心力投入「控三高、規律有氧與肌力訓練、保護聽力與深層睡眠」，這些才是證實能降低失智風險的頭號防線！';
+      } else {
+        head.textContent = '無症狀者目前不建議常規自費抽血驗 p-tau217';
+        why.textContent = 'Algeciras-Schimnich (2026) 顯示 65 歲以下無症狀者短期進展率低；國際指引在預防性藥物試驗完成前，不建議無症狀大眾常規篩檢。';
+        ask.innerHTML = '1. 什麼樣的記憶變化訊號出現時，我才需要回來評估？<br>2. 我是否適合參加醫學中心的預防性研究追蹤？';
+        act.textContent = '維持每年健檢控管血壓、血糖與血脂；若真的希望提早掌握腦健康，可詢問醫學中心是否有臨床研究計畫提供完整追蹤與衛教。';
+      }
+    } else if (sym === 'scd') {
+      if (test === 'apoe') {
+        out.style.borderColor = '#0F766E';
+        badge.style.background = '#E6F4F1'; badge.style.color = '#0F766E';
+        badge.textContent = '🩺 建議先做客觀認知評估，而非單驗基因';
+        head.textContent = '自覺健忘應先找醫師確認「有沒有真的退化」';
+        why.textContent = '基因無法回答「我現在的健忘是不是阿茲海默症」；許多主觀健忘其實源自睡眠不足、焦慮、藥物副作用或早期血管問題。';
+        ask.innerHTML = '1. 我的客觀記憶測驗分數在同年齡正常範圍嗎？<br>2. 是否需要先排除甲狀腺、B12 或睡眠呼吸中止？';
+        act.textContent = '先到神經內科完成客觀記憶測驗與基本抽血；若客觀測驗正常但仍高度擔心，再由醫師評估是否需要血漿 p-tau217 做「陰性排除」。';
+      } else {
+        out.style.borderColor = '#0F766E';
+        badge.style.background = '#E6F4F1'; badge.style.color = '#0F766E';
+        badge.textContent = '✅ 可與記憶門診醫師討論抽血評估';
+        head.textContent = '血漿 p-tau217 在主觀健忘族群具極高「陰性排除」價值';
+        why.textContent = 'PLASMAR 試驗 (2026) 納入 45.5% 主觀健忘者，低值 p-tau217 能讓超過 4 成患者安心排除 AD 並減輕空等壓力！';
+        ask.innerHTML = '1. 抽血前是否需同步檢查腎功能（eGFR）避免干擾？<br>2. 若結果落在中間灰區，下一步安排是什麼？';
+        act.textContent = '約定門診由專科醫師當面解說報告，切勿只看檢驗所單一數字；若結果呈低風險綠燈，即可放心轉向改善睡眠與壓力！';
+      }
+    } else {
+      // sym === 'mci'
+      out.style.borderColor = '#059669';
+      badge.style.background = '#D1FAE5'; badge.style.color = '#065F46';
+      if (test === 'ptau') {
+        badge.textContent = '🌟 高度建議：找神經內科討論血漿 p-tau217';
+        head.textContent = '已有明顯退化時，抽血可大幅提升診斷確定性與治療效率';
+        why.textContent = 'PLASMAR (2026) 與 Cantoni (2025) 證實：早期揭露 p-tau217 讓診斷確定性 ≥90% 從 4.6% 升至 50%，並協助 30.6% 避免誤診！';
+        ask.innerHTML = '1. 結合腦部 MRI 與認知測驗後，我適合哪種治療與認知刺激？<br>2. 若確診早期 AD，是否需評估新世代標靶藥物資格？';
+        act.textContent = '建議由信任的家人陪同就診，同步完成認知測驗、腦部 MRI 與腎功能評估；由醫師當面解說結果並擬定完整照護與用藥計畫。';
+      } else {
+        badge.textContent = '🧬 僅在「評估抗類澱粉新藥」時需要驗 APOE';
+        head.textContent = '明顯退化應優先確立病因（MRI + p-tau217／PET），再用基因評估用藥安全';
+        why.textContent = 'APOE 基因無法確診阿茲海默症；但若確診早期 AD 且考慮施打 Lecanemab／Donanemab，驗 APOE ε4 是為了評估腦水腫（ARIA）副作用風險！';
+        ask.innerHTML = '1. 我應該先完成哪些檢查來確認失智的真正病因？<br>2. 若要考慮標靶新藥，何時需要加驗 APOE 基因型？';
+        act.textContent = '請先與神經內科專科醫師確立病因診斷，待確認符合標靶治療條件時，再由醫療團隊安排 APOE 基因檢測與完整風險說明。';
+      }
+    }
+  }
+  updateEval();
+
+  function answerQuiz(btn, isCorrect) {
+    const card = btn.closest('.q-card');
+    card.querySelectorAll('.q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    card.querySelector('.q-fb').classList.add('show');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeLightbox(); document.getElementById('gridModal').classList.remove('open'); return; }
+    if (document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key === 'Home') renderSlide(0);
+    else if (e.key === 'End') renderSlide(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'g' || e.key === 'G') toggleGrid();
+    else if (e.key === 'p' || e.key === 'P') toggleAudio();
+  });
+
+  const initHash = Number((location.hash.match(/slide=(\d+)/) || [])[1]);
+  renderSlide(initHash ? initHash - 1 : 0);
+</script>
+</body>
+</html>

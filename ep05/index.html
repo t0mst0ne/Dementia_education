@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>別把「治得好的失智」當阿茲海默！認識常壓性水腦症（NPH）與可逆性失智｜互動式大眾衛教簡報</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --teal: #0F766E;
+    --teal-soft: #E6F4F1;
+    --coral: #C2410C;
+    --coral-soft: #FFF1EB;
+    --amber-soft: #FEF3C7;
+    --ivory: #F8FAFC;
+    --surface: #FFFFFF;
+    --ink: #1E293B;
+    --slate: #475569;
+    --muted: #64748B;
+    --border: #CBD5E1;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; width: 100%;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    background: #0F172A; color: var(--ink); overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: rgba(255,255,255,0.12); z-index: 100; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #14B8A6, #38BDF8); width: 10%; transition: width 0.35s ease; }
+
+  .deck-stage { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px 20px 68px 20px; }
+  .slide {
+    display: none; width: min(1320px, 100%); height: min(760px, 100%);
+    background: var(--ivory); border-radius: 18px;
+    box-shadow: 0 12px 36px rgba(15,23,42,0.18);
+    overflow: hidden; flex-direction: column; position: relative;
+  }
+  .slide.active { display: flex; }
+
+  /* Cover */
+  .slide.cover { background: linear-gradient(135deg, #102440 0%, #1B365D 60%, #115E59 100%); color: #FFF; flex-direction: row; }
+  .cover-s1 { width: 22px; background: #14B8A6; flex-shrink: 0; }
+  .cover-s2 { width: 7px; background: #F97316; flex-shrink: 0; }
+  .cover-body { flex: 1; padding: 50px 60px 38px 54px; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-kicker { color: #5EEAD4; font-size: 16px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 12px; }
+  .cover-title { font-size: clamp(28px, 3.2vw, 44px); font-weight: 800; line-height: 1.22; margin-bottom: 16px; }
+  .cover-sub { color: #E2E8F0; font-size: 17px; line-height: 1.55; max-width: 960px; }
+  .cover-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0; }
+  .cover-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(94,234,212,0.35); border-radius: 12px; padding: 18px; cursor: pointer; transition: all 0.2s; }
+  .cover-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.15); }
+  .cover-card h4 { color: #5EEAD4; font-size: 16px; margin-bottom: 8px; }
+  .cover-card p { color: #F1F5F9; font-size: 13.5px; line-height: 1.45; }
+  .cover-meta { display: flex; justify-content: space-between; color: #94A3B8; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 14px; }
+
+  /* Standard slide */
+  .s-topbar { height: 6px; background: var(--navy); flex-shrink: 0; }
+  .s-header { display: flex; align-items: center; gap: 16px; padding: 15px 36px 12px 36px; border-bottom: 1.5px solid var(--border); background: var(--surface); flex-shrink: 0; }
+  .badge { background: var(--teal); color: #FFF; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+  .badge.coral { background: var(--coral); }
+  .badge.navy { background: var(--navy); }
+  .s-title { font-size: clamp(19px, 1.9vw, 25px); font-weight: 800; color: var(--navy); }
+  .s-main { flex: 1; padding: 16px 36px 14px 36px; display: flex; flex-direction: column; gap: 13px; min-height: 0; overflow-y: auto; }
+  .row { display: flex; gap: 18px; flex: 1; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 13px; min-height: 0; }
+
+  .fig-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 10px 14px 8px 14px; display: flex; flex-direction: column; min-height: 0; position: relative; }
+  .fig-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: zoom-in; position: relative; }
+  .fig-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.2s; }
+  .fig-wrap:hover img { transform: scale(1.015); }
+  .zoom-pill { position: absolute; top: 8px; right: 8px; background: rgba(15,23,42,0.72); color: #FFF; font-size: 11.5px; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+  .fig-cap { font-size: 12.2px; color: var(--slate); text-align: center; margin-top: 6px; line-height: 1.35; }
+
+  .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px 18px 14px 22px; position: relative; display: flex; flex-direction: column; justify-content: center; }
+  .card::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 6px; border-radius: 0 4px 4px 0; background: var(--teal); }
+  .card.coral::before { background: var(--coral); }
+  .card.navy::before { background: var(--navy); }
+  .card h3 { font-size: 16px; font-weight: 800; color: var(--teal); margin-bottom: 8px; }
+  .card.coral h3 { color: var(--coral); }
+  .card.navy h3 { color: var(--navy); }
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .bullets li { font-size: 13.8px; line-height: 1.44; color: var(--ink); }
+  .bullets li strong { color: var(--navy); }
+
+  .banner { border-radius: var(--radius); padding: 11px 16px; border: 1.5px solid var(--teal); background: var(--teal-soft); font-size: 13.8px; line-height: 1.45; }
+  .banner.coral { border-color: var(--coral); background: var(--coral-soft); }
+  .banner.amber { border-color: #D97706; background: var(--amber-soft); }
+  .banner .blabel { font-weight: 800; color: var(--teal); }
+  .banner.coral .blabel { color: var(--coral); }
+  .banner.amber .blabel { color: #B45309; }
+
+  table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+  th { background: var(--navy); color: #FFF; font-size: 13.2px; font-weight: 700; padding: 9px 11px; text-align: left; }
+  td { font-size: 12.9px; line-height: 1.38; padding: 8px 11px; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+  td:first-child { font-weight: 700; color: var(--navy); }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  /* Triad Stat Cards (Slide 3 & 7) */
+  .triad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .stat-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 13px 16px; display: flex; flex-direction: column; gap: 5px; }
+  .stat-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .stat-num { font-size: 24px; font-weight: 900; color: var(--teal); }
+  .stat-card.coral .stat-num { color: var(--coral); }
+  .stat-card.navy .stat-num { color: var(--navy); }
+  .stat-tag { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+  .stat-card.coral .stat-tag { background: var(--coral-soft); color: var(--coral); }
+  .stat-card.navy .stat-tag { background: #E2E8F0; color: var(--navy); }
+  .stat-card h4 { font-size: 15.5px; color: var(--navy); }
+  .stat-card p { font-size: 13px; line-height: 1.42; color: var(--slate); }
+
+  /* Interactive NPH & Reversible Dementia Checker (Slide 8) */
+  .sim-wrap { display: grid; grid-template-columns: 1.15fr 1.1fr; gap: 18px; flex: 1; min-height: 0; }
+  .sim-panel { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 15px 16px; display: flex; flex-direction: column; gap: 9px; overflow-y: auto; }
+  .chk-group-title { font-size: 13.5px; font-weight: 800; color: var(--navy); letter-spacing: 0.3px; margin-top: 2px; }
+  .chk-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    border: 1.5px solid var(--border); background: #F8FAFC; border-radius: 10px;
+    padding: 9px 12px; cursor: pointer; transition: all 0.15s; text-align: left; font-family: inherit;
+  }
+  .chk-item:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .chk-item.checked { border-color: var(--teal); background: #D1FAE5; }
+  .chk-item.checked.warn { border-color: #D97706; background: #FEF3C7; }
+  .chk-box {
+    width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--muted);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-size: 13px; font-weight: 900; color: #FFF; margin-top: 1px; background: #FFF;
+  }
+  .chk-item.checked .chk-box { border-color: var(--teal); background: var(--teal); }
+  .chk-item.checked.warn .chk-box { border-color: #D97706; background: #D97706; }
+  .chk-text strong { display: block; font-size: 13.5px; color: var(--navy); margin-bottom: 2px; }
+  .chk-text span { display: block; font-size: 12.2px; color: var(--slate); line-height: 1.35; }
+
+  .sim-out { background: var(--surface); border: 2px solid var(--teal); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .sim-badge { display: inline-block; padding: 6px 15px; border-radius: 999px; font-size: 14.5px; font-weight: 800; width: fit-content; }
+  .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sim-stat { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; }
+  .sim-stat small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+  .sim-stat strong { font-size: 13.8px; color: var(--navy); line-height: 1.4; display: block; }
+
+  /* Quiz (Slide 9) */
+  .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; }
+  .q-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .q-card h4 { font-size: 14px; color: var(--navy); line-height: 1.38; }
+  .q-opt { text-align: left; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 8px 10px; font-size: 12.8px; line-height: 1.35; cursor: pointer; font-family: inherit; color: var(--ink); transition: all 0.15s; }
+  .q-opt:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .q-opt.correct { border-color: #059669; background: #D1FAE5; color: #065F46; font-weight: 700; }
+  .q-opt.wrong { border-color: #DC2626; background: #FEE2E2; color: #991B1B; }
+  .q-fb { font-size: 12.2px; line-height: 1.4; color: var(--slate); display: none; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .q-fb.show { display: block; }
+
+  .s-footer { height: 40px; padding: 0 36px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--muted); background: var(--surface); flex-shrink: 0; }
+  .pnum { font-weight: 800; color: var(--navy); font-size: 12.5px; }
+
+  .controls { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.92); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 6px 14px; display: flex; align-items: center; gap: 8px; z-index: 120; color: #F8FAFC; font-size: 13px; }
+  .ctrl-btn { background: rgba(255,255,255,0.1); color: #FFF; border: none; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .ctrl-btn:hover { background: rgba(20,184,166,0.55); }
+  .ctrl-btn.active { background: var(--teal); }
+  .ctrl-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.2); }
+
+  .notes-drawer { position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); width: min(1000px, 92vw); max-height: 210px; overflow-y: auto; background: rgba(15,23,42,0.96); color: #F1F5F9; border: 1px solid rgba(94,234,212,0.45); border-radius: 14px; padding: 16px 22px; z-index: 115; display: none; }
+  .notes-drawer.open { display: block; }
+  .notes-drawer h5 { color: #5EEAD4; font-size: 13px; margin-bottom: 6px; }
+  .notes-drawer p { font-size: 14.5px; line-height: 1.6; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(15,23,42,0.92); z-index: 200; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 28px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 82vh; background: #FFF; border-radius: 12px; padding: 10px; }
+  .lightbox-cap { color: #E2E8F0; font-size: 14px; margin-top: 12px; text-align: center; max-width: 960px; }
+
+  .grid-modal { position: fixed; inset: 0; background: rgba(15,23,42,0.94); z-index: 180; display: none; padding: 40px; overflow-y: auto; }
+  .grid-modal.open { display: block; }
+  .grid-list { max-width: 1100px; margin: 20px auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .grid-item { background: #1E293B; border: 1.5px solid #334155; border-radius: 12px; padding: 16px; color: #F8FAFC; cursor: pointer; }
+  .grid-item:hover, .grid-item.cur { border-color: #14B8A6; background: #134E4A; }
+  .grid-item .gnum { color: #5EEAD4; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .grid-item .gtitle { font-size: 15px; font-weight: 700; }
+
+  /* Video capture mode (?video=1) */
+  body.video-mode { background: var(--ivory); }
+  body.video-mode .progress-track, body.video-mode .controls, body.video-mode .notes-drawer, body.video-mode .zoom-pill { display: none !important; }
+  body.video-mode .deck-stage { padding: 0; width: 100vw; height: 100vh; }
+  body.video-mode .slide { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+
+  @media print {
+    body { background: #FFF; overflow: visible; }
+    .progress-track, .controls, .notes-drawer, .lightbox, .grid-modal, .zoom-pill { display: none !important; }
+    .deck-stage { display: block; padding: 0; height: auto; }
+    .slide { display: flex !important; width: 100%; height: 100vh; page-break-after: always; box-shadow: none; border-radius: 0; }
+  }
+
+  #btnAudio, #btnAuto, #btnSpeed, .ctrl-audio-sep { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="deck-stage">
+
+  <!-- ==================== S01 COVER ==================== -->
+  <section class="slide cover active" data-title="封面：認識常壓性水腦症與可逆性失智"
+    data-notes="大家好！家裡的長輩如果最近走路越來越慢、小碎步容易跌倒，還伴隨頻尿漏尿跟反應變慢，很多家屬第一時間會以為是正常老化，或是得到沒辦法逆轉的阿茲海默症。但您知道嗎？有一種常見的長輩疾病，叫做常壓性水腦症，它是少數「治得好的失智」！今天我們透過二零二六年美國醫學會期刊 JAMA 的最新權威綜述原圖，搭配互動自我檢核表與快問快答，帶您一次看懂如何揪出治得好的假失智，別讓長輩白白錯過黃金治療期！">
+    <div class="cover-s1"></div>
+    <div class="cover-s2"></div>
+    <div class="cover-body">
+      <div>
+        <div class="cover-kicker">大眾醫學衛教｜可逆性失智與常壓性水腦症白話解析</div>
+        <h1 class="cover-title">別把「治得好的失智」當阿茲海默！<br>認識常壓性水腦症（NPH）與可逆性失智</h1>
+        <p class="cover-sub">
+          走路像腳黏磁鐵、憋不住尿、思考變慢——這可能是大腦「排水管塞車」，而不是不可逆的退化！<br>
+          透過 2026 年《JAMA》最新權威綜述原圖、三大症狀＋假失智互動自我檢核器與迷思快問快答，帶您守護長輩的行動與記憶。
+        </p>
+      </div>
+      <div class="cover-grid">
+        <div class="cover-card" onclick="goSlide(1)">
+          <h4>01 什麼是「假失智」？</h4>
+          <p>甲狀腺、B12、藥物、憂鬱與水腦症，治對了就有機會恢復</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(2)">
+          <h4>02 水腦三聯徵與機轉</h4>
+          <p>走路→排尿→認知三大警訊，與大腦「常壓積水」的真實原理</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(4)">
+          <h4>03 腦部 MRI 與放液測試</h4>
+          <p>別把水腦當單純腦萎縮，更要避開「放液陰性」60% 陷阱</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(6)">
+          <h4>04 引流實證與自我檢核</h4>
+          <p>NEJM 重磅手術數據、互動症狀檢核器與家屬常見三大迷思</p>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>📚 本簡報所有科學圖片皆取材自 2026 年《JAMA》國際同行審查期刊原圖（零合成圖），每頁附完整出處與 DOI</span>
+        <span>🔊 鍵盤 ← → 換頁 ｜ 點擊圖片可放大</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S02 REVERSIBLE DEMENTIA OVERVIEW ==================== -->
+  <section class="slide" data-title="先排查「治得好的假失智」：健忘不一定是阿茲海默"
+    data-notes="許多長輩一出現忘東忘西或反應變慢，家人就以為是阿茲海默症而放棄看醫生。其實在記憶門診，醫師看診一定會做三件事：認知測驗、抽血、以及腦部影像，目的就是要先揪出「治得好的假失智」！請看這張對照表：甲狀腺功能低下、維生素 B12 缺乏、吃太多安眠藥或過敏藥、老年憂鬱症、慢性硬腦膜下血腫，以及今天的主角「常壓性水腦症」，都是有機會逆轉的。其中常壓性水腦症在八十歲以上長輩盛行率高達百分之六到八，但卻最容易被誤當成單純老化！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">01 認識可逆性失智</span>
+      <h2 class="s-title">健忘不一定是阿茲海默！看診先排查 5 大「治得好的假失智」</h2>
+    </div>
+    <div class="s-main">
+      <table>
+        <thead>
+          <tr><th style="width:20%;">可逆原因（假失智）</th><th style="width:30%;">常見表現線索</th><th style="width:22%;">門診怎麼揪出來？</th><th style="width:28%;">對症處理與恢復機會</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>甲狀腺低下 / B12 缺乏</td>
+            <td>反應遲鈍、嗜睡、怕冷、手腳麻木、記憶變差（常見於長期茹素或胃藥使用者）</td>
+            <td>一般靜脈抽血檢查</td>
+            <td>補充甲狀腺素或維生素 B12 後，專注力與記憶常可明顯回升</td>
+          </tr>
+          <tr>
+            <td>多重用藥副作用</td>
+            <td>白天昏沉、步態不穩、短期記憶模糊（常見安眠藥、抗組織胺、抗膽鹼藥）</td>
+            <td>帶「所有藥袋」請醫師檢視</td>
+            <td>與醫師討論減藥或換藥，切勿自行停藥，調整後神智常轉清</td>
+          </tr>
+          <tr>
+            <td>老年憂鬱症</td>
+            <td>沒興趣出門、整天喊「我什麼都記不住」、睡眠食慾改變</td>
+            <td>門診問診與憂鬱量表</td>
+            <td>心理支持、規律活動與抗憂鬱藥物治療，認知功能可恢復</td>
+          </tr>
+          <tr>
+            <td>慢性硬腦膜下血腫</td>
+            <td>數週前曾輕微撞頭（常忘記），隨後漸進頭痛、單側無力、神智混亂</td>
+            <td>腦部電腦斷層（CT）或 MRI</td>
+            <td>神經外科引流清除血水，多數長輩可顯著恢復清醒與行動</td>
+          </tr>
+          <tr style="background:#E6F4F1;">
+            <td style="color:#0F766E;"><strong>常壓性水腦症（iNPH）</strong></td>
+            <td><strong>走路小碎步像黏磁鐵、急尿漏尿、思考變慢</strong>（65+ 歲盛行 1%–4%，<strong>80+ 歲達 6%–8%</strong>）</td>
+            <td><strong>腦部 MRI ＋ 放液測試</strong></td>
+            <td><strong>腦脊髓液引流手術後，約 70%–90% 患者症狀獲得改善！</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="row" style="flex: 0.9;">
+        <div class="card" style="flex: 1.2;">
+          <h3>🩺 記憶門診必做的「安心三步驟」，不用怕看診！</h3>
+          <ul class="bullets">
+            <li>● <strong>① 認知測驗（15–20 分鐘）：</strong>透過聊天問答、畫圖與記詞，區分是「記不進去」還是「想得比較慢」。</li>
+            <li>● <strong>② 抽血檢查：</strong>一次排除甲狀腺、維生素 B12、肝腎功能與電解質異常等可治療原因。</li>
+            <li>● <strong>③ 腦部影像（CT 或 MRI）：</strong>看清楚腦內有沒有中風、腫瘤、血腫，或今天最關鍵的「常壓性水腦」。</li>
+          </ul>
+        </div>
+        <div class="banner coral" style="flex: 0.85; display:flex; flex-direction:column; justify-content:center;">
+          <div class="blabel" style="font-size:15px; margin-bottom:6px;">⚠️ 為什麼千萬不要拖？</div>
+          <p>許多長輩的常壓性水腦被當成「老了腳沒力、正常退化」而延誤就醫。研究顯示：<strong>每延誤 1 年手術，神經功能受損惡化約達 20%–30%</strong>，越早發現、恢復越理想！</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Maroufi SF et al. <em>JAMA</em> (2026) doi:10.1001/jama.2026.15519；台灣失智共同照護中心記憶門診評估原則</span>
+      <span class="pnum">02 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S03 CLASSIC TRIAD & DIFFERENTIAL ==================== -->
+  <section class="slide" data-title="常壓性水腦症三大警訊：與阿茲海默、巴金森怎麼分？"
+    data-notes="常壓性水腦症最著名的線索，就是「走路、排尿、認知」三大警訊！請注意它們出現的順序：第一、百分之八十五到九十五的人最早出現走路問題，腳像被磁鐵吸在地板上一樣抬不起來，兩腳張得開開的、小碎步、轉彎要分很多步、很容易跌倒。第二、百分之七十五到九十會有急尿、頻尿或漏尿。第三、百分之六十到八十會覺得思考變慢，但跟阿茲海默症不一樣的是，你給他一點提示，他常常就想起來了！提醒大家：初次就醫只有一半到七成五會三項全中，只要走路明顯變慢不穩，就該檢查！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">02 三大警訊</span>
+      <h2 class="s-title">認出常壓性水腦「三聯徵」：走路最快出狀況，與阿茲海默截然不同！</h2>
+    </div>
+    <div class="s-main">
+      <div class="triad-grid">
+        <div class="stat-card coral">
+          <div class="stat-top"><span class="stat-num">85%–95%</span><span class="stat-tag">最早出現・恢復最好</span></div>
+          <h4>① 磁性步態與反覆跌倒</h4>
+          <p>腳像黏了磁鐵抬不高、兩腳張開小碎步、轉彎要分多小步、從椅子站起來困難。</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><span class="stat-num">75%–90%</span><span class="stat-tag">膀胱過度敏感</span></div>
+          <h4>② 急尿、頻尿與尿失禁</h4>
+          <p>突然很急憋不住、半夜跑廁所變多，嚴重時還沒走到廁所就漏尿（約 1/3 伴隨急便）。</p>
+        </div>
+        <div class="stat-card navy">
+          <div class="stat-top"><span class="stat-num">60%–80%</span><span class="stat-tag">提示常可想起來</span></div>
+          <h4>③ 思考變慢與執行力下降</h4>
+          <p>反應遲緩、注意力分散、處理複雜事務吃力，但<strong>記憶提取經提示多可改善</strong>。</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>比較面向</th><th>常壓性水腦症（iNPH）</th><th>阿茲海默症（AD）</th><th>巴金森氏症（PD）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>走路特色</td>
+            <td><strong>早期就異常！兩腳開闊、磁性拖步</strong>，聽節拍或看地線提示<strong>無效</strong></td>
+            <td>早期走路多半正常，直到中重度才逐漸變慢</td>
+            <td>兩腳偏窄小碎步、駝背、單側手抖，對節拍提示與左旋多巴有反應</td>
+          </tr>
+          <tr>
+            <td>記憶與思考</td>
+            <td>思考變慢、提取困難，<strong>旁人給提示多能想起來</strong></td>
+            <td><strong>早期最顯著！</strong>記不進新事，<strong>給提示也想不起來</strong></td>
+            <td>晚期較常出現思考變慢或視幻覺</td>
+          </tr>
+          <tr>
+            <td>排尿問題</td>
+            <td><strong>早期即常見</strong>急尿、頻尿、夜尿與急迫性失禁</td>
+            <td>早期正常，多至晚期失智才因認知退化影響</td>
+            <td>晚期較常見，多與行動不便或自律神經有關</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="banner amber">
+        <span class="blabel">💡 家屬常見盲點：</span>初次就診時<strong>僅 50%–75% 的患者同時出現完整三聯徵</strong>！別等到包尿布或認不得家人才看診——只要長輩出現不明原因「走路變慢＋易跌倒」，就值得請神經內科評估！
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Maroufi SF et al. <em>JAMA</em> (2026) Table 1 &amp; Box | doi:10.1001/jama.2026.15519 (PMID: 42239999)</span>
+      <span class="pnum">03 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S04 PATHOPHYSIOLOGY (FIG 1) ==================== -->
+  <section class="slide" data-title="科學機轉：為何壓力正常，大腦卻會被積水擠傷？"
+    data-notes="很多家屬會問：既然叫「常壓性」水腦症，腦壓量起來正常，那為什麼大腦還會受傷？請看二零二六年 JAMA 期刊這張精美原圖。原來我們的大腦裡每天都在製造並吸收腦脊髓液，就像一套精密的排水與避震系統。年紀大了之後，腦部動脈變硬、靜脈排水變慢，心臟每次跳動的壓力波就像水錘一樣，不斷撞擊腦室壁，讓腦室越撐越大、液體滲進周圍的白質並壓迫微血管！同時右下方顯示，大腦負責清垃圾的膠淋巴系統也跟著塞車。因為是慢慢累積、壓力沒有瞬間飆高，長輩通常不會劇烈頭痛，卻會悄悄壓壞管走路與排尿的神經線路！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">02 科學機轉</span>
+      <h2 class="s-title">白話看機轉：腦壓量起來「正常」，為什麼大腦還會被水擠傷？</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.15;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/maroufi2026_fig1_pathophysiology.png" alt="Maroufi 2026 Fig 1 Pathophysiology of iNPH">
+          </div>
+          <div class="fig-cap">原圖：iNPH 病理機轉——動脈順應性下降與靜脈回流壓力升高 → CSF 搏動增強、腦室擴大、滲漏壓迫白質微血管，並阻礙膠淋巴廢物清除</div>
+        </div>
+        <div class="col" style="flex: 1;">
+          <div class="card" style="flex: 1;">
+            <h3>用「排水管＋避震器」3 步驟看懂常壓水腦</h3>
+            <ul class="bullets">
+              <li>● <strong>為什麼叫「常壓性」？</strong>單次測量腦壓通常仍在正常範圍（≤ 20 cmH₂O），因此長輩<strong>不會</strong>像急性腦水腫那樣劇烈頭痛或嘔吐，極容易被忽略。</li>
+              <li>● <strong>避震失靈＋排水變慢（中左圖）：</strong>隨年齡增長，腦血管彈性變差、靜脈排水變慢，心臟搏動的壓力波反覆衝擊腦室，使其像氣球般撐大，滲水壓迫管「走路與排尿」的深部白質神經！</li>
+              <li>● <strong>大腦清道夫塞車（右下圖）：</strong>負責夜間沖洗代謝廢物的<strong>膠淋巴系統（Glymphatic）</strong>受阻，廢物堆積更加重認知遲緩。</li>
+            </ul>
+          </div>
+          <div class="banner">
+            <span class="blabel">✨ 為什麼它是「可逆」的？</span>因為早期神經纖維主要是被積水「<strong>壓迫與水腫</strong>」，還沒完全壞死！只要及早建立引流通道洩壓，受壓迫的神經線路就有機會重新恢復傳導！
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Maroufi SF, Yasar S, Moghekar A, Luciano MG. <em>JAMA</em> (2026), Fig. 1 | doi:10.1001/jama.2026.15519</span>
+      <span class="pnum">04 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S05 MRI IMAGING (FIG 3A & 3B) ==================== -->
+  <section class="slide" data-title="腦部 MRI 怎麼看？區分「水腦症」與「單純腦萎縮」"
+    data-notes="長輩照了腦部核磁共振 MRI，報告如果寫著「腦室擴大」，請千萬別直接當成單純老化萎縮！請看 JAMA 原圖三的兩組真實 MRI 對比。左邊 A 圖從頭頂往下看，醫師會先量「埃文斯指數」，也就是腦室額角寬度除以頭骨內徑大於零點三，這代表腦室變寬了；但超過兩成正常老人或腦萎縮也會超過零點三，所以一定要看右邊 B 圖！B 圖從正面切面看：真正的水腦症像是從裡面往外撐，會把頭頂藍色的腦溝擠到扁扁緊緊的、兩側黃色腦裂撐寬，而且中間白色的「胼胝體角」會變成小於九十度的尖角；相對地，正常老化腦萎縮則是全部均勻縮水、夾角大於九十度。這就是醫師區分水腦與萎縮的關鍵密碼！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">03 影像與診斷</span>
+      <h2 class="s-title">看懂腦部 MRI 關鍵密碼：別把「常壓水腦」誤判成「單純腦萎縮」！</h2>
+    </div>
+    <div class="s-main">
+      <div class="row" style="flex: 1.35;">
+        <div class="fig-card" style="flex: 1;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/maroufi2026_fig3a_evans_index.png" alt="Maroufi 2026 Fig 3A Evans Index">
+          </div>
+          <div class="fig-cap">原圖 3A（軸位 MRI）：左為 iNPH、右為正常老化——Evans Index（腦室寬／頭骨內徑）≥ 0.30 代表腦室擴大</div>
+        </div>
+        <div class="fig-card" style="flex: 1;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/maroufi2026_fig3b_desh_callosal.png" alt="Maroufi 2026 Fig 3B DESH and Callosal Angle">
+          </div>
+          <div class="fig-cap">原圖 3B（冠狀位 MRI）：iNPH 具 DESH 特徵——頭頂腦溝緊縮（藍）、側腦裂擴大（黃）、胼胝體角 &lt; 90°（正常老化 &gt; 90°）</div>
+        </div>
+      </div>
+      <div class="row" style="flex: 0.65;">
+        <div class="card navy" style="flex: 1.35;">
+          <h3>白話記住「真水腦 vs. 腦萎縮」兩大差別</h3>
+          <ul class="bullets">
+            <li>● <strong>只看腦室大不夠（圖 3A）：</strong>超過 20% 正常高齡者或阿茲海默萎縮（ex vacuo）其 Evans Index 也會 ≥ 0.30，單靠這項容易誤判。</li>
+            <li>● <strong>DESH 與銳角是關鍵（圖 3B）：</strong>真水腦像「裡面撐氣球」，把頭頂腦溝擠扁、兩側腦裂變寬、夾角變尖（<strong>&lt; 90°</strong>）；單純萎縮則四處均勻變寬、夾角鈍（&gt; 90°）。</li>
+          </ul>
+        </div>
+        <div class="banner coral" style="flex: 0.85; display:flex; flex-direction:column; justify-content:center;">
+          <div class="blabel">⚠️ 重要觀念：影像不能單獨決定開不開刀</div>
+          <p style="margin-top:4px;">MRI 是確診必備，但單看片子無法百分百預測開刀效果，下一關必須透過「<strong>放液測試</strong>」實際試跑看看！</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Maroufi SF et al. <em>JAMA</em> (2026), Fig. 3A &amp; 3B | doi:10.1001/jama.2026.15519</span>
+      <span class="pnum">05 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S06 CLINICAL ALGORITHM & TAP TEST (FIG 2) ==================== -->
+  <section class="slide" data-title="完整診斷流程與「放液測試」：小心 60% 偽陰性陷阱！"
+    data-notes="確診水腦後，下一步怎麼知道裝引流管會不會有效？請看左邊這張 JAMA 二零二六年最新臨床診斷治療流程圖。當腦部 MRI 符合特徵並轉介神經內外科團隊後，會先進行「診斷性放液測試」，也就是俗稱的腰椎穿刺放水試驗，抽出三十到五十毫升的腦脊髓液，觀察走路速度有沒有變快。請看右邊表格的關鍵數字：如果放完水走路明顯變快，開刀有效的機會高達八成五到九成！但最容易害人放棄的陷阱是：單次放液的陰性預測值只有三到四成，也就是有六成以上沒立刻進步的人，其實開刀還是會好！而且最大改善常延遲到放液後二十四到七十二小時。所以如果高度懷疑但單次測試沒進步，千萬別直接放棄，可以與醫師討論住院做連續引流測試！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">03 影像與診斷</span>
+      <h2 class="s-title">從看診到確診怎麼走？——「放液測試」先試跑，小心 60% 偽陰性陷阱！</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.15;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/maroufi2026_fig2_algorithm.png" alt="Maroufi 2026 Fig 2 Clinical Algorithm">
+          </div>
+          <div class="fig-cap">原圖：JAMA 2026 建議之 iNPH 臨床診斷與治療路徑（點擊可放大查看每一步細節）</div>
+        </div>
+        <div class="col" style="flex: 1;">
+          <table>
+            <thead><tr><th>放液測試方式</th><th>放液量與做法</th><th>準確度與臨床判讀</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>單次大量腰椎穿刺<br>（Tap Test / LVLP）</td>
+                <td>門診或短暫留觀，抽出 <strong>30–50 mL</strong> 腦脊髓液</td>
+                <td><strong>陽性預測值 85%–90%</strong>（有進步→強烈建議手術）；<br>但<strong>陰性預測值僅 30%–40%</strong>（偽陰性達 60%–70%！）</td>
+              </tr>
+              <tr>
+                <td>住院連續腰椎引流<br>（ELD）</td>
+                <td>住院留置細管數天，累計引流 <strong>200–300 mL</strong></td>
+                <td>適合「高度懷疑但單次陰性」者；<br>整體診斷準確度躍升至 <strong>80%–95%</strong>，併發症 &lt; 5%</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="card coral" style="flex: 1;">
+            <h3>家屬陪做「放液測試」必知 3 個重點</h3>
+            <ul class="bullets">
+              <li>● <strong>不是抽骨髓、不會癱瘓：</strong>針從下背部脊髓終點以下進入，只抽多餘腦脊髓液，就像「先模擬裝引流管後的感覺」。</li>
+              <li>● <strong>別只看當天幾小時：</strong>放液後幾小時步態可能就有變化，但<strong>最大進步常延遲至 24–72 小時</strong>才出現，回家記得錄影觀察！</li>
+              <li>● <strong>單次沒進步絕不等於沒救：</strong>因放液量有限，若症狀與 MRI 高度吻合，應轉介專科評估住院連續引流（ELD）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Maroufi SF et al. <em>JAMA</em> (2026), Fig. 2 &amp; Drainage-Based Testing | doi:10.1001/jama.2026.15519</span>
+      <span class="pnum">06 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S07 TREATMENT EVIDENCE: PENS RCT & SHUNT ==================== -->
+  <section class="slide" data-title="真的治得好嗎？NEJM 重磅試驗與引流手術實證"
+    data-notes="常壓性水腦症到底能不能吃藥就好？開刀真的有效又安全嗎？這兩個問題在二零二五與二零二六年都有了最權威的解答！首先，二零二五年發表在《新英格蘭醫學期刊》的 PENS 雙盲隨機對照試驗，把所有病患都植入可調壓引流管，一組正常開通，對照組暫時調到最高阻力模擬未引流。三個月後結果震撼醫界：開通組高達百分之八十步態顯著進步，對照組只有百分之二十四，而且跌倒風險直接從百分之四十六減半到百分之二十四！長期來看，走路改善七到八成，排尿與認知也各有五到七成進步。相對地，二零二六年《刺胳針神經學》試驗明確證實，吃口服藥乙醯唑胺完全沒效，還有三成六受不了副作用而停藥。台灣健保已給付可調壓引流管，能從體外微調壓力，既安全又能大幅減少過度引流風險！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 治療與實證</span>
+      <h2 class="s-title">吃藥有效嗎？開刀安全嗎？——2025《NEJM》重磅試驗給出最強答案</h2>
+    </div>
+    <div class="s-main">
+      <div class="triad-grid">
+        <div class="stat-card">
+          <div class="stat-top"><span class="stat-num">80% vs 24%</span><span class="stat-tag">NEJM 2025 PENS RCT</span></div>
+          <h4>3 個月步態顯著進步（NNT ≈ 2）</h4>
+          <p>雙盲假對照試驗：引流開通組步速淨增加 <strong>+0.21 m/s</strong>，每治 2 人就有 1 人達臨床顯著進步。</p>
+        </div>
+        <div class="stat-card coral">
+          <div class="stat-top"><span class="stat-num">24% vs 46%</span><span class="stat-tag">跌倒風險直接減半</span></div>
+          <h4>大幅降低骨折與臥床危機</h4>
+          <p>術後跌倒發生率幾乎砍半！長期追蹤顯示：走路改善 <strong>72%–80%</strong>、排尿與認知各 <strong>50%–70%</strong>。</p>
+        </div>
+        <div class="stat-card navy">
+          <div class="stat-top"><span class="stat-num">0% 有效</span><span class="stat-tag">Lancet Neurol 2026</span></div>
+          <h4>目前沒有藥物能取代手術</h4>
+          <p>DRAIN 試驗證實口服乙醯唑胺（Acetazolamide）對步態無效，且 <strong>36%</strong> 因副作用中斷治療。</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="card" style="flex: 1.2;">
+          <h3>🔧 現代「可調壓式腦室腹腔引流管（VP Shunt）」怎麼運作？</h3>
+          <ul class="bullets">
+            <li>● <strong>體內隱形排水管：</strong>將腦室多餘腦脊髓液透過皮下細管導流至腹腔自然吸收（體表看不到管子），台灣健保已給付可調壓閥門。</li>
+            <li>● <strong>免再開刀、體外磁力調壓：</strong>若覺得引流不足（20%–30%）可調低壓力；若過度引流出現姿位性頭痛或硬腦膜下積液（5%–10%）可即時調高壓力。</li>
+            <li>● <strong>感染率低：</strong>現代手術感染率僅 <strong>&lt; 1%–2%</strong>；管路阻塞或移位約 10%–20%，定期回診追蹤即可及早處理。</li>
+          </ul>
+        </div>
+        <div class="col" style="flex: 0.95;">
+          <div class="banner">
+            <span class="blabel">👴 80 歲以上或合併阿茲海默症，還能開刀嗎？</span><br>
+            JAMA 2026 明確指出：<strong>高齡與合併 AD/巴金森不是手術禁忌！</strong>雖然認知恢復幅度較有限，但對<strong>改善走路、減少跌倒、維持生活自理</strong>仍有極大幫助。
+          </div>
+          <div class="banner amber">
+            <span class="blabel">🏠 術後防跌仍不可鬆懈：</span>即使走路變快，術後跌倒率仍高於一般健康長者（約 24%），搭配物理治療復健與居家止滑扶手效果最好！
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Luciano MG et al. <em>N Engl J Med</em> (2025) 393:2198–2209; Virhammar J et al. <em>Lancet Neurol</em> (2026) 25:550–559; Maroufi SF et al. <em>JAMA</em> (2026)</span>
+      <span class="pnum">07 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S08 INTERACTIVE SELF-CHECKER ==================== -->
+  <section class="slide" data-title="互動自我檢核器：水腦三大症狀與可逆假失智篩檢"
+    data-notes="接下來請大家動手試試看這個「常壓性水腦與假失智自我檢核器」！左邊列出五個家屬平常在家裡就能觀察到的現象，前三個是水腦症最經典的走路、排尿與思考變慢警訊，後面兩個則是多重用藥與甲狀腺、維生素 B12 或憂鬱等常見假失智線索。點選符合家中長輩的項目，右邊就會立刻告訴您應該注意什麼、建議掛哪一科，以及就診前要準備哪些資料！記得喔，這不是正式診斷，但能幫您決定要不要盡快帶長輩去檢查。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 互動自我檢核</span>
+      <h2 class="s-title">🎛️ 互動體驗：家中長輩有「可逆性失智／水腦症」的警訊嗎？點選立刻評估</h2>
+    </div>
+    <div class="s-main">
+      <div class="sim-wrap">
+        <div class="sim-panel">
+          <div class="chk-group-title">A. 常壓性水腦症三大警訊（點選符合項目）</div>
+          <button class="chk-item checked" data-type="nph" onclick="toggleChk(this)">
+            <span class="chk-box">✓</span>
+            <span class="chk-text"><strong>1. 走路變慢、小碎步或反覆跌倒</strong><span>腳像黏在地上（磁性步態）、兩腳張開走不穩、轉彎要分好多步</span></span>
+          </button>
+          <button class="chk-item checked" data-type="nph" onclick="toggleChk(this)">
+            <span class="chk-box">✓</span>
+            <span class="chk-text"><strong>2. 急尿、頻尿、夜尿變多或漏尿</strong><span>突然很急憋不住、還沒走到廁所就尿出來</span></span>
+          </button>
+          <button class="chk-item" data-type="nph" onclick="toggleChk(this)">
+            <span class="chk-box"></span>
+            <span class="chk-text"><strong>3. 思考反應變慢，但「提醒一下常能想起來」</strong><span>注意力下降、算錢或規劃事情變吃力，不像完全失憶</span></span>
+          </button>
+
+          <div class="chk-group-title" style="margin-top:4px;">B. 其他常見「假失智」可逆線索</div>
+          <button class="chk-item" data-type="rev" onclick="toggleChk(this)">
+            <span class="chk-box"></span>
+            <span class="chk-text"><strong>4. 長期服用多種安眠藥、過敏藥或情緒藥物</strong><span>近期調藥或跨多科拿藥後，出現白天昏沉、步態變不穩</span></span>
+          </button>
+          <button class="chk-item" data-type="rev" onclick="toggleChk(this)">
+            <span class="chk-box"></span>
+            <span class="chk-text"><strong>5. 情緒低落退縮、極度疲倦怕冷，或長期茹素／吃胃藥</strong><span>需同步排查老年憂鬱、甲狀腺低下或維生素 B12 缺乏</span></span>
+          </button>
+        </div>
+
+        <div class="sim-out" id="simOut">
+          <div>
+            <div class="sim-badge" id="simBadge" style="background:#FFF1EB; color:#C2410C;">🟠 高度疑似常壓性水腦警訊（符合 2 項水腦特徵）</div>
+            <h3 id="simHead" style="font-size:19px; color:var(--navy); margin-top:9px;">建議儘速安排神經內科就診與腦部影像（MRI/CT）評估</h3>
+          </div>
+          <div class="sim-grid">
+            <div class="sim-stat"><small>為什麼要現在重視？</small><strong id="simWhy">步態＋排尿異常是最典型且最早出現的水腦組合，不必等到嚴重失智才看診！</strong></div>
+            <div class="sim-stat"><small>看診前必備 3 樣法寶</small><strong id="simPrep">① 手機拍一段走路／轉彎影片 ② 所有正在吃的藥袋 ③ 主要照顧者陪同</strong></div>
+          </div>
+          <div class="banner" id="simNext">
+            <span class="blabel">👉 門診實務下一步建議：</span><span id="simNextTxt">請掛號「神經內科」或「記憶門診」，告知醫師走路與排尿變化的時間軸，安排抽血排除假失智並做腦部 MRI；若確診水腦，可進一步評估放液測試與健保可調壓引流管。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>※ 本檢核器僅供大眾衛教與就醫溝通參考，非正式醫療診斷；依據：Maroufi SF et al. <em>JAMA</em> (2026) &amp; 台灣記憶門診評估流程</span>
+      <span class="pnum">08 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S09 MYTHS & INTERACTIVE QUIZ ==================== -->
+  <section class="slide" data-title="家屬最常見 3 大迷思：互動快問快答"
+    data-notes="接著我們用三個家屬在診間最常問的問題，來做互動快問快答！第一題：如果長輩做了單次腰椎穿刺放液測試，當天看起來沒什麼進步，是不是就代表開刀沒用？第二題：如果長輩已經八十三歲、又合併早期阿茲海默症，裝引流管還有意義嗎？第三題：還沒去醫院前，家屬最應該先準備什麼帶去記憶門診？歡迎直接點擊選項，看看您答對了幾題！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 迷思破解</span>
+      <h2 class="s-title">診間最常被問的 3 個關鍵迷思：點擊選項，立刻破解！</h2>
+    </div>
+    <div class="s-main">
+      <div class="banner" style="padding:10px 18px;">
+        <span class="blabel">🩺 守護長輩黃金原則：</span>遇到長輩「走路變慢＋頻尿＋記性差」，<strong>別當作正常老化而拖延</strong>！及早帶去神經內科完整檢查，才不會錯過「治得好的失智」黃金恢復期。
+      </div>
+      <div class="quiz-grid">
+        <div class="q-card">
+          <h4>Q1. 78 歲陳伯伯走路像腳黏磁鐵、MRI 顯示水腦，但做「單次腰椎穿刺放液測試」當天好像沒變快，是不是就不能開刀了？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 是的，單次放液沒進步就代表開刀一定無效</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 不一定！單次放液偽陰性達 60%–70%，且改善常延遲 24–72 小時，應評估住院連續引流（ELD）</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 改吃口服乙醯唑胺（Acetazolamide）就能把腦水排掉</button>
+          <div class="q-fb">✅ <strong>解析：</strong>單次 Tap Test 的陰性預測值僅 30%–40%，絕不能單憑陰性就排除手術！高度懷疑者應住院做 ELD（準確度 80%–95%），且目前無有效替代藥物。</div>
+        </div>
+        <div class="q-card">
+          <h4>Q2. 83 歲林阿嬤已有早期阿茲海默症，又發現合併常壓性水腦症。家屬擔心「年紀大了又有失智，裝引流管還有意義嗎？」</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 完全沒意義，超過 80 歲或有失智就絕對不能開刀</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 仍有顯著價值！高齡或合併 AD 不是禁忌，引流能明顯改善走路、讓跌倒骨折風險減半</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 只要裝了引流管，阿茲海默症就會 100% 痊癒</button>
+          <div class="q-fb">✅ <strong>解析：</strong>JAMA 2026 明確強調：合併 AD 會限制認知恢復幅度，但對步態、平衡與自理能力的改善依然顯著，能大幅減輕照顧負擔與防跌！</div>
+        </div>
+        <div class="q-card">
+          <h4>Q3. 發現長輩最近反應變慢、走路不穩，第一次帶去看「神經內科／記憶門診」前，家屬最應該先準備什麼？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, true)">A. 帶齊所有正在吃的藥袋、具體症狀紀錄與走路手機錄影，由最了解日常的家人陪同</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">B. 先買網路保健食品吃半年，等認不得家人再去看醫生</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 認為是正常老化，叫長輩不要出門避免跌倒就好</button>
+          <div class="q-fb">✅ <strong>解析：</strong>完整藥袋能幫醫師快速排查藥物副作用；走路錄影與具體日常變化能幫助醫師一眼辨識磁性步態並加速安排 MRI 與抽血檢查。</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>資料依據：Maroufi SF et al. <em>JAMA</em> (2026); Luciano MG et al. <em>N Engl J Med</em> (2025); Virhammar J et al. <em>Lancet Neurol</em> (2026)</span>
+      <span class="pnum">09 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S10 SUMMARY & REFERENCES ==================== -->
+  <section class="slide" data-title="總結與完整學術文獻出處"
+    data-notes="最後用四句話幫大家把今天整支影片打包帶走：第一，健忘不一定是阿茲海默，看診先透過抽血與腦部影像排除甲狀腺、B12、藥物、憂鬱與水腦症等假失智；第二，牢記常壓性水腦三大警訊：走路像黏磁鐵最早出現、伴隨急尿漏尿與反應變慢，不必三項全中就該檢查；第三，MRI 要看 DESH 與胼胝體角區分腦萎縮，且單次放液測試沒進步不能直接放棄；第四，NEJM 試驗已證實可調壓引流手術能讓八成患者走路明顯進步、跌倒減半，台灣健保也有給付！如果有任何照顧或就醫疑問，也歡迎撥打長照專線 1966 或失智症關懷專線。感謝您的收看！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">總結與出處</span>
+      <h2 class="s-title">4 句話帶走重點 ＆ 本簡報國際期刊原圖與文獻出處</h2>
+    </div>
+    <div class="s-main">
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;">
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>1. 先排假失智</h3>
+          <p style="font-size:13px; line-height:1.45;">甲狀腺、B12、多重用藥、憂鬱與水腦症都可能「治得好」，別當老化拖延。</p>
+        </div>
+        <div class="card coral" style="padding:12px 14px 12px 18px;">
+          <h3>2. 認出水腦三聯徵</h3>
+          <p style="font-size:13px; line-height:1.45;">磁性步態最早出現（85–95%），伴隨急尿漏尿與思考變慢；不必全中即就醫。</p>
+        </div>
+        <div class="card navy" style="padding:12px 14px 12px 18px;">
+          <h3>3. 避開檢查陷阱</h3>
+          <p style="font-size:13px; line-height:1.45;">MRI 靠 DESH 與胼胝體角 &lt;90° 區分腦萎縮；單次放液陰性不可直接放棄。</p>
+        </div>
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>4. 及早引流能逆轉</h3>
+          <p style="font-size:13px; line-height:1.45;">NEJM 證實可調壓引流管讓 80% 步態進步、跌倒減半；藥物無法取代手術。</p>
+        </div>
+      </div>
+
+      <div style="flex:1; background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:15px 22px; overflow-y:auto;">
+        <h3 style="font-size:15px; color:var(--navy); margin-bottom:10px;">📚 本簡報使用之國際期刊原圖與核心實證文獻（Peer-Reviewed References）</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 26px; font-size:12.6px; line-height:1.48; color:var(--slate);">
+          <div><strong>1.</strong> Maroufi SF, Yasar S, Moghekar A, Luciano MG. Idiopathic Normal Pressure Hydrocephalus: A Review. <em>JAMA</em>. Published online September 14, 2026. DOI: <code>10.1001/jama.2026.15519</code> | PMID: 42239999（原圖：<strong>Fig. 1, Fig. 2, Fig. 3A, Fig. 3B</strong>；鑑別資料：Table 1）</div>
+          <div><strong>2.</strong> Luciano MG, Williams MA, Hamilton MG, et al; PENS Trial Investigators. A randomized trial of shunting for idiopathic normal-pressure hydrocephalus (PENS). <em>N Engl J Med</em>. 2025;393(22):2198–2209. DOI: <code>10.1056/NEJMoa2503109</code></div>
+          <div><strong>3.</strong> Virhammar J, Fasth O, Ekblom M, et al. Safety, tolerability, and efficacy of acetazolamide in idiopathic normal pressure hydrocephalus (DRAIN) in Sweden: a randomised, double-blind, placebo-controlled, phase 2 trial. <em>Lancet Neurology</em>. 2026;25(6):550–559. DOI: <code>10.1016/S1474-4422(26)00126-2</code></div>
+          <div><strong>4.</strong> 台灣失智症衛教與求助窗口：衛生福利部長照服務專線 <strong>1966</strong>（前 5 分鐘免費）｜台灣失智症協會關懷專線 <strong>0800-474-580</strong>｜各縣市「失智共同照護中心」與醫院神經內科／記憶門診。</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>衛教聲明：本簡報為大眾醫學科普用途，實際診斷、放液測試與引流手術評估請諮詢神經內科或神經外科專科醫師。</span>
+      <span class="pnum">10 / 10</span>
+    </div>
+  </section>
+
+</div>
+
+<div class="notes-drawer" id="notesDrawer">
+  <h5>🎙️ 講者備忘稿（按 N 關閉）</h5>
+  <p id="notesText"></p>
+</div>
+
+<div class="controls">
+  <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">🏠 總目錄</a>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" onclick="prevSlide()">← 上一頁</button>
+  <span id="slideCounter" style="font-weight:700; min-width:56px; text-align:center;">01 / 10</span>
+  <button class="ctrl-btn" onclick="nextSlide()">下一頁 →</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnAudio" onclick="toggleAudio()">🔊 播放語音 (P)</button>
+  <button class="ctrl-btn" id="btnAuto" onclick="toggleAutoPlay()">🔁 自動連播：關</button>
+  <button class="ctrl-btn" id="btnSpeed" onclick="cycleSpeed()">1.0x</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnGrid" onclick="toggleGrid()">📑 目錄 (G)</button>
+  <button class="ctrl-btn" id="btnNotes" onclick="toggleNotes()">🎙️ 講稿 (N)</button>
+  <button class="ctrl-btn" onclick="window.print()">🖨️ PDF</button>
+</div>
+<audio id="slideAudio" preload="metadata"></audio>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt="">
+  <div class="lightbox-cap" id="lbCap"></div>
+</div>
+
+<div class="grid-modal" id="gridModal" onclick="if(event.target===this) toggleGrid()">
+  <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; color:#FFF;">
+    <h2 style="font-size:22px;">📑 投影片總覽（點擊跳轉）</h2>
+    <button class="ctrl-btn" onclick="toggleGrid()">✕ 關閉 (Esc)</button>
+  </div>
+  <div class="grid-list" id="gridList"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const audioEl = document.getElementById('slideAudio');
+  let cur = 0, autoPlay = false, speedIdx = 0;
+  const speeds = [1.0, 1.15, 1.25, 0.9];
+
+  if (new URLSearchParams(location.search).get('video') === '1') {
+    document.body.classList.add('video-mode');
+  }
+
+  function updateAudioBtn(playing) {
+    const btn = document.getElementById('btnAudio');
+    btn.textContent = playing ? '⏸ 暫停語音 (P)' : '🔊 播放語音 (P)';
+    btn.classList.toggle('active', playing);
+  }
+  function loadSlideAudio(idx, shouldPlay = false) {
+    // web-only edition (audio disabled)
+    audioEl.playbackRate = speeds[speedIdx];
+    if (shouldPlay) audioEl.play().then(() => updateAudioBtn(true)).catch(() => updateAudioBtn(false));
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAudio() {
+    if (audioEl.paused) audioEl.play().then(() => updateAudioBtn(true)).catch(() => {});
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAutoPlay() {
+    autoPlay = !autoPlay;
+    const btn = document.getElementById('btnAuto');
+    btn.textContent = autoPlay ? '🔁 自動連播：開' : '🔁 自動連播：關';
+    btn.classList.toggle('active', autoPlay);
+    if (autoPlay && audioEl.paused) toggleAudio();
+  }
+  function cycleSpeed() {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    audioEl.playbackRate = speeds[speedIdx];
+    document.getElementById('btnSpeed').textContent = `${speeds[speedIdx].toFixed(2).replace(/0$/, '')}x`;
+  }
+  audioEl.addEventListener('ended', () => {
+    updateAudioBtn(false);
+    if (autoPlay && cur < slides.length - 1) setTimeout(() => renderSlide(cur + 1, true), 500);
+  });
+
+  function renderSlide(idx, playVoice = false) {
+    cur = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    document.getElementById('slideCounter').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    document.getElementById('progressFill').style.width = `${((cur + 1) / slides.length) * 100}%`;
+    document.getElementById('notesText').textContent = slides[cur].dataset.notes || '';
+    loadSlideAudio(cur, playVoice || autoPlay);
+    buildGrid();
+  }
+  function nextSlide() { renderSlide(cur + 1); }
+  function prevSlide() { renderSlide(cur - 1); }
+  function goSlide(i) { renderSlide(i); document.getElementById('gridModal').classList.remove('open'); }
+  function toggleNotes() {
+    const d = document.getElementById('notesDrawer');
+    d.classList.toggle('open');
+    document.getElementById('btnNotes').classList.toggle('active', d.classList.contains('open'));
+  }
+  function toggleGrid() { document.getElementById('gridModal').classList.toggle('open'); }
+  function buildGrid() {
+    document.getElementById('gridList').innerHTML = slides.map((s, i) => `
+      <div class="grid-item ${i === cur ? 'cur' : ''}" onclick="goSlide(${i})">
+        <div class="gnum">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+        <div class="gtitle">${s.dataset.title || ''}</div>
+      </div>`).join('');
+  }
+  function openLightbox(wrap) {
+    document.getElementById('lbImg').src = wrap.querySelector('img').src;
+    const cap = wrap.parentElement.querySelector('.fig-cap');
+    document.getElementById('lbCap').textContent = cap ? cap.textContent : '';
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+  // Interactive NPH & Reversible Dementia Self-Checker (Slide 8)
+  function toggleChk(btn) {
+    btn.classList.toggle('checked');
+    const isChecked = btn.classList.contains('checked');
+    if (btn.dataset.type === 'rev') btn.classList.toggle('warn', isChecked);
+    btn.querySelector('.chk-box').textContent = isChecked ? '✓' : '';
+    updateChecker();
+  }
+
+  function updateChecker() {
+    const nphCount = document.querySelectorAll('.chk-item[data-type="nph"].checked').length;
+    const revCount = document.querySelectorAll('.chk-item[data-type="rev"].checked').length;
+    const out = document.getElementById('simOut');
+    const badge = document.getElementById('simBadge');
+    const head = document.getElementById('simHead');
+    const why = document.getElementById('simWhy');
+    const prep = document.getElementById('simPrep');
+    const nextTxt = document.getElementById('simNextTxt');
+
+    if (nphCount >= 3) {
+      out.style.borderColor = '#DC2626';
+      badge.style.background = '#FEE2E2'; badge.style.color = '#991B1B';
+      badge.textContent = `🔴 高度警戒：符合完整水腦三聯徵（${nphCount} 項）` + (revCount ? ` ＋ ${revCount} 項假失智線索` : '');
+      head.textContent = '請儘速預約神經內科／記憶門診，安排腦部 MRI 與完整評估！';
+      why.textContent = '走路、排尿與認知三項同時出現，強烈提示常壓性水腦症；越早治療，恢復幅度越大！';
+      prep.textContent = '① 手機錄下長輩走路與轉彎模樣 ② 帶齊所有藥袋 ③ 最了解日常的家人陪同';
+      nextTxt.textContent = '醫師會先抽血排除代謝與藥物問題，並安排腦部 MRI 確認腦室與 DESH 特徵；若符合將進一步安排放液測試與可調壓引流管評估。';
+    } else if (nphCount === 2) {
+      out.style.borderColor = '#C2410C';
+      badge.style.background = '#FFF1EB'; badge.style.color = '#C2410C';
+      badge.textContent = `🟠 高度疑似常壓性水腦警訊（符合 ${nphCount} 項水腦特徵）` + (revCount ? ` ＋ ${revCount} 項假失智線索` : '');
+      head.textContent = '建議儘速安排神經內科就診與腦部影像（MRI/CT）評估';
+      why.textContent = '初次就診有 25%–50% 患者尚未三項全中！出現兩項警訊就值得立刻排查，別等到嚴重失禁才看診。';
+      prep.textContent = '① 手機拍一段走路／轉彎影片 ② 所有正在吃的藥袋 ③ 主要照顧者陪同';
+      nextTxt.textContent = '請掛號「神經內科」或「記憶門診」，告知醫師症狀開始的時間順序，安排抽血與腦部 MRI；若合併多重用藥也請醫師一併檢視。';
+    } else if (nphCount === 1) {
+      out.style.borderColor = '#D97706';
+      badge.style.background = '#FEF3C7'; badge.style.color = '#92400E';
+      badge.textContent = `🟡 單項警訊留意（${nphCount} 項水腦特徵` + (revCount ? ` ＋ ${revCount} 項假失智線索` : '') + '）';
+      head.textContent = '建議門診追蹤，優先排查步態、排尿或可逆性原因';
+      why.textContent = '單獨走路變慢或記性下降也可能是關節、脊椎狹窄、藥物副作用或早期水腦，檢查清楚最安心。';
+      prep.textContent = '① 記錄症狀持續多久 ② 帶齊目前服用藥袋 ③ 記下近期有無跌倒或撞頭史';
+      nextTxt.textContent = '可先至神經內科或高齡醫學科評估，透過基本神經學檢查、抽血（甲狀腺／B12）與必要時腦部影像，及早抓出可處理原因。';
+    } else if (revCount >= 1) {
+      out.style.borderColor = '#D97706';
+      badge.style.background = '#FEF3C7'; badge.style.color = '#92400E';
+      badge.textContent = `🟡 發現 ${revCount} 項常見「假失智」可逆線索`;
+      head.textContent = '先從檢視用藥與基本抽血著手，許多健忘其實治得好！';
+      why.textContent = '多重鎮靜藥物、甲狀腺低下、維生素 B12 缺乏或老年憂鬱，都常讓長輩看起來像失智，處理後可明顯改善。';
+      prep.textContent = '① 把所有醫院與診所藥袋裝成一袋 ② 記錄睡眠與情緒變化 ③ 切勿自行停藥';
+      nextTxt.textContent = '建議至家庭醫學科、高齡整合門診或神經內科整理用藥，並抽血檢查甲狀腺與 B12，讓專業醫師協助調整。';
+    } else {
+      out.style.borderColor = '#059669';
+      badge.style.background = '#D1FAE5'; badge.style.color = '#065F46';
+      badge.textContent = '🟢 目前未勾選明顯警訊';
+      head.textContent = '持續維持「動、吃、睡、連」護腦好習慣！';
+      why.textContent = '目前無明顯水腦或假失智警訊，但 65 歲以上仍建議定期健康檢查與控制三高。';
+      prep.textContent = '① 每週規律運動與肌力訓練 ② 居家防跌止滑 ③ 維持社交與視聽力矯正';
+      nextTxt.textContent = '若未來發現長輩出現走路小碎步變慢、急尿漏尿或反應明顯變遲緩，請隨時回來對照並及早就醫檢查！';
+    }
+  }
+  updateChecker();
+
+  function answerQuiz(btn, isCorrect) {
+    const card = btn.closest('.q-card');
+    card.querySelectorAll('.q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    card.querySelector('.q-fb').classList.add('show');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeLightbox(); document.getElementById('gridModal').classList.remove('open'); return; }
+    if (document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key === 'Home') renderSlide(0);
+    else if (e.key === 'End') renderSlide(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'g' || e.key === 'G') toggleGrid();
+    else if (e.key === 'p' || e.key === 'P') toggleAudio();
+  });
+
+  const initHash = Number((location.hash.match(/slide=(\d+)/) || [])[1]);
+  renderSlide(initHash ? initHash - 1 : 0);
+</script>
+</body>
+</html>

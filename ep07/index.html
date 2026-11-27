@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>哪些日常習慣讓大腦「提早變老」？——三高代謝、更年期、睡眠與動腦迷思｜互動式大眾衛教簡報</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --teal: #0F766E;
+    --teal-soft: #E6F4F1;
+    --coral: #C2410C;
+    --coral-soft: #FFF1EB;
+    --amber-soft: #FEF3C7;
+    --ivory: #F8FAFC;
+    --surface: #FFFFFF;
+    --ink: #1E293B;
+    --slate: #475569;
+    --muted: #64748B;
+    --border: #CBD5E1;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; width: 100%;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    background: #0F172A; color: var(--ink); overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: rgba(255,255,255,0.12); z-index: 100; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #14B8A6, #38BDF8); width: 10%; transition: width 0.35s ease; }
+
+  .deck-stage { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px 20px 68px 20px; }
+  .slide {
+    display: none; width: min(1320px, 100%); height: min(760px, 100%);
+    background: var(--ivory); border-radius: 18px;
+    box-shadow: 0 12px 36px rgba(15,23,42,0.18);
+    overflow: hidden; flex-direction: column; position: relative;
+  }
+  .slide.active { display: flex; }
+
+  /* Cover */
+  .slide.cover { background: linear-gradient(135deg, #102440 0%, #1B365D 60%, #115E59 100%); color: #FFF; flex-direction: row; }
+  .cover-s1 { width: 22px; background: #14B8A6; flex-shrink: 0; }
+  .cover-s2 { width: 7px; background: #F97316; flex-shrink: 0; }
+  .cover-body { flex: 1; padding: 50px 60px 38px 54px; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-kicker { color: #5EEAD4; font-size: 16px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 12px; }
+  .cover-title { font-size: clamp(28px, 3.2vw, 44px); font-weight: 800; line-height: 1.22; margin-bottom: 16px; }
+  .cover-sub { color: #E2E8F0; font-size: 17px; line-height: 1.55; max-width: 960px; }
+  .cover-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0; }
+  .cover-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(94,234,212,0.35); border-radius: 12px; padding: 18px; cursor: pointer; transition: all 0.2s; }
+  .cover-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.15); }
+  .cover-card h4 { color: #5EEAD4; font-size: 16px; margin-bottom: 8px; }
+  .cover-card p { color: #F1F5F9; font-size: 13.5px; line-height: 1.45; }
+  .cover-meta { display: flex; justify-content: space-between; color: #94A3B8; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 14px; }
+
+  /* Standard slide */
+  .s-topbar { height: 6px; background: var(--navy); flex-shrink: 0; }
+  .s-header { display: flex; align-items: center; gap: 16px; padding: 15px 36px 12px 36px; border-bottom: 1.5px solid var(--border); background: var(--surface); flex-shrink: 0; }
+  .badge { background: var(--teal); color: #FFF; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+  .badge.coral { background: var(--coral); }
+  .badge.navy { background: var(--navy); }
+  .s-title { font-size: clamp(19px, 1.9vw, 25px); font-weight: 800; color: var(--navy); }
+  .s-main { flex: 1; padding: 18px 36px 14px 36px; display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow-y: auto; }
+  .row { display: flex; gap: 18px; flex: 1; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+
+  .fig-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 10px 14px 8px 14px; display: flex; flex-direction: column; min-height: 0; position: relative; }
+  .fig-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: zoom-in; position: relative; }
+  .fig-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.2s; }
+  .fig-wrap:hover img { transform: scale(1.015); }
+  .zoom-pill { position: absolute; top: 8px; right: 8px; background: rgba(15,23,42,0.72); color: #FFF; font-size: 11.5px; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+  .fig-cap { font-size: 12.3px; color: var(--slate); text-align: center; margin-top: 6px; line-height: 1.35; }
+
+  .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px 18px 14px 22px; position: relative; display: flex; flex-direction: column; justify-content: center; }
+  .card::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 6px; border-radius: 0 4px 4px 0; background: var(--teal); }
+  .card.coral::before { background: var(--coral); }
+  .card.navy::before { background: var(--navy); }
+  .card h3 { font-size: 16.5px; font-weight: 800; color: var(--teal); margin-bottom: 8px; }
+  .card.coral h3 { color: var(--coral); }
+  .card.navy h3 { color: var(--navy); }
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .bullets li { font-size: 13.8px; line-height: 1.45; color: var(--ink); }
+  .bullets li strong { color: var(--navy); }
+
+  .banner { border-radius: var(--radius); padding: 12px 18px; border: 1.5px solid var(--teal); background: var(--teal-soft); font-size: 13.8px; line-height: 1.45; }
+  .banner.coral { border-color: var(--coral); background: var(--coral-soft); }
+  .banner.amber { border-color: #D97706; background: var(--amber-soft); }
+  .banner .blabel { font-weight: 800; color: var(--teal); }
+  .banner.coral .blabel { color: var(--coral); }
+  .banner.amber .blabel { color: #B45309; }
+
+  table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+  th { background: var(--navy); color: #FFF; font-size: 13.2px; font-weight: 700; padding: 9px 12px; text-align: left; }
+  td { font-size: 13px; line-height: 1.4; padding: 8px 12px; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+  td:first-child { font-weight: 700; color: var(--navy); }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  /* Interactive Brain Aging Risk Calculator (Slide 8) */
+  .sim-wrap { display: grid; grid-template-columns: 1.15fr 1.15fr; gap: 18px; flex: 1; min-height: 0; }
+  .sim-panel { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .risk-group-title { font-size: 13.5px; font-weight: 800; color: var(--navy); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+  .risk-group-title span { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .chk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .chk-btn {
+    border: 1.5px solid var(--border); background: #F8FAFC; border-radius: 10px;
+    padding: 8px 10px; cursor: pointer; font-family: inherit; text-align: left;
+    transition: all 0.15s; display: flex; align-items: flex-start; gap: 8px;
+  }
+  .chk-btn:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .chk-btn.on { border-color: var(--coral); background: var(--coral-soft); }
+  .chk-box { width: 17px; height: 17px; border-radius: 5px; border: 2px solid #94A3B8; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #FFF; }
+  .chk-btn.on .chk-box { background: var(--coral); border-color: var(--coral); }
+  .chk-txt strong { display: block; font-size: 13px; color: var(--navy); line-height: 1.25; }
+  .chk-txt small { display: block; font-size: 11.2px; color: var(--slate); margin-top: 2px; line-height: 1.25; }
+  .sim-out { background: var(--surface); border: 2px solid var(--teal); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .sim-badge { display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 14.5px; font-weight: 800; width: fit-content; }
+  .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sim-stat { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .sim-stat small { display: block; color: var(--muted); font-size: 11.5px; margin-bottom: 3px; }
+  .sim-stat strong { font-size: 15px; color: var(--navy); line-height: 1.3; }
+  .reset-link { background: none; border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 12px; color: var(--slate); cursor: pointer; font-family: inherit; }
+  .reset-link:hover { border-color: var(--navy); color: var(--navy); }
+
+  /* Quiz (Slide 9) */
+  .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; }
+  .q-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .q-card h4 { font-size: 14.2px; color: var(--navy); line-height: 1.38; }
+  .q-opt { text-align: left; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 8px 10px; font-size: 12.8px; cursor: pointer; font-family: inherit; color: var(--ink); transition: all 0.15s; line-height: 1.35; }
+  .q-opt:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .q-opt.correct { border-color: #059669; background: #D1FAE5; color: #065F46; font-weight: 700; }
+  .q-opt.wrong { border-color: #DC2626; background: #FEE2E2; color: #991B1B; }
+  .q-fb { font-size: 12.3px; line-height: 1.4; color: var(--slate); display: none; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .q-fb.show { display: block; }
+
+  .s-footer { height: 40px; padding: 0 36px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 11.3px; color: var(--muted); background: var(--surface); flex-shrink: 0; }
+  .pnum { font-weight: 800; color: var(--navy); font-size: 12.5px; }
+
+  .controls { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.92); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 6px 14px; display: flex; align-items: center; gap: 8px; z-index: 120; color: #F8FAFC; font-size: 13px; }
+  .ctrl-btn { background: rgba(255,255,255,0.1); color: #FFF; border: none; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .ctrl-btn:hover { background: rgba(20,184,166,0.55); }
+  .ctrl-btn.active { background: var(--teal); }
+  .ctrl-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.2); }
+
+  .notes-drawer { position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); width: min(1000px, 92vw); max-height: 210px; overflow-y: auto; background: rgba(15,23,42,0.96); color: #F1F5F9; border: 1px solid rgba(94,234,212,0.45); border-radius: 14px; padding: 16px 22px; z-index: 115; display: none; }
+  .notes-drawer.open { display: block; }
+  .notes-drawer h5 { color: #5EEAD4; font-size: 13px; margin-bottom: 6px; }
+  .notes-drawer p { font-size: 14.5px; line-height: 1.6; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(15,23,42,0.92); z-index: 200; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 28px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 82vh; background: #FFF; border-radius: 12px; padding: 10px; }
+  .lightbox-cap { color: #E2E8F0; font-size: 14px; margin-top: 12px; text-align: center; max-width: 960px; }
+
+  .grid-modal { position: fixed; inset: 0; background: rgba(15,23,42,0.94); z-index: 180; display: none; padding: 40px; overflow-y: auto; }
+  .grid-modal.open { display: block; }
+  .grid-list { max-width: 1100px; margin: 20px auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .grid-item { background: #1E293B; border: 1.5px solid #334155; border-radius: 12px; padding: 16px; color: #F8FAFC; cursor: pointer; }
+  .grid-item:hover, .grid-item.cur { border-color: #14B8A6; background: #134E4A; }
+  .grid-item .gnum { color: #5EEAD4; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .grid-item .gtitle { font-size: 15px; font-weight: 700; }
+
+  /* Video capture mode (?video=1) */
+  body.video-mode { background: var(--ivory); }
+  body.video-mode .progress-track, body.video-mode .controls, body.video-mode .notes-drawer, body.video-mode .zoom-pill { display: none !important; }
+  body.video-mode .deck-stage { padding: 0; width: 100vw; height: 100vh; }
+  body.video-mode .slide { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+
+  @media print {
+    body { background: #FFF; overflow: visible; }
+    .progress-track, .controls, .notes-drawer, .lightbox, .grid-modal, .zoom-pill { display: none !important; }
+    .deck-stage { display: block; padding: 0; height: auto; }
+    .slide { display: flex !important; width: 100%; height: 100vh; page-break-after: always; box-shadow: none; border-radius: 0; }
+  }
+
+  #btnAudio, #btnAuto, #btnSpeed, .ctrl-audio-sep { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="deck-stage">
+
+  <!-- ==================== S01 COVER ==================== -->
+  <section class="slide cover active" data-title="封面：哪些日常習慣讓大腦提早變老？"
+    data-notes="大家好！很多人以為大腦退化只是年紀大了的自然現象，但二零二三到二零二六年最新國際大型研究告訴我們：日常的代謝三高、慢性發炎、女性提早停經與長期睡眠不足，都在悄悄把我們的大腦年齡往前推！今天我們用十分鐘，搭配國際頂尖期刊的真實原圖、大腦老化風險自評計分器，以及常見護腦迷思測驗，帶大家一次搞懂：哪些習慣最傷腦？又該把力氣花在哪些真正有科學實證的護腦行動上！">
+    <div class="cover-s1"></div>
+    <div class="cover-s2"></div>
+    <div class="cover-body">
+      <div>
+        <div class="cover-kicker">大眾醫學衛教｜日常護腦與加速腦老化實證解析</div>
+        <h1 class="cover-title">哪些日常習慣讓大腦「提早變老」？<br>三高代謝、更年期、睡眠與動腦迷思</h1>
+        <p class="cover-sub">
+          健檢數字還沒紅字，大腦就已經在加速老化了嗎？<br>
+          透過 2023–2026 年國際頂尖期刊真實原圖、大腦老化風險自評計分器與 3 題迷思破解，帶您看懂科學實證的護腦防線。
+        </p>
+      </div>
+      <div class="cover-grid">
+        <div class="cover-card" onclick="goSlide(1)">
+          <h4>01 三高與大腦年齡</h4>
+          <p>英國 2.7 萬人 MRI 揭密：三高疊加如何讓大腦多老 2.8 歲？</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(3)">
+          <h4>02 發炎與女性更年期</h4>
+          <p>體內慢性發炎如何傷腦？早停經女性為何最該顧「腦白質血管」？</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(5)">
+          <h4>03 睡眠與動腦／生酮</h4>
+          <p>失眠為何堆毒蛋白？填字遊戲有效嗎？生酮與椰子油能防失智嗎？</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(7)">
+          <h4>04 風險自評與測驗</h4>
+          <p>動手算算您的大腦老化風險，並用 3 題快問快答破解日常迷思！</p>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>📚 本簡報所有科學圖片皆取材自國際同行審查期刊原圖（零合成圖），每頁附完整出處與 DOI</span>
+        <span>🔊 鍵盤 ← → 換頁 ｜ 點擊圖片可放大</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S02 METS DOSE-RESPONSE (DOVE 2026 FIG 2) ==================== -->
+  <section class="slide" data-title="三高疊加效應：每多一項，大腦多老半歲！"
+    data-notes="先來看二零二六年發表在《阿茲海默症與失智症》期刊的超大型研究！科學家分析了英國生物樣本庫兩萬七千三百七十五名中老年人的六種多模態腦部核磁共振，用機器學習算出每個人的「大腦年齡差距」，也就是大腦看起來比實際年齡老幾歲。請看左邊這張原圖：最左邊沒有任何三高代謝異常的人，大腦還比實際年齡年輕零點四八歲；但隨著高血壓、高血糖、腰圍粗、三酸甘油酯高與好膽固醇低一項一項疊加上去，大腦年齡差距呈現明顯的階梯式上升！每多一項異常，大腦就多老零點五一歲；五項全滿的人，大腦平均比實際老了兩點三到兩點八歲！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">01 三高與大腦年齡</span>
+      <h2 class="s-title">三高疊加效應：每多一項代謝異常，大腦就提早老 0.51 歲！</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.25;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/dove2026_fig2_mets_upset.png" alt="Dove 2026 Fig 2">
+          </div>
+          <div class="fig-cap">原圖：UK Biobank 27,375 人多模態 MRI 分析——5 項代謝危險因子疊加越多，大腦年齡差距（BAG）從 −0.4 歲一路攀升至 +2.8 歲</div>
+        </div>
+        <div class="col" style="flex: 1;">
+          <div class="card" style="flex: 1;">
+            <h3>什麼是「大腦年齡差距（BAG）」？</h3>
+            <ul class="bullets">
+              <li>● <strong>白話定義：</strong>用 6 種 MRI（腦容量、白質血管傷痕、功能連結）算出大腦外觀年齡；<strong>正值代表比實際更老，負值代表更年輕</strong>。</li>
+              <li>● <strong>階梯式「木桶效應」：</strong>0 項異常者大腦比實際<strong>年輕 0.48 歲</strong>；確診代謝症候群（≥3 項）平均<strong>多老 1.13 歲</strong>；5 項全滿平均<strong>多老 2.30 歲</strong>（特定組合最高 +2.8 歲）。</li>
+              <li>● <strong>最傷腦的單項與組合：</strong>單項以<strong>高血壓（+1.10 年）</strong>與<strong>高血糖（+1.08 年）</strong>傷害最大；同時合併「高血糖＋高血壓＋低 HDL」最傷腦！</li>
+            </ul>
+          </div>
+          <div class="banner coral">
+            <span class="blabel">💡 關鍵啟示：</span>控制三高不只是保護心臟，更是在幫大腦「凍齡」！而且不能只顧單一數字，必須多項一起管。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Dove A et al. <em>Alzheimer's &amp; Dementia</em> (2026) Fig. 2 | DOI: 10.1002/alz.71563（N = 27,375，平均追蹤 8.9 年）</span>
+      <span class="pnum">02 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S03 SUBCLINICAL THRESHOLDS (DOVE 2026 FIG 1) ==================== -->
+  <section class="slide" data-title="還沒確診糖尿病，大腦就先變老？看懂隱藏警戒線"
+    data-notes="很多人做完健檢會說：我的糖化血色素才五點六，還沒到糖尿病標準六點五，應該很安全吧？請看同一篇研究的第一張原圖，它畫出了六項健檢數值與大腦年齡差距的連續曲線！你會嚇一跳：糖化血色素只要超過百分之五點五、腰圍只要超過九十公分、好膽固醇只要低於六十，紅色曲線就開始明顯往上翹！而收縮壓、舒張壓和三酸甘油酯更是呈直線上升，完全沒有「低於紅字就保證安全」的緩衝區。這提醒我們：護腦不能等到確診慢性病才開始，數值進入臨界區就該提早調整飲食與運動！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">01 三高與大腦年齡</span>
+      <h2 class="s-title">還沒確診慢性病，大腦就在變老？——看懂 6 大數值的「隱形警戒線」</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="height: 292px;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/dove2026_fig1_mets_splines.png" alt="Dove 2026 Fig 1">
+        </div>
+        <div class="fig-cap">原圖：6 項連續代謝指標與大腦年齡差距（BAG）曲線——腰圍 ≥90 cm、HbA1c ≥5.5%、HDL &lt;60 mg/dL 即見陡升拐點；血壓與三酸甘油酯呈線性上升</div>
+      </div>
+      <table>
+        <thead><tr><th>健檢指標</th><th>傳統臨床診斷切點</th><th>大腦開始加速老化拐點（Dove 2026）</th><th>給台灣民眾的護腦解讀</th></tr></thead>
+        <tbody>
+          <tr><td>腰圍（中央肥胖）</td><td>台灣國健署：男 ≥90 / 女 ≥80 cm</td><td><strong>約 ≥ 90 cm 起急遽上升（非線性）</strong></td><td>與台灣亞裔標準高度吻合，啤酒肚就是傷腦警訊</td></tr>
+          <tr><td>糖化血色素 HbA1c</td><td>糖尿病 ≥6.5%；前期 ≥5.7%</td><td><strong>≥ 5.5% 起斜率陡升（非線性）</strong></td><td>還沒到糖尿病前期，血糖偏高就已悄悄傷腦</td></tr>
+          <tr><td>好膽固醇 HDL-C</td><td>男 &lt;40 / 女 &lt;50 mg/dL</td><td><strong>&lt; 60 mg/dL 以下風險擴大</strong></td><td>規律有氧運動與好油脂有助維持較高 HDL</td></tr>
+          <tr><td>血壓 ＆ 三酸甘油酯</td><td>血壓 ≥130/85；TG ≥150 mg/dL</td><td><strong>正向線性上升（無安全下限）</strong></td><td>數值越高大腦越老，穩定控壓減糖越早越好</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="s-footer">
+      <span>出處：Dove A et al. <em>Alzheimer's &amp; Dementia</em> (2026) Fig. 1 | DOI: 10.1002/alz.71563；腰圍標準參考衛福部國健署代謝症候群定義</span>
+      <span class="pnum">03 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S04 METABOLOMICS MEDIATION (DOVE 2026 FIG 4) ==================== -->
+  <section class="slide" data-title="肚子大如何傷到頭頂大腦？血液裡的三大黑手"
+    data-notes="三高與內臟脂肪明明長在肚子和血管裡，為什麼會讓頭頂的大腦提早變老？研究團隊進一步分析了其中一萬六千九百零四人的核磁共振血液代謝物，找到了三個把傷害傳遞到大腦的關鍵橋樑！請看左邊這張中介分析原圖：第一大黑手是「多不飽和脂肪酸相對比例下降」，單靠 PUFA 比例和 Omega-6 比例就解釋了百分之十六點五與十四的腦老化效應；第二大黑手是全身性慢性低度發炎指標 GlycA，佔了百分之十一點一；第三是致動脈硬化的載脂蛋白 ApoB 家族。這代表三高傷腦不只是血管塞住，更是一場全身發炎與好油比例失衡的系統性退化！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">02 發炎與女性更年期</span>
+      <h2 class="s-title">三高如何跨界傷害大腦？——1.6 萬人血液揭密「三大加速老化黑手」</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.15;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/dove2026_fig4_mediation.png" alt="Dove 2026 Fig 4">
+          </div>
+          <div class="fig-cap">原圖：MetS → 血漿代謝物 → 大腦年齡差距（BAG）中介分析——PUFA%（16.5%）、Ω-6%（14.0%）與發炎指標 GlycA（11.1%）高居前三</div>
+        </div>
+        <div class="col" style="flex: 1.05;">
+          <div class="card navy" style="flex: 1;">
+            <h3>連結「肚子三高」與「大腦變老」的三座橋樑</h3>
+            <ul class="bullets">
+              <li>● <strong>1. 好脂肪酸比例被稀釋（PUFA% 16.5%、Ω-6% 14.0%）：</strong>神經細胞膜與髓鞘需要多不飽和脂肪酸修補；當代謝紊亂與飽和脂肪（SFA% 6.1%）暴增時，好脂肪酸的<strong>相對佔比</strong>被嚴重稀釋。</li>
+              <li>● <strong>2. 全身慢性低度發炎（GlycA 11.1%）：</strong>內臟脂肪持續釋放發炎因子，長期刺激血腦障壁與腦內免疫細胞，加速神經網絡退化。</li>
+              <li>● <strong>3. 動脈硬化微血管損傷（ApoB/ApoA1 7.4%、ApoB 3.9%）：</strong>致硬化脂蛋白損害腦部微血管內皮，減少腦部養分輸送。</li>
+            </ul>
+          </div>
+          <div class="banner amber">
+            <span class="blabel">⚠️ 別買錯解方：</span>這<strong>不代表</strong>猛吞高劑量保健油膠囊就能防老！研究指出問題在於整體血脂過高造成「比例失衡」，根本解方仍是<strong>減腰圍、少飽和脂肪、規律運動與控三高</strong>。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Dove A et al. <em>Alzheimer's &amp; Dementia</em> (2026) Fig. 4 | DOI: 10.1002/alz.71563（血漿 NMR 代謝組學子世代 N = 16,904）</span>
+      <span class="pnum">04 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S05 MENOPAUSE & BRAIN WHITE MATTER (CAMPAGNA 2026 FIG 3) ==================== -->
+  <section class="slide" data-title="女性早停經傷大腦？18 年追蹤翻轉傳統迷思"
+    data-notes="接下來看女性朋友最關心的更年期議題！二零二六年八月發表在《JAMA Network Open》的大型研究，整合兩大世代共兩千六百零三位高齡女性、追蹤長達十八年，並結合七百七十四人的序列腦部核磁共振與一千兩百八十七例死後腦病理！結果顛覆了大家原本的想像：每提早十年停經，臨床阿茲海默症發病確實提早約一點八年，情節記憶衰退也較快；但看死後腦病理，早停經並沒有增加類澱粉斑塊或 Tau 纏結！真正劇烈增加的，是右邊 B 圖裡自然早停經女性的「腦白質高訊號」，也就是腦小血管缺血留下的痕跡，十年內多累積了約百分之十五！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">02 發炎與女性更年期</span>
+      <h2 class="s-title">女性早停經為何較易失智？——18 年追蹤翻轉迷思：傷的是「腦白質血管」！</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="height: 290px;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/campagna2026_fig3_menopause_wmhv.png" alt="Campagna 2026 Fig 3">
+        </div>
+        <div class="fig-cap">原圖：(A) 全體女性全腦體積（TBV）萎縮差異極微（f² = 0.013）；(B) 自然早停經女性（≤45 歲）晚年腦白質高訊號（WMHV）累積顯著加速（f² = 0.30, P &lt; .001）</div>
+      </div>
+      <div class="row">
+        <div class="card" style="flex: 1.35;">
+          <h3>2,603 位女性、18 年追蹤給家屬的三個關鍵真相</h3>
+          <ul class="bullets">
+            <li>● <strong>早停經確實影響晚年記憶：</strong>停經每提早 10 年，阿茲海默臨床發病約提前 <strong>1.8 年</strong>，且<strong>情節記憶</strong>退化較快（手術停經組發病提前更明顯）。</li>
+            <li>● <strong>不是堆更多斑塊，而是腦小血管受損：</strong>1,287 例死後病理顯示早停經<strong>未增加</strong>類澱粉／Tau 病理（ADNC），但自然停經每早 5 年，晚年十年內<strong>腦白質高訊號（WMHV）多累積約 15%</strong>！</li>
+            <li>● <strong>荷爾蒙療法（MHT）不是萬靈丹：</strong>研究中未見停經荷爾蒙治療能逆轉或減緩晚年白質病變軌跡。</li>
+          </ul>
+        </div>
+        <div class="banner coral" style="flex: 0.95;">
+          <div class="blabel">🩺 給早停經女性的護腦行動</div>
+          <p style="margin-top:6px;">若在 <strong>45 歲前自然停經</strong>或曾接受婦科切除手術，請把重點放在<strong>提早嚴格控血壓、血糖、血脂與規律運動</strong>，保護腦部微血管，這比晚年才想補荷爾蒙更有實質幫助！</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Campagna et al. <em>JAMA Network Open</em> (2026) 9(8):e2630973, Fig. 3 | DOI: 10.1001/jamanetworkopen.2026.30973</span>
+      <span class="pnum">05 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S06 SLEEP & OREXIN (LUCEY 2023 FIG 8) ==================== -->
+  <section class="slide" data-title="熬夜睡不好為何傷腦？能靠助眠藥預防失智嗎？"
+    data-notes="睡眠不足也是現代人讓大腦提早老化的隱形殺手！過去人體睡眠剝奪研究已經證實，只要熬夜不睡，腦脊液裡的 A beta 與 Tau 蛋白就會急升百分之三十到五十。二零二三年發表在《神經學年鑑》的人體隨機對照試驗，更進一步測試了阻斷清醒荷爾蒙「食慾素」的新型助眠藥 Suvorexant。看左邊這張三十六小時監測原圖：綠色線是二十毫克組，服藥後腦脊液裡的 A beta 比安慰劑下降了約兩成到四成，pT181 比值也下降五到十個百分點！但請注意：這只是三十六小時的短期機制訊號，沒有證實能防失智，千萬不要為了護腦自己亂吃安眠藥！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">03 睡眠與動腦／生酮</span>
+      <h2 class="s-title">睡眠如何影響大腦「清垃圾」？——看懂食慾素睡眠試驗與用藥警語</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.25;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/lucey2023_fig8_sleep_orexin.png" alt="Lucey 2023 Fig 8">
+          </div>
+          <div class="fig-cap">原圖：36 小時密集腦脊液採樣（N = 38）——Suvorexant 20 mg（綠線）較安慰劑短期降低 Aβ38/40/42 約 20–40%、pT181/T181 約 5–10%；10 mg（藍線）變化極小</div>
+        </div>
+        <div class="col" style="flex: 1;">
+          <div class="card" style="flex: 1;">
+            <h3>睡眠、清醒訊號與阿茲海默蛋白的關聯</h3>
+            <ul class="bullets">
+              <li>● <strong>熬夜的代價：</strong>過去人體研究顯示，睡眠剝奪會讓腦脊液 Aβ 與 Tau 濃度飆升 <strong>30%–50%</strong>，且長期睡眠不佳也與大腦年齡提早老化約 <strong>0.99 年</strong>有關。</li>
+              <li>● <strong>Lucey 2023 試驗發現：</strong>調控清醒系統（Orexin 受體拮抗劑 20 mg）可在 36 小時內短期降低腦脊液 Aβ 與 pT181/T181，但 <strong>pT217/T217 無顯著變化</strong>。</li>
+              <li>● <strong>自然好眠才是王道：</strong>固定作息、白天曬太陽運動、睡前遠離藍光，若有打呼憋氣（睡眠呼吸中止症）更要及早就醫治療！</li>
+            </ul>
+          </div>
+          <div class="banner coral">
+            <span class="blabel">🚫 重要臨床警語：</span>Lucey 2023 僅為 38 人、36 小時的「機制探索試驗」，<strong>沒有認知或斑塊減少證據</strong>，絕不可把安眠藥當成預防失智的處方或保健品！
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Lucey BP et al. <em>Annals of Neurology</em> (2023) Fig. 8 | DOI: 10.1002/ana.26641；睡眠與 BAG 數據引用自 Dove et al. (2026) 討論</span>
+      <span class="pnum">06 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S07 COGNITIVE TRAINING & KETONE MYTHS ==================== -->
+  <section class="slide" data-title="動腦遊戲、生酮飲食與椰子油：哪些有實證、哪些是迷思？"
+    data-notes="除了三高、更年期與睡眠，門診家屬最愛問的還有兩件事：第一，每天玩填字遊戲或數獨真的能防失智嗎？第二，網路上說吃生酮飲食、喝 MCT 油或椰子油可以給大腦換燃料，到底要不要試？這張表幫大家把二零二三到二零二五年的實證醫學一次攤開！填字遊戲在 COGIT-1 試驗表現優於電腦化訓練，目前 COGIT-2 正透過七十八週大型隨機試驗驗證高劑量每週四題的效果，安全又值得做；但生酮飲食與 MCT 油目前只有極小型短期研究，至於初榨椰子油更缺乏人體防失智證據，飽和脂肪又高，千萬別當神油狂喝！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">03 睡眠與動腦／生酮</span>
+      <h2 class="s-title">動腦遊戲、生酮飲食與椰子油：哪些有實證？哪些只是過度炒作？</h2>
+    </div>
+    <div class="s-main">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">熱門護腦方法</th>
+            <th style="width:28%;">代表性科學研究</th>
+            <th style="width:28%;">目前已知實證結果</th>
+            <th style="width:26%;">給民眾的實用建議</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>填字遊戲／<br>高挑戰動腦訓練</strong></td>
+            <td><strong>COGIT-2 多中心 RCT</strong><br>（Wang et al. 2025, N = 240 MCI，追蹤 78 週＋驗 p-tau217）</td>
+            <td>前作 COGIT-1 顯示填字遊戲在認知與減緩腦萎縮優於電腦化訓練；COGIT-2 正驗證每週 4 題高劑量效益。</td>
+            <td><strong>🟢 推薦日常輔助</strong><br>安全零風險！關鍵是選「有點難度、需動腦」的新學習，搭配社交更佳。</td>
+          </tr>
+          <tr>
+            <td><strong>改良地中海<br>生酮飲食（MMKD）</strong></td>
+            <td><strong>Ramezani et al. 2023 綜述</strong><br>（人類試驗僅 N = 11–20、6 週）</td>
+            <td>小型短期研究見腦脊液 Aβ42 上升、MCI 組 t-tau/NFL 下降，但樣本極小、無長期防失智證據。</td>
+            <td><strong>🟡 屬研究階段，勿自行極端執行</strong><br>長輩嚴格限醣易有營養不良、掉體重、血脂飆高與共病風險。</td>
+          </tr>
+          <tr>
+            <td><strong>MCT 油／生酮型<br>中鏈三酸甘油酯</strong></td>
+            <td><strong>Ramezani et al. 2023 綜述</strong><br>（3–6 個月小型認知／發炎研究）</td>
+            <td>酮體可作為腦部替代燃料，少數研究見短期認知改善，但缺核心 AD 病理與長期硬終點。</td>
+            <td><strong>🟡 僅可作營養輔助思考</strong><br>非失智治療藥物；需留意腹瀉腸胃不適與血脂變化。</td>
+          </tr>
+          <tr>
+            <td><strong>初榨椰子油（VCO）<br>防失智偏方</strong></td>
+            <td><strong>Ramezani et al. 2023 綜述</strong><br>（幾乎僅限體外細胞實驗）</td>
+            <td>僅在培養皿見降低 Aβ 毒性，<strong>缺乏可靠的人體隨機臨床試驗</strong>證實可防失智。</td>
+            <td><strong>🔴 不建議當護腦神藥飲用</strong><br>飽和脂肪含量高，過量反可能拉高壞膽固醇與 SFA%！</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="row" style="flex: 0.65;">
+        <div class="banner" style="flex: 1;">
+          <span class="blabel">🥗 飲食護腦黃金原則：</span>與其花大錢買單一「神油」或做極端生酮，不如回歸<strong>地中海／麥得（MIND）飲食</strong>——多深綠蔬菜、莓果、堅果、魚類與橄欖油，減少精製糖與飽和脂肪，正好同步改善前面提到的 <strong>PUFA% 比例與發炎指標 GlycA</strong>！
+        </div>
+        <div class="banner amber" style="flex: 0.85;">
+          <span class="blabel">🏃 動腦也要動身體：</span>單靠滑手機不算動腦；將<strong>每週 150 分鐘中強度運動＋有挑戰性的認知活動＋人際互動</strong>結合，才是實證最強的大腦儲備處方。
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Wang LA et al. <em>Int J Clin Trials</em> (2025) COGIT-2；Ramezani M et al. <em>Frontiers in Neuroscience</em> (2023) 17:1297984 | DOI: 10.3389/fnins.2023.1297984</span>
+      <span class="pnum">07 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S08 INTERACTIVE RISK CALCULATOR ==================== -->
+  <section class="slide" data-title="互動工具：大腦老化風險自評計分器"
+    data-notes="接下來請大家動手點點看這個「大腦老化風險自評計分器」！左邊我們整理了今天講到的五大代謝指標，還有長期睡眠不足、運動量不夠，以及女性四十五歲前早停經這幾項實證因子。只要點擊勾選符合您或長輩目前狀況的項目，右邊就會根據英國生物樣本庫的實證數據，即時估算代謝相關的大腦年齡差距參考值，並且排出您最該優先改善的前三項護腦行動！趕快試著點點看吧！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">04 互動風險自評</span>
+      <h2 class="s-title">🎛️ 互動計分器：勾選日常狀況，看看您的大腦有沒有「提早變老」風險？</h2>
+    </div>
+    <div class="s-main">
+      <div class="sim-wrap">
+        <div class="sim-panel">
+          <div class="risk-group-title">
+            <span>① 代謝三高指標（依 Dove 2026，每項約加速 +0.51 歲）</span>
+            <button class="reset-link" onclick="resetCalc()">↺ 重設</button>
+          </div>
+          <div class="chk-grid">
+            <button class="chk-btn on" data-key="waist" data-mets="1" onclick="toggleRisk(this)">
+              <span class="chk-box">✓</span>
+              <span class="chk-txt"><strong>腰圍超標</strong><small>男 ≥90 cm ／ 女 ≥80 cm</small></span>
+            </button>
+            <button class="chk-btn on" data-key="bp" data-mets="1" onclick="toggleRisk(this)">
+              <span class="chk-box">✓</span>
+              <span class="chk-txt"><strong>血壓偏高</strong><small>≥130/85 mmHg 或用藥中</small></span>
+            </button>
+            <button class="chk-btn" data-key="a1c" data-mets="1" onclick="toggleRisk(this)">
+              <span class="chk-box"></span>
+              <span class="chk-txt"><strong>血糖進入警戒區</strong><small>HbA1c ≥5.5% 或糖尿病</small></span>
+            </button>
+            <button class="chk-btn" data-key="tg" data-mets="1" onclick="toggleRisk(this)">
+              <span class="chk-box"></span>
+              <span class="chk-txt"><strong>三酸甘油酯偏高</strong><small>TG ≥150 mg/dL</small></span>
+            </button>
+            <button class="chk-btn" data-key="hdl" data-mets="1" onclick="toggleRisk(this)" style="grid-column: span 2;">
+              <span class="chk-box"></span>
+              <span class="chk-txt"><strong>好膽固醇 HDL 偏低</strong><small>低於 60 mg/dL（臨床標準：男 &lt;40 / 女 &lt;50 mg/dL）</small></span>
+            </button>
+          </div>
+
+          <div class="risk-group-title" style="margin-top:4px;">
+            <span>② 睡眠、運動與女性荷爾蒙史（加乘風險因子）</span>
+          </div>
+          <div class="chk-grid">
+            <button class="chk-btn on" data-key="sleep" data-mets="0" onclick="toggleRisk(this)">
+              <span class="chk-box">✓</span>
+              <span class="chk-txt"><strong>長期睡不好／熬夜</strong><small>每晚 &lt;6 小時、失眠或打呼憋氣</small></span>
+            </button>
+            <button class="chk-btn" data-key="exercise" data-mets="0" onclick="toggleRisk(this)">
+              <span class="chk-box"></span>
+              <span class="chk-txt"><strong>久坐缺乏運動</strong><small>每週中強度運動 &lt;150 分鐘</small></span>
+            </button>
+            <button class="chk-btn" data-key="menopause" data-mets="0" onclick="toggleRisk(this)" style="grid-column: span 2;">
+              <span class="chk-box"></span>
+              <span class="chk-txt"><strong>女性 45 歲前早停經（自然或手術）</strong><small>晚年腦白質小血管病變（WMHV）累積加速警訊</small></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sim-out" id="calcOut">
+          <div>
+            <div class="sim-badge" id="calcBadge" style="background:#FEF3C7; color:#92400E;">🟡 輕至中度加速老化警戒</div>
+            <h3 id="calcHead" style="font-size:19.5px; color:var(--navy); margin-top:8px;">已累積 2 項代謝異常＋1 項生活因子</h3>
+          </div>
+          <div class="sim-grid">
+            <div class="sim-stat">
+              <small>代謝相關大腦年齡差距參考（Dove 2026）</small>
+              <strong id="calcBag">約 +0.54 歲（比 0 項者多老約 1.0 歲）</strong>
+            </div>
+            <div class="sim-stat">
+              <small>附加生活／血管風險提醒</small>
+              <strong id="calcExtra">不良睡眠文獻參考另與 +0.99 歲腦老化相關</strong>
+            </div>
+          </div>
+          <div class="card" style="padding:12px 16px 12px 20px;">
+            <h3 style="font-size:14.5px; margin-bottom:6px;">🎯 您的專屬優先護腦行動</h3>
+            <ul class="bullets" id="calcActions" style="gap:5px;">
+              <li>● 量測居家血壓（722 原則），目標穩定控制減少腦微血管衝擊。</li>
+              <li>● 透過減糖、減飽和脂肪與有氧運動縮減腰圍，降低慢性發炎 GlycA。</li>
+              <li>● 固定就寢時間，若有打呼嗜睡請至睡眠門診評估呼吸中止症。</li>
+            </ul>
+          </div>
+          <div class="banner" style="padding:9px 14px; font-size:12.5px;">
+            <span class="blabel">📌 衛教說明：</span>本工具依族群研究平均值做衛教自評，<strong>非個人醫療診斷</strong>；若已有三高或記憶困擾，請與醫師討論個別化目標。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>計分依據：Dove A et al. <em>Alzheimers Dement</em> (2026); Campagna et al. <em>JAMA Netw Open</em> (2026); Lucey BP et al. <em>Ann Neurol</em> (2023)</span>
+      <span class="pnum">08 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S09 INTERACTIVE QUIZ ==================== -->
+  <section class="slide" data-title="日常護腦 3 大迷思：互動快問快答"
+    data-notes="最後我們用三個家屬在診間最常問的迷思，來做互動快問快答！第一題：健檢糖化血色素五點六、腰圍九十一公分，還沒確診糖尿病，大腦就安全嗎？第二題：聽說助眠藥 Suvorexant 研究能降 A beta，沒失眠該不該請醫師開來吃防失智？第三題：媽媽四十三歲早停經，現在七十歲該優先吃荷爾蒙、喝椰子油，還是嚴格控血壓血糖？快點擊選項看看解析吧！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 迷思破解</span>
+      <h2 class="s-title">門診最常見的 3 大護腦迷思：點擊選項，立刻測驗！</h2>
+    </div>
+    <div class="s-main">
+      <div class="banner" style="padding:10px 18px;">
+        <span class="blabel">🧠 科學護腦心法：</span>真正能保護大腦的不是昂貴偏方或提早吃藥，而是<strong>趁指標還在「臨界灰區」就出手</strong>——控三高、顧睡眠、動身體、勤學習！
+      </div>
+      <div class="quiz-grid">
+        <div class="q-card">
+          <h4>Q1. 陳先生健檢 HbA1c 5.6%、腰圍 91 cm，還沒到糖尿病標準（6.5%），這代表他的大腦很安全嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 是的！只要沒拿到慢性病處方箋，大腦就不會受影響</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 不安全！實證顯示 HbA1c ≥5.5%、腰圍 ≥90 cm 大腦年齡就開始加速老化</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 只要每天多吞兩顆魚油就能完全抵銷</button>
+          <div class="q-fb">✅ <strong>解析：</strong>Dove 2026 樣條曲線證實，大腦結構與功能老化在傳統診斷切點前即已啟動，臨界值就該減糖、運動與減腰圍！</div>
+        </div>
+        <div class="q-card">
+          <h4>Q2. 新聞說助眠藥 Suvorexant 可降腦脊液 Aβ，沒失眠的人能請醫師開來當「防失智保養藥」嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 可以！每天吃 20 mg 就能保證清除腦內斑塊</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">B. 減半吃 10 mg 既安全又一樣有效</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">C. 不可以！該試驗僅 38 人、36 小時短期訊號，並未證實能預防失智</button>
+          <div class="q-fb">✅ <strong>解析：</strong>Lucey 2023 是短期機制研究（無認知或斑塊終點），且 10 mg 無顯著變化；高齡者亂吃助眠藥反增跌倒與嗜睡風險，應專注自然好眠。</div>
+        </div>
+        <div class="q-card">
+          <h4>Q3. 林媽媽 43 歲自然停經，今年 70 歲想預防腦退化，下列哪項最符合最新大型研究建議？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, true)">A. 嚴格控制血壓、血糖與血脂並規律運動，保護腦白質小血管</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">B. 趕快在 70 歲開始補吃女性荷爾蒙來縮小白質病變</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 每天空腹喝兩大匙初榨椰子油當大腦燃料</button>
+          <div class="q-fb">✅ <strong>解析：</strong>Campagna 2026 證實自然早停經主要加速腦白質小血管病變（WMHV），晚年荷爾蒙未見逆轉效果；椰子油缺乏人體防失智證據且飽和脂肪過高。</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>測驗依據：Dove A et al. <em>Alzheimers Dement</em> (2026); Campagna et al. <em>JAMA Netw Open</em> (2026); Lucey BP et al. <em>Ann Neurol</em> (2023); Ramezani M et al. (2023)</span>
+      <span class="pnum">09 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S10 SUMMARY & REFERENCES ==================== -->
+  <section class="slide" data-title="總結與完整學術文獻出處"
+    data-notes="最後用四句話幫大家把今天整支衛教影片打包帶走：第一，三高代謝異常會像疊積木一樣讓大腦提早變老，腰圍九十公分、糖化血色素五點五以上就要提早行動；第二，女性四十五歲前早停經，護腦重點在保護腦白質微血管，積極控壓控糖比晚年補荷爾蒙更關鍵；第三，好好睡覺才能幫大腦清除廢物，但千萬別把助眠藥當預防失智的保健品；第四，有挑戰性的動腦學習與均衡地中海飲食最實在，別迷信單一神油或極端生酮！感謝您的收看，歡迎分享給關心大腦健康的家人朋友！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">總結與出處</span>
+      <h2 class="s-title">4 句話帶走護腦重點 ＆ 本簡報國際期刊原圖與文獻出處</h2>
+    </div>
+    <div class="s-main">
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;">
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>1. 臨界點就控三高</h3>
+          <p style="font-size:13px; line-height:1.45;">每多 1 項代謝異常大腦老 0.51 歲；腰圍 ≥90 cm、HbA1c ≥5.5% 就該提早調整。</p>
+        </div>
+        <div class="card navy" style="padding:12px 14px 12px 18px;">
+          <h3>2. 早停經顧微血管</h3>
+          <p style="font-size:13px; line-height:1.45;">自然早停經加速腦白質小血管病變（+15% WMHV），控壓控糖比晚年補荷爾蒙關鍵。</p>
+        </div>
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>3. 顧好眠別亂吃藥</h3>
+          <p style="font-size:13px; line-height:1.45;">熬夜推升 Aβ／Tau；助眠藥降蛋白僅屬 36 小時機制訊號，不可當預防藥使用。</p>
+        </div>
+        <div class="card coral" style="padding:12px 14px 12px 18px;">
+          <h3>4. 勤動腦少信偏方</h3>
+          <p style="font-size:13px; line-height:1.45;">填字等挑戰學習＋地中海飲食＋運動最穩健；生酮與椰子油皆非證實防失智療法。</p>
+        </div>
+      </div>
+
+      <div style="flex:1; background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:16px 22px; overflow-y:auto;">
+        <h3 style="font-size:15.5px; color:var(--navy); margin-bottom:10px;">📚 本簡報使用之國際期刊原圖與文獻出處（Peer-Reviewed References）</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 26px; font-size:12.5px; line-height:1.48; color:var(--slate);">
+          <div><strong>1.</strong> Dove A, Wang J, Yang R, Sakakibara S, Arvanitakis Z, Schneider A. Metabolic syndrome is associated with accelerated brain aging: multimodal MRI and metabolomics in UK Biobank. <em>Alzheimer's &amp; Dementia</em>. 2026. DOI: <code>10.1002/alz.71563</code>（原圖：Fig. 1, Fig. 2, Fig. 4）</div>
+          <div><strong>4.</strong> Wang LA, et al. Crossword Puzzle Training and Neuroplasticity in Mild Cognitive Impairment (COGIT-2). <em>International Journal of Clinical Trials</em>. 2025.（78 週多中心 MCI 隨機試驗架構）</div>
+          <div><strong>2.</strong> Campagna et al. Age at Menopause and Brain Atrophy Among Older Women. <em>JAMA Network Open</em>. 2026;9(8):e2630973. PMID: 42640635. DOI: <code>10.1001/jamanetworkopen.2026.30973</code>（原圖：Fig. 3）</div>
+          <div><strong>5.</strong> Ramezani M, Fernando M, Eslick S, et al. Ketone bodies mediate alterations in brain energy metabolism and biomarkers of Alzheimer's disease. <em>Frontiers in Neuroscience</em>. 2023;17:1297984. PMID: 38033541. DOI: <code>10.3389/fnins.2023.1297984</code>（生酮／MCT／椰子油證據評析）</div>
+          <div><strong>3.</strong> Lucey BP, Liu H, Toedebusch CD, et al. Suvorexant acutely decreases tau phosphorylation and Aβ in the human CNS. <em>Annals of Neurology</em>. 2023. PMID: 36897120. DOI: <code>10.1002/ana.26641</code>（原圖：Fig. 8）</div>
+          <div><strong>台灣本土參考：</strong>衛生福利部國民健康署「代謝症候群防治計畫」成人腰圍切點（男性 ≥90 cm、女性 ≥80 cm）與三高控制指引。</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>衛教聲明：本簡報為大眾醫學科普用途，實際三高用藥、睡眠治療與飲食調整請諮詢神經內科、家醫科或營養師。</span>
+      <span class="pnum">10 / 10</span>
+    </div>
+  </section>
+
+</div>
+
+<div class="notes-drawer" id="notesDrawer">
+  <h5>🎙️ 講者備忘稿（按 N 關閉）</h5>
+  <p id="notesText"></p>
+</div>
+
+<div class="controls">
+  <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">🏠 總目錄</a>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" onclick="prevSlide()">← 上一頁</button>
+  <span id="slideCounter" style="font-weight:700; min-width:56px; text-align:center;">01 / 10</span>
+  <button class="ctrl-btn" onclick="nextSlide()">下一頁 →</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnAudio" onclick="toggleAudio()">🔊 播放語音 (P)</button>
+  <button class="ctrl-btn" id="btnAuto" onclick="toggleAutoPlay()">🔁 自動連播：關</button>
+  <button class="ctrl-btn" id="btnSpeed" onclick="cycleSpeed()">1.0x</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnGrid" onclick="toggleGrid()">📑 目錄 (G)</button>
+  <button class="ctrl-btn" id="btnNotes" onclick="toggleNotes()">🎙️ 講稿 (N)</button>
+  <button class="ctrl-btn" onclick="window.print()">🖨️ PDF</button>
+</div>
+<audio id="slideAudio" preload="metadata"></audio>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt="">
+  <div class="lightbox-cap" id="lbCap"></div>
+</div>
+
+<div class="grid-modal" id="gridModal" onclick="if(event.target===this) toggleGrid()">
+  <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; color:#FFF;">
+    <h2 style="font-size:22px;">📑 投影片總覽（點擊跳轉）</h2>
+    <button class="ctrl-btn" onclick="toggleGrid()">✕ 關閉 (Esc)</button>
+  </div>
+  <div class="grid-list" id="gridList"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const audioEl = document.getElementById('slideAudio');
+  let cur = 0, autoPlay = false, speedIdx = 0;
+  const speeds = [1.0, 1.15, 1.25, 0.9];
+
+  if (new URLSearchParams(location.search).get('video') === '1') {
+    document.body.classList.add('video-mode');
+  }
+
+  function updateAudioBtn(playing) {
+    const btn = document.getElementById('btnAudio');
+    btn.textContent = playing ? '⏸ 暫停語音 (P)' : '🔊 播放語音 (P)';
+    btn.classList.toggle('active', playing);
+  }
+  function loadSlideAudio(idx, shouldPlay = false) {
+    // web-only edition (audio disabled)
+    audioEl.playbackRate = speeds[speedIdx];
+    if (shouldPlay) audioEl.play().then(() => updateAudioBtn(true)).catch(() => updateAudioBtn(false));
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAudio() {
+    if (audioEl.paused) audioEl.play().then(() => updateAudioBtn(true)).catch(() => {});
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAutoPlay() {
+    autoPlay = !autoPlay;
+    const btn = document.getElementById('btnAuto');
+    btn.textContent = autoPlay ? '🔁 自動連播：開' : '🔁 自動連播：關';
+    btn.classList.toggle('active', autoPlay);
+    if (autoPlay && audioEl.paused) toggleAudio();
+  }
+  function cycleSpeed() {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    audioEl.playbackRate = speeds[speedIdx];
+    document.getElementById('btnSpeed').textContent = `${speeds[speedIdx].toFixed(2).replace(/0$/, '')}x`;
+  }
+  audioEl.addEventListener('ended', () => {
+    updateAudioBtn(false);
+    if (autoPlay && cur < slides.length - 1) setTimeout(() => renderSlide(cur + 1, true), 500);
+  });
+
+  function renderSlide(idx, playVoice = false) {
+    cur = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    document.getElementById('slideCounter').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    document.getElementById('progressFill').style.width = `${((cur + 1) / slides.length) * 100}%`;
+    document.getElementById('notesText').textContent = slides[cur].dataset.notes || '';
+    loadSlideAudio(cur, playVoice || autoPlay);
+    buildGrid();
+  }
+  function nextSlide() { renderSlide(cur + 1); }
+  function prevSlide() { renderSlide(cur - 1); }
+  function goSlide(i) { renderSlide(i); document.getElementById('gridModal').classList.remove('open'); }
+  function toggleNotes() {
+    const d = document.getElementById('notesDrawer');
+    d.classList.toggle('open');
+    document.getElementById('btnNotes').classList.toggle('active', d.classList.contains('open'));
+  }
+  function toggleGrid() { document.getElementById('gridModal').classList.toggle('open'); }
+  function buildGrid() {
+    document.getElementById('gridList').innerHTML = slides.map((s, i) => `
+      <div class="grid-item ${i === cur ? 'cur' : ''}" onclick="goSlide(${i})">
+        <div class="gnum">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+        <div class="gtitle">${s.dataset.title || ''}</div>
+      </div>`).join('');
+  }
+  function openLightbox(wrap) {
+    document.getElementById('lbImg').src = wrap.querySelector('img').src;
+    const cap = wrap.parentElement.querySelector('.fig-cap');
+    document.getElementById('lbCap').textContent = cap ? cap.textContent : '';
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+  // Interactive Brain Aging Risk Calculator (Slide 8)
+  const bagMap = {
+    0: '約 −0.48 歲（大腦比實際年齡更年輕！）',
+    1: '約 +0.13 歲（比 0 項者多老約 0.61 歲）',
+    2: '約 +0.54 歲（比 0 項者多老約 1.03 歲）',
+    3: '約 +0.96 歲（達代謝症候群，比 0 項老 1.44 歲）',
+    4: '約 +1.68 歲（比 0 項者多老約 2.16 歲）',
+    5: '約 +2.30 歲（5 項全滿，特定組合可達 +2.8 歲）'
+  };
+  const actionMap = {
+    bp: '每天早晚量血壓（722 原則），與醫師討論穩定控壓，高血壓是單項最傷腦因子（+1.10 歲）。',
+    a1c: '減少含糖飲料與精製澱粉，HbA1c 目標控制於 5.5% 以下或依醫囑達標，避免血糖傷腦。',
+    waist: '透過飲食減量與規律運動縮小腰圍（男 &lt;90 / 女 &lt;80 cm），直接降低慢性發炎指標 GlycA。',
+    hdl: '增加每週有氧運動並改用橄欖油、堅果、深海魚等好油脂，拉高好膽固醇與 PUFA% 比例。',
+    tg: '減少宵夜、酒精與高油高糖食物，穩定降低三酸甘油酯與動脈硬化脂蛋白 ApoB。',
+    sleep: '固定就寢與起床時間、白天曬太陽；若有嚴重打呼或白天嗜睡，請就醫篩檢睡眠呼吸中止症。',
+    exercise: '建立每週 150 分鐘快走、游泳或肌力訓練，並搭配填字／閱讀等有挑戰性的動腦活動。',
+    menopause: '45 歲前早停經屬腦白質微血管高風險群，請提早嚴格追蹤血壓、血糖與血脂，勿仰賴晚年補荷爾蒙。'
+  };
+
+  function toggleRisk(btn) {
+    btn.classList.toggle('on');
+    btn.querySelector('.chk-box').textContent = btn.classList.contains('on') ? '✓' : '';
+    updateCalc();
+  }
+  function resetCalc() {
+    document.querySelectorAll('.chk-btn').forEach(b => {
+      b.classList.remove('on');
+      b.querySelector('.chk-box').textContent = '';
+    });
+    updateCalc();
+  }
+  function updateCalc() {
+    const active = Array.from(document.querySelectorAll('.chk-btn.on'));
+    const keys = active.map(b => b.dataset.key);
+    const metsCount = active.filter(b => b.dataset.mets === '1').length;
+    const extraCount = active.filter(b => b.dataset.mets === '0').length;
+    const total = metsCount + extraCount;
+
+    const out = document.getElementById('calcOut');
+    const badge = document.getElementById('calcBadge');
+    const head = document.getElementById('calcHead');
+    const bag = document.getElementById('calcBag');
+    const extra = document.getElementById('calcExtra');
+    const actionsEl = document.getElementById('calcActions');
+
+    if (total === 0) {
+      out.style.borderColor = '#059669';
+      badge.style.background = '#D1FAE5'; badge.style.color = '#065F46';
+      badge.textContent = '🟢 護腦模範生（低加速老化風險）';
+      head.textContent = '目前未勾選任何加速腦老化因子，繼續保持！';
+    } else if (metsCount <= 1 && total <= 2) {
+      out.style.borderColor = '#0F766E';
+      badge.style.background = '#CCFBF1'; badge.style.color = '#115E59';
+      badge.textContent = '🟢 輕微警戒區（提早調整最有效）';
+      head.textContent = `已勾選 ${metsCount} 項代謝異常＋${extraCount} 項生活／荷爾蒙因子`;
+    } else if (metsCount <= 2 && total <= 4) {
+      out.style.borderColor = '#D97706';
+      badge.style.background = '#FEF3C7'; badge.style.color = '#92400E';
+      badge.textContent = '🟡 中度加速腦老化警戒區';
+      head.textContent = `已勾選 ${metsCount} 項代謝異常＋${extraCount} 項生活／荷爾蒙因子`;
+    } else {
+      out.style.borderColor = '#DC2626';
+      badge.style.background = '#FEE2E2'; badge.style.color = '#991B1B';
+      badge.textContent = '🔴 高度加速腦老化風險（建議積極介入）';
+      head.textContent = `已勾選 ${metsCount} 項代謝異常＋${extraCount} 項生活／荷爾蒙因子`;
+    }
+
+    bag.textContent = bagMap[metsCount];
+    const extras = [];
+    if (keys.includes('sleep')) extras.push('不良睡眠文獻參考另與 +0.99 歲腦老化相關');
+    if (keys.includes('menopause')) extras.push('早停經十年腦白質高訊號風險 +15%');
+    if (keys.includes('exercise')) extras.push('缺乏運動會削弱大腦認知儲備與血管彈性');
+    extra.textContent = extras.length ? extras.join('；') : '目前未勾選額外睡眠、運動或早停經風險因子';
+
+    const priorityOrder = ['bp', 'a1c', 'menopause', 'waist', 'sleep', 'exercise', 'hdl', 'tg'];
+    const picked = priorityOrder.filter(k => keys.includes(k)).slice(0, 3);
+    if (picked.length === 0) {
+      actionsEl.innerHTML = '<li>● 維持目前良好的三高數值、規律睡眠與每週 150 分鐘運動習慣。</li><li>● 持續安排有挑戰性的動腦活動（如填字、閱讀、學習新技能）累積大腦儲備。</li><li>● 定期接受成人預防保健健檢，守住 HbA1c &lt;5.5% 與理想腰圍。</li>';
+    } else {
+      actionsEl.innerHTML = picked.map(k => `<li>● ${actionMap[k]}</li>`).join('');
+    }
+  }
+  updateCalc();
+
+  function answerQuiz(btn, isCorrect) {
+    const card = btn.closest('.q-card');
+    card.querySelectorAll('.q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    card.querySelector('.q-fb').classList.add('show');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeLightbox(); document.getElementById('gridModal').classList.remove('open'); return; }
+    if (document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key === 'Home') renderSlide(0);
+    else if (e.key === 'End') renderSlide(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'g' || e.key === 'G') toggleGrid();
+    else if (e.key === 'p' || e.key === 'P') toggleAudio();
+  });
+
+  const initHash = Number((location.hash.match(/slide=(\d+)/) || [])[1]);
+  renderSlide(initHash ? initHash - 1 : 0);
+</script>
+</body>
+</html>

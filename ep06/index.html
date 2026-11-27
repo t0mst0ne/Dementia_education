@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>重聽會加速失智？戴助聽器真的能保護大腦嗎？（CHOICE RCT 實證解析）｜互動式大眾衛教簡報</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --teal: #0F766E;
+    --teal-soft: #E6F4F1;
+    --coral: #C2410C;
+    --coral-soft: #FFF1EB;
+    --amber-soft: #FEF3C7;
+    --ivory: #F8FAFC;
+    --surface: #FFFFFF;
+    --ink: #1E293B;
+    --slate: #475569;
+    --muted: #64748B;
+    --border: #CBD5E1;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; width: 100%;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    background: #0F172A; color: var(--ink); overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: rgba(255,255,255,0.12); z-index: 100; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #14B8A6, #38BDF8); width: 10%; transition: width 0.35s ease; }
+
+  .deck-stage { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px 20px 68px 20px; }
+  .slide {
+    display: none; width: min(1320px, 100%); height: min(760px, 100%);
+    background: var(--ivory); border-radius: 18px;
+    box-shadow: 0 12px 36px rgba(15,23,42,0.18);
+    overflow: hidden; flex-direction: column; position: relative;
+  }
+  .slide.active { display: flex; }
+
+  /* Cover */
+  .slide.cover { background: linear-gradient(135deg, #102440 0%, #1B365D 60%, #115E59 100%); color: #FFF; flex-direction: row; }
+  .cover-s1 { width: 22px; background: #14B8A6; flex-shrink: 0; }
+  .cover-s2 { width: 7px; background: #F97316; flex-shrink: 0; }
+  .cover-body { flex: 1; padding: 50px 60px 38px 54px; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-kicker { color: #5EEAD4; font-size: 16px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 12px; }
+  .cover-title { font-size: clamp(28px, 3.2vw, 44px); font-weight: 800; line-height: 1.22; margin-bottom: 16px; }
+  .cover-sub { color: #E2E8F0; font-size: 17px; line-height: 1.55; max-width: 960px; }
+  .cover-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0; }
+  .cover-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(94,234,212,0.35); border-radius: 12px; padding: 18px; cursor: pointer; transition: all 0.2s; }
+  .cover-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.15); }
+  .cover-card h4 { color: #5EEAD4; font-size: 16px; margin-bottom: 8px; }
+  .cover-card p { color: #F1F5F9; font-size: 13.5px; line-height: 1.45; }
+  .cover-meta { display: flex; justify-content: space-between; color: #94A3B8; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 14px; }
+
+  /* Standard slide */
+  .s-topbar { height: 6px; background: var(--navy); flex-shrink: 0; }
+  .s-header { display: flex; align-items: center; gap: 16px; padding: 15px 36px 12px 36px; border-bottom: 1.5px solid var(--border); background: var(--surface); flex-shrink: 0; }
+  .badge { background: var(--teal); color: #FFF; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+  .badge.coral { background: var(--coral); }
+  .badge.navy { background: var(--navy); }
+  .s-title { font-size: clamp(19px, 1.9vw, 25px); font-weight: 800; color: var(--navy); }
+  .s-main { flex: 1; padding: 18px 36px 14px 36px; display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow-y: auto; }
+  .row { display: flex; gap: 18px; flex: 1; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+
+  .fig-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 10px 14px 8px 14px; display: flex; flex-direction: column; min-height: 0; position: relative; }
+  .fig-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: zoom-in; position: relative; }
+  .fig-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.2s; }
+  .fig-wrap:hover img { transform: scale(1.015); }
+  .zoom-pill { position: absolute; top: 8px; right: 8px; background: rgba(15,23,42,0.72); color: #FFF; font-size: 11.5px; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+  .fig-cap { font-size: 12.2px; color: var(--slate); text-align: center; margin-top: 6px; line-height: 1.35; }
+
+  .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px 18px 14px 22px; position: relative; display: flex; flex-direction: column; justify-content: center; }
+  .card::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 6px; border-radius: 0 4px 4px 0; background: var(--teal); }
+  .card.coral::before { background: var(--coral); }
+  .card.navy::before { background: var(--navy); }
+  .card h3 { font-size: 16px; font-weight: 800; color: var(--teal); margin-bottom: 8px; }
+  .card.coral h3 { color: var(--coral); }
+  .card.navy h3 { color: var(--navy); }
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .bullets li { font-size: 13.8px; line-height: 1.45; color: var(--ink); }
+  .bullets li strong { color: var(--navy); }
+
+  .banner { border-radius: var(--radius); padding: 12px 18px; border: 1.5px solid var(--teal); background: var(--teal-soft); font-size: 13.8px; line-height: 1.45; }
+  .banner.coral { border-color: var(--coral); background: var(--coral-soft); }
+  .banner.amber { border-color: #D97706; background: var(--amber-soft); }
+  .banner .blabel { font-weight: 800; color: var(--teal); }
+  .banner.coral .blabel { color: var(--coral); }
+  .banner.amber .blabel { color: #B45309; }
+
+  table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+  th { background: var(--navy); color: #FFF; font-size: 13.2px; font-weight: 700; padding: 9px 11px; text-align: left; }
+  td { font-size: 13px; line-height: 1.4; padding: 8px 11px; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+  td:first-child { font-weight: 700; color: var(--navy); }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  /* Interactive Hearing Self-Check & Action Advisor (Slide 8) */
+  .sim-wrap { display: grid; grid-template-columns: 1.15fr 1.25fr; gap: 18px; flex: 1; min-height: 0; }
+  .sim-panel { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .chk-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .chk-btn {
+    display: flex; align-items: flex-start; gap: 8px; text-align: left;
+    border: 1.5px solid var(--border); background: #F8FAFC; border-radius: 10px;
+    padding: 9px 10px; font-size: 12.8px; line-height: 1.35; color: var(--ink);
+    cursor: pointer; font-family: inherit; transition: all 0.15s;
+  }
+  .chk-btn:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .chk-btn.checked { border-color: var(--coral); background: var(--coral-soft); color: #7C2D12; font-weight: 700; }
+  .chk-box { width: 17px; height: 17px; border-radius: 4px; border: 1.5px solid #94A3B8; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; background: #FFF; font-size: 11px; }
+  .chk-btn.checked .chk-box { background: var(--coral); border-color: var(--coral); color: #FFF; }
+  .age-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .a-btn { border: 1.5px solid var(--border); background: #F8FAFC; border-radius: 10px; padding: 9px 8px; font-size: 13px; font-weight: 700; color: var(--navy); cursor: pointer; font-family: inherit; transition: all 0.15s; }
+  .a-btn.active { border-color: var(--teal); background: var(--teal); color: #FFF; }
+  .sim-out { background: var(--surface); border: 2px solid var(--teal); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .sim-badge { display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 14.5px; font-weight: 800; width: fit-content; }
+  .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sim-stat { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .sim-stat small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+  .sim-stat strong { font-size: 14.5px; line-height: 1.4; color: var(--navy); }
+
+  /* Quiz (Slide 9) */
+  .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; }
+  .q-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .q-card h4 { font-size: 14.2px; color: var(--navy); line-height: 1.38; }
+  .q-opt { text-align: left; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 8px 10px; font-size: 12.8px; cursor: pointer; font-family: inherit; color: var(--ink); transition: all 0.15s; }
+  .q-opt:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .q-opt.correct { border-color: #059669; background: #D1FAE5; color: #065F46; font-weight: 700; }
+  .q-opt.wrong { border-color: #DC2626; background: #FEE2E2; color: #991B1B; }
+  .q-fb { font-size: 12.4px; line-height: 1.4; color: var(--slate); display: none; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .q-fb.show { display: block; }
+
+  .s-footer { height: 40px; padding: 0 36px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--muted); background: var(--surface); flex-shrink: 0; }
+  .pnum { font-weight: 800; color: var(--navy); font-size: 12.5px; }
+
+  .controls { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.92); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 6px 14px; display: flex; align-items: center; gap: 8px; z-index: 120; color: #F8FAFC; font-size: 13px; }
+  .ctrl-btn { background: rgba(255,255,255,0.1); color: #FFF; border: none; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .ctrl-btn:hover { background: rgba(20,184,166,0.55); }
+  .ctrl-btn.active { background: var(--teal); }
+  .ctrl-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.2); }
+
+  .notes-drawer { position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); width: min(1000px, 92vw); max-height: 210px; overflow-y: auto; background: rgba(15,23,42,0.96); color: #F1F5F9; border: 1px solid rgba(94,234,212,0.45); border-radius: 14px; padding: 16px 22px; z-index: 115; display: none; }
+  .notes-drawer.open { display: block; }
+  .notes-drawer h5 { color: #5EEAD4; font-size: 13px; margin-bottom: 6px; }
+  .notes-drawer p { font-size: 14.5px; line-height: 1.6; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(15,23,42,0.92); z-index: 200; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 28px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 82vh; background: #FFF; border-radius: 12px; padding: 10px; }
+  .lightbox-cap { color: #E2E8F0; font-size: 14px; margin-top: 12px; text-align: center; max-width: 960px; }
+
+  .grid-modal { position: fixed; inset: 0; background: rgba(15,23,42,0.94); z-index: 180; display: none; padding: 40px; overflow-y: auto; }
+  .grid-modal.open { display: block; }
+  .grid-list { max-width: 1100px; margin: 20px auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .grid-item { background: #1E293B; border: 1.5px solid #334155; border-radius: 12px; padding: 16px; color: #F8FAFC; cursor: pointer; }
+  .grid-item:hover, .grid-item.cur { border-color: #14B8A6; background: #134E4A; }
+  .grid-item .gnum { color: #5EEAD4; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .grid-item .gtitle { font-size: 15px; font-weight: 700; }
+
+  /* Video capture mode (?video=1) */
+  body.video-mode { background: var(--ivory); }
+  body.video-mode .progress-track, body.video-mode .controls, body.video-mode .notes-drawer, body.video-mode .zoom-pill { display: none !important; }
+  body.video-mode .deck-stage { padding: 0; width: 100vw; height: 100vh; }
+  body.video-mode .slide { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+
+  @media print {
+    body { background: #FFF; overflow: visible; }
+    .progress-track, .controls, .notes-drawer, .lightbox, .grid-modal, .zoom-pill { display: none !important; }
+    .deck-stage { display: block; padding: 0; height: auto; }
+    .slide { display: flex !important; width: 100%; height: 100vh; page-break-after: always; box-shadow: none; border-radius: 0; }
+  }
+
+  #btnAudio, #btnAuto, #btnSpeed, .ctrl-audio-sep { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="deck-stage">
+
+  <!-- ==================== S01 COVER ==================== -->
+  <section class="slide cover active" data-title="封面：重聽與助聽器護腦實證解析"
+    data-notes="大家好！家裡的長輩是不是電視音量越開越大聲，講話常回您「你剛說什麼」，甚至開始變得不愛出門聊天？許多研究提醒，重聽其實是失智症最重要的可調控危險因子之一。但大家最關心的問題是：戴上助聽器，真的能保護大腦、預防失智嗎？今天我們帶您直接看懂二零二六年最新發表在國際頂尖期刊《JAMA Neurology》的 CHOICE 隨機對照臨床試驗，以及美國二十年追蹤研究，用白話拆解助聽器對大腦的真實幫助與合理期待！">
+    <div class="cover-s1"></div>
+    <div class="cover-s2"></div>
+    <div class="cover-body">
+      <div>
+        <div class="cover-kicker">大眾醫學衛教｜聽力衰退與失智預防實證解析</div>
+        <h1 class="cover-title">重聽會加速失智？<br>戴助聽器真的能保護大腦嗎？</h1>
+        <p class="cover-sub">
+          從 2026 年 <em>JAMA Neurology</em> 最新 <strong>CHOICE 隨機對照試驗</strong>出發，帶一般民眾與家屬看懂：<br>
+          聽力損失如何增加大腦負荷、配戴助聽器在「預防失智」與「認知逆轉」的真實數據，以及何時該行動！
+        </p>
+      </div>
+      <div class="cover-grid">
+        <div class="cover-card" onclick="goSlide(1)">
+          <h4>01 為什麼重聽傷腦？</h4>
+          <p>三大護腦機轉與 Framingham 20 年實證：70 歲前及早配戴最關鍵</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(2)">
+          <h4>02 CHOICE 臨床試驗</h4>
+          <p>703 位華人輕度認知障礙（MCI）長者的 2 年嚴謹隨機對照實測</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(3)">
+          <h4>03 關鍵結果與亞組</h4>
+          <p>失智轉換率未達顯著，但「認知逆轉回正常」比率飆升近 6 倍！</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(7)">
+          <h4>04 自我檢核與迷思</h4>
+          <p>重聽警訊互動檢核表、台灣就醫輔具建議與 3 大迷思破解</p>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>📚 本簡報所有數據圖表皆取材自 2025–2026 國際同行審查期刊原圖（零合成圖），每頁附完整出處與 DOI</span>
+        <span>🔊 鍵盤 ← → 換頁 ｜ 點擊圖片可放大</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S02 WHY HEARING LOSS HURTS BRAIN & TIMING ==================== -->
+  <section class="slide" data-title="為什麼重聽傷腦？70 歲前及早介入最關鍵"
+    data-notes="為什麼耳朵聽不清楚，會影響到大腦記憶力？主要有三個原因：第一是「認知超載」，大腦每天拼命猜對方在講什麼，把原本拿來記東西的腦力都耗光了；第二是聽覺神經長期缺乏聲音刺激，加速大腦萎縮；第三是聽不清就不想出門聚會，社交孤立更傷腦。請看上面這張二零二五年發表在《JAMA Neurology》、追蹤長達二十年的美國弗雷明漢研究原表：針對七十歲以下就有聽損的族群，配戴助聽器的人，未來罹患失智症的風險足足低了百分之六十一！但拖到七十歲以上才開始，保護效果就看不出顯著差異，這說明「及早處理重聽」非常關鍵！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">01 為什麼重聽傷腦</span>
+      <h2 class="s-title">聽不清不只是耳朵的事：為何「70 歲前」及早介入最關鍵？</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="flex: 1.6;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/francis2025_table2_fhs.png" alt="Francis 2025 JAMA Neurology Table 2">
+        </div>
+        <div class="fig-cap">原表：美國 Framingham 心臟研究（n = 2,953，追蹤最長 20 年）——70 歲前有聽損但配戴助聽器者，失智風險顯著低 61%（HR 0.39, P = .03）；≥70 歲則無顯著差異</div>
+      </div>
+      <div class="row" style="flex: 0.85;">
+        <div class="card" style="flex: 1.55;">
+          <h3>重聽悄悄拖累大腦的 3 大途徑</h3>
+          <ul class="bullets">
+            <li>● <strong>① 大腦「認知超載」：</strong>聽不清楚時，大腦必須挪用前額葉與記憶資源來拼湊語意，長期處於過勞狀態。</li>
+            <li>● <strong>② 感覺剝奪與腦萎縮：</strong>聽覺皮質長期缺少清晰聲音輸入，加速顳葉與記憶相關神經迴路退化。</li>
+            <li>● <strong>③ 社交孤立與情緒低落：</strong>因怕聽錯尷尬而減少聚會聊天，缺乏大腦社交互動刺激，形成惡性循環。</li>
+          </ul>
+        </div>
+        <div class="banner amber" style="flex: 0.95;">
+          <div class="blabel">⚠️ 驚人的治療落差</div>
+          <p style="margin-top:6px;">《刺胳針》失智委員會將<strong>聽力損失</strong>列為失智首要可調控因子之一（族群歸因分額約 <strong>5.1%–7.4%</strong>），但全球中重度聽損長輩中，實際配戴助聽器者竟僅約 <strong>17%</strong>！</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Francis L et al. <em>JAMA Neurology</em> (2025) 82(11):1195–1197, Table 2 | DOI: 10.1001/jamaneurol.2025.2713；Livingston G et al. <em>Lancet</em> (2024)</span>
+      <span class="pnum">02 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S03 CHOICE RCT DESIGN ==================== -->
+  <section class="slide" data-title="CHOICE 臨床試驗：703 位華人長者 2 年實測"
+    data-notes="過去許多支持助聽器的研究屬於長期觀察，難免有人懷疑：會不會是本來就比較注重健康的人，才比較願意買助聽器？為了拿出最高等級的因果證據，上海研究團隊執行了 CHOICE 隨機對照臨床試驗，並在二零二六年九月登上《JAMA Neurology》。請看左邊的收案流程原圖：團隊從超過兩萬一千名六十歲以上長者中，嚴格篩選出七百零三位同時有「中重度聽力損失」與「輕度認知障礙 MCI」的長輩，隨機分成兩組：一組免費由專業聽力師驗配雙耳數位助聽器，另一組接受等時長的聽力與護腦衛教，追蹤整整兩年！最嚴謹的是，兩年後做失智評估時，受試者必須先「摘下助聽器」，確保測出來的分數是真正的大腦狀態，而不是單純聽得更清楚而已！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">02 CHOICE 臨床試驗</span>
+      <h2 class="s-title">2026 年最新大型臨床試驗 CHOICE：703 位華人長者的 2 年實測</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 0.92;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/chen2026_fig1_consort.png" alt="Chen 2026 CHOICE Fig 1 CONSORT">
+          </div>
+          <div class="fig-cap">原圖：CHOICE-RCT 收案與追蹤流程——篩檢 21,908 位長者，納入 703 位 MCI 合併中重度聽損者 1:1 隨機分組，完成率達 86.77%</div>
+        </div>
+        <div class="col" style="flex: 1.25;">
+          <table>
+            <thead><tr><th>試驗項目</th><th>助聽器介入組（n = 353）</th><th>聽力衛教對照組（n = 350）</th></tr></thead>
+            <tbody>
+              <tr><td>納入對象</td><td colspan="2">≥60 歲（平均 74.5 歲）、中重度聽損（PTA 35–80 dB）、全數為 <strong>MCI（CDR = 0.5）</strong></td></tr>
+              <tr><td>介入方式</td><td>免費雙耳數位助聽器＋聽力師專業驗配與定期微調</td><td>結構化聽力保健、慢性病與認知維持衛教（每次 45 分鐘）</td></tr>
+              <tr><td>追蹤與順從性</td><td>追蹤 24 個月；平均每日配戴 <strong>5.9 小時</strong>；聽力由 52.7 改善至 <strong>32.2 dB</strong></td><td>追蹤 24 個月；僅 5 人自行購買助聽器</td></tr>
+              <tr><td>防干擾設計</td><td colspan="2">由<strong>盲性評估員於受試者「摘除助聽器」狀態下</strong>進行 CDR 臨床失智量表評估</td></tr>
+            </tbody>
+          </table>
+          <div class="banner">
+            <span class="blabel">🇹🇼 為什麼 CHOICE 對台灣特別有參考價值？</span><br>
+            受試者全為<strong>華語聲調語言</strong>長者、平均 74.5 歲且<strong>超過 90% 與家人同住</strong>，生活文化與台灣高齡家庭高度貼近！同時「摘除助聽器施測」排除了僅因聽清楚題目造成的分數假象。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Chen Y et al. (CHOICE Collaborative Research Group). <em>JAMA Neurology</em> (2026) Fig. 1 | DOI: 10.1001/jamaneurol.2026.3395</span>
+      <span class="pnum">03 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S04 CHOICE PRIMARY & SECONDARY OUTCOMES ==================== -->
+  <section class="slide" data-title="CHOICE 成績單：失智轉換率 vs. 認知逆轉 6 倍"
+    data-notes="兩年過去了，CHOICE 試驗的成績單揭曉！請看上面這張原始結果表 Table 2，它藏著兩個非常重要的數字。第一排是主要終點「由輕度認知障礙惡化為失智症的比例」：助聽器組是百分之三點零九，對照組是百分之四點七四，雖然助聽器組看起來較低，但統計 P 值是 0.23，未達顯著差異。為什麼？因為參與者多來自社區健康長輩，兩年內真的惡化成失智的人比預期少很多。但請往下看第二排的關鍵次要終點「認知逆轉回正常，也就是 CDR 從 0.5 進步到 0 的比例」：助聽器組高達百分之十五點三四，對照組只有百分之二點三六，差距高達近六倍！換算下來，每讓九位長輩配戴助聽器兩年，就能多讓一位長輩從輕度認知障礙回復到正常認知評級，而且進步最明顯的就是記憶力！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">03 關鍵試驗結果</span>
+      <h2 class="s-title">CHOICE 核心成績單：沒直接擋下失智，卻讓「認知逆轉」飆升近 6 倍！</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="flex: 1.75;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/chen2026_table2_outcomes.png" alt="Chen 2026 CHOICE Table 2 Outcomes">
+        </div>
+        <div class="fig-cap">原表：24 個月主要與關鍵次要終點——失智轉換率 3.09% vs. 4.74%（P = .23）；認知逆轉率（CDR 0.5→0）15.34% vs. 2.36%（RR 5.94, P &lt; .001）；記憶領域顯著改善（P &lt; .001）</div>
+      </div>
+      <div class="row" style="flex: 0.85;">
+        <div class="card coral" style="flex: 1;">
+          <h3>主要終點：轉為失智症比率（未達統計顯著）</h3>
+          <ul class="bullets">
+            <li>● <strong>結果：</strong>助聽器組 <strong>3.09%</strong> vs. 對照組 <strong>4.74%</strong>（RR 0.59, <em>P</em> = .23）。</li>
+            <li>● <strong>為何陰性？</strong>原預估對照組 2 年轉失智率達 18%，但社區長輩功能佳、實際僅 4.74%，事件數太少導致統計檢定力不足；加上每日配戴 5.9 小時偏短。</li>
+          </ul>
+        </div>
+        <div class="card" style="flex: 1;">
+          <h3>次要終點亮點：逆轉回認知正常（RR 5.94, P &lt; .001）</h3>
+          <ul class="bullets">
+            <li>● <strong>結果：</strong>CDR 由 0.5 降回 0 分達 <strong>15.34%</strong> vs. <strong>2.36%</strong>（絕對增加 <strong>+12%</strong>）。</li>
+            <li>● <strong>換算 NNT = 9：</strong>每 <strong>9 位</strong> MCI 合併聽損長者配戴 2 年，可多 1 位回復認知正常評級，其中以<strong>記憶領域（Memory）</strong>改善最顯著！</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Chen Y et al. (CHOICE Collaborative Research Group). <em>JAMA Neurology</em> (2026) Table 2 | DOI: 10.1001/jamaneurol.2026.3395</span>
+      <span class="pnum">04 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S05 PRIMARY SUBGROUP FOREST PLOT ==================== -->
+  <section class="slide" data-title="主要終點森林圖：重聽越嚴重，趨勢越明顯？"
+    data-notes="我們進一步看 CHOICE 的主要終點亞組森林圖 Figure 2。教大家一個看懂醫學森林圖的小撇步：圖右邊那條垂直虛線代表「沒差別」，小方塊落在虛線左邊，代表助聽器組轉成失智的風險比較低。大家可以看到，幾乎所有分組的小方塊都偏向左邊，但是因為整體惡化人數太少，橫線多半跨過了虛線，代表還不能下定論。不過請看最底下一列「聽力損失較嚴重，純音聽力在五十到八十分貝」的長輩：助聽器組失智轉換率是百分之三點七二，對照組是百分之七點二八，相對風險降到 0.40，橫線剛好完全落在左邊！這提示聽損越重、大腦負擔越大的長輩，越不該拖延。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">03 關鍵試驗結果</span>
+      <h2 class="s-title">哪些長輩進展風險較高？從主要終點森林圖看「重聽程度」的影響</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="flex: 1.65;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/chen2026_fig2_primary_forest.png" alt="Chen 2026 CHOICE Fig 2 Primary Forest Plot">
+        </div>
+        <div class="fig-cap">原圖：24 個月 MCI 轉失智症之亞組分析森林圖——點估計值多偏向有利助聽器（左側），其中較重度聽損（PTA 50 至 &lt;80 dB）RR 0.40（95% CI, 0.17–0.98）</div>
+      </div>
+      <div class="row" style="flex: 0.85;">
+        <div class="card navy" style="flex: 1.25;">
+          <h3>30 秒看懂這張醫學「森林圖」</h3>
+          <ul class="bullets">
+            <li>● <strong>怎麼看方向？</strong>小方塊落在虛線「1」的<strong>左邊</strong>，代表助聽器組轉為失智的風險較低；但若橫線（95% 信賴區間）跨過「1」，就不具統計顯著性。</li>
+            <li>● <strong>高風險族群基線差異：</strong>耳科門診收案者（對照組 7.70%）與 ≥75 歲長者（7.44%）2 年轉失智率明顯高於社區體檢族群（3.08%）。</li>
+            <li>● <strong>重度聽損訊號（最底列）：</strong>PTA 50–80 dB 長者中，助聽器組 <strong>3.72%</strong> vs. 對照組 <strong>7.28%</strong>（RR 0.40, 95% CI 0.17–0.98），提示聽損越重越需要介入。</li>
+          </ul>
+        </div>
+        <div class="banner amber" style="flex: 0.85;">
+          <div class="blabel">🔎 科學嚴謹提醒</div>
+          <p style="margin-top:6px;">因整體交互作用檢定（Interaction <em>P</em> = 0.65）未達顯著，亞組數據僅能作為<strong>探索性參考</strong>，仍需追蹤 3–5 年的大型試驗確認長期防失智效果。</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Chen Y et al. (CHOICE Collaborative Research Group). <em>JAMA Neurology</em> (2026) Fig. 2 | DOI: 10.1001/jamaneurol.2026.3395</span>
+      <span class="pnum">05 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S06 SECONDARY SUBGROUP FOREST PLOT ==================== -->
+  <section class="slide" data-title="次要終點森林圖：各族群認知逆轉率一致攀升"
+    data-notes="接著來看讓醫學界最振奮的一張原圖，CHOICE 的次要終點森林圖 Figure 3！這張圖看的是「兩年後認知功能從輕度障礙逆轉回正常的比例」，這次小方塊落在虛線「右邊」代表助聽器組表現更好。請看右半邊的橫線：沒有任何一條跨過虛線，全部清一色大幅偏向有利於助聽器！不論是男性女性、六十到七十四歲還是七十五歲以上、中度聽損還是重度聽損，配戴助聽器都一致帶來更高的認知逆轉率。其中耳科門診長輩逆轉率高達百分之二十二，高中以上學歷組更超過三成！這說明助聽器卸除了大腦處理聲音的龐大負荷，讓原本處於退化邊緣的大腦有機會喘口氣、恢復日常記憶表現！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">03 關鍵試驗結果</span>
+      <h2 class="s-title">全面受惠的「大腦減壓」：各年齡與聽損程度，認知逆轉率一致上升！</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="flex: 1.65;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/chen2026_fig3_secondary_forest.png" alt="Chen 2026 CHOICE Fig 3 Secondary Forest Plot">
+        </div>
+        <div class="fig-cap">原圖：24 個月認知逆轉率（CDR 0.5→0）亞組分析——所有分組（來源、年齡、性別、教育程度、聽損深度）之 95% 信賴區間皆完全位於虛線右側，一致支持助聽器介入</div>
+      </div>
+      <div class="row" style="flex: 0.85;">
+        <div class="card" style="flex: 1.3;">
+          <h3>為什麼會出現「認知逆轉」？</h3>
+          <ul class="bullets">
+            <li>● <strong>全亞組一致獲益：</strong>所有交互作用 <em>P</em> 值皆 &gt; 0.30，無論 60–74 歲（15.98% vs. 2.98%）或 ≥75 歲（14.81% vs. 1.52%），逆轉率皆大幅領先。</li>
+            <li>● <strong>亮眼分組：</strong>耳科門診族群逆轉率達 <strong>22.07% vs. 4.80%</strong>；高中以上教育組更達 <strong>30.92% vs. 7.10%</strong>（認知儲備較高者回彈力更強）。</li>
+            <li>● <strong>背後機轉：</strong>聽力補償卸除了「拼命猜話」的認知超載，讓處於臨界狀態的大腦功能得以代償回復。</li>
+          </ul>
+        </div>
+        <div class="banner coral" style="flex: 0.85;">
+          <div class="blabel">📌 理性解讀邊界</div>
+          <p style="margin-top:6px;">認知逆轉屬<strong>預先設定之探索性次要終點</strong>，且 CDR 含家屬生活回報，長期溝通變順暢也可能正向反映在記憶評分上；仍應視為正向復健潛力而非神奇治癒。</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Chen Y et al. (CHOICE Collaborative Research Group). <em>JAMA Neurology</em> (2026) Fig. 3 | DOI: 10.1001/jamaneurol.2026.3395</span>
+      <span class="pnum">06 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S07 CROSS-STUDY COMPARISON ==================== -->
+  <section class="slide" data-title="三大研究總整理：CHOICE、ACHIEVE 與 Framingham"
+    data-notes="把這幾年最重磅的三篇國際研究擺在一起看，答案就非常清楚了！二零二五年的美國弗雷明漢世代研究追蹤長達二十年，告訴我們「七十歲以前」趁早配戴助聽器，長期失智風險低六成；二零二三年的美國 ACHIEVE 臨床試驗收的是認知正常的長輩，整體三年沒看出差別，但在心血管與失智高風險亞組，認知衰退足足減緩了百分之四十八；而二零二六年的華人 CHOICE 試驗收的是已經有輕度認知障礙的長輩，雖然兩年內未能擋下失智轉換，卻讓認知逆轉回正常的比例飆升近六倍，而且安全性極佳，完全沒有增加中耳炎或耳道傷害！這三塊拼圖共同指向一個誠實又正向的結論。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">03 跨研究比較</span>
+      <h2 class="s-title">一次看懂三大實證拼圖：Framingham、ACHIEVE 與 CHOICE 怎麼說？</h2>
+    </div>
+    <div class="s-main">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:15%;">比較維度</th>
+            <th style="width:27%;">Framingham 世代（<em>JAMA Neurol</em> 2025）</th>
+            <th style="width:28%;">ACHIEVE 試驗（<em>Lancet</em> 2023）</th>
+            <th style="width:30%;">CHOICE 試驗（<em>JAMA Neurol</em> 2026）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>研究設計與對象</td>
+            <td>前瞻觀察世代（n = 2,953，無失智長者，平均 68.9 歲）</td>
+            <td>隨機對照試驗 RCT（n = 977，70–84 歲，<strong>認知正常為主</strong>）</td>
+            <td>隨機對照試驗 RCT（n = 703，≥60 歲華人，<strong>全為 MCI</strong>）</td>
+          </tr>
+          <tr>
+            <td>追蹤時間</td>
+            <td>最長達 <strong>20 年</strong></td>
+            <td><strong>3 年</strong>（36 個月）</td>
+            <td><strong>2 年</strong>（24 個月）</td>
+          </tr>
+          <tr>
+            <td>主要結果</td>
+            <td><strong>&lt;70 歲</strong>配戴助聽器者，失智風險降低 <strong>61%</strong>（HR 0.39, <em>P</em> = .03）</td>
+            <td>整體主要終點<strong>陰性</strong>（<em>P</em> = .33）；高風險 ARIC 亞組認知衰退<strong>減緩 48%</strong></td>
+            <td>整體失智轉換率<strong>陰性</strong>（3.09% vs. 4.74%, <em>P</em> = .23）</td>
+          </tr>
+          <tr>
+            <td>關鍵亮點與配戴</td>
+            <td>≥70 歲始用無顯著關聯；強調「越早介入越好」</td>
+            <td>平均每日配戴 <strong>7.2–8.1 小時</strong>；保護力集中於高風險脆弱長者</td>
+            <td>認知逆轉回 CDR = 0 飆升近 6 倍（<strong>15.34% vs. 2.36%, NNT = 9</strong>）；每日配戴 5.9 小時</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="row" style="flex: 0.9;">
+        <div class="card" style="flex: 1;">
+          <h3>🛡️ 安全性極高（NNH = 無限大）</h3>
+          <p style="font-size:13.8px; line-height:1.5; color:var(--ink);">CHOICE 試驗中，兩組非試驗相關嚴重不良事件各 10 例（RR 0.98），<strong>零例</strong>化膿性中耳炎、嚴重耳道過敏或膽脂瘤等助聽器相關併發症，屬於高安全性的非藥物復健處置。</p>
+        </div>
+        <div class="banner coral" style="flex: 1.25;">
+          <div class="blabel">🩺 醫師給家屬的誠實定位</div>
+          <p style="margin-top:6px;">切勿輕信「戴了就保證不得失智」的誇大宣傳！助聽器的科學定位是：<strong>卸除大腦聽覺過勞、改善家庭溝通與社交品質，並在輕度認知障礙階段爭取寶貴的功能逆轉（每 9 人就有 1 人受益）</strong>。</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Francis L et al. <em>JAMA Neurol</em> (2025); Lin FR et al. <em>Lancet</em> (2023) DOI: 10.1016/S0140-6736(23)01406-X; Chen Y et al. <em>JAMA Neurol</em> (2026)</span>
+      <span class="pnum">07 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S08 INTERACTIVE SELF-CHECK & ACTION ADVISOR ==================== -->
+  <section class="slide" data-title="互動檢核：聽力退化警訊與助聽器行動建議"
+    data-notes="接下來請家屬陪長輩一起動手點點看這個互動自我檢核表！左邊列出六個門診最常見的聽力退化日常警訊，像是電視越開越大聲、在吵雜餐廳聽不清楚、常常聽錯字或答非所問，以及同時出現記憶力變差；下方再點選長輩的年齡與認知狀態。右邊就會立刻根據 Framingham、ACHIEVE 與 CHOICE 三大實證，幫您整理出最適合的下一步檢查與台灣就醫輔具行動建議！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 互動自我檢核</span>
+      <h2 class="s-title">🎛️ 互動檢核：長輩有重聽警訊嗎？勾選日常狀況，取得個人化行動建議</h2>
+    </div>
+    <div class="s-main">
+      <div class="sim-wrap">
+        <div class="sim-panel">
+          <div>
+            <h3 style="font-size:15px; color:var(--navy); margin-bottom:8px;">步驟 1：勾選長輩近期出現的聽力或溝通警訊（可複選）</h3>
+            <div class="chk-list" id="chkList">
+              <button class="chk-btn checked" data-k="tv" onclick="toggleChk(this)"><span class="chk-box">✓</span><span>電視或手機音量越開越大聲，家人覺得太吵</span></button>
+              <button class="chk-btn checked" data-k="noise" onclick="toggleChk(this)"><span class="chk-box">✓</span><span>在餐廳、市場等吵雜環境特別聽不清對話</span></button>
+              <button class="chk-btn" data-k="repeat" onclick="toggleChk(this)"><span class="chk-box"></span><span>常要求家人重複「你剛說什麼？」</span></button>
+              <button class="chk-btn" data-k="mishear" onclick="toggleChk(this)"><span class="chk-box"></span><span>聽得到聲音，但常「聽錯字」或答非所問</span></button>
+              <button class="chk-btn" data-k="social" onclick="toggleChk(this)"><span class="chk-box"></span><span>因聽不清而漸漸不想接電話、減少聚會社交</span></button>
+              <button class="chk-btn checked" data-k="mci" onclick="toggleChk(this)"><span class="chk-box">✓</span><span>同時出現近期健忘、反覆問相同問題（疑似 MCI）</span></button>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size:15px; color:var(--navy); margin-bottom:8px;">步驟 2：選擇長輩目前年齡區間</h3>
+            <div class="age-btns">
+              <button class="a-btn" data-a="under70" onclick="setProfile('under70')">60–69 歲（及早黃金期）</button>
+              <button class="a-btn active" data-a="over70" onclick="setProfile('over70')">70 歲以上</button>
+              <button class="a-btn" data-a="highrisk" onclick="setProfile('highrisk')">合併三高／中風風險</button>
+            </div>
+          </div>
+          <div class="banner" style="margin-top:auto; padding:10px 14px; font-size:13px;">
+            <span class="blabel">🏥 台灣輔具補助提醒：</span>成人退化性聽損助聽器健保未全額給付，但若純音聽力達身心障礙標準，可依各縣市申請<strong>聽覺輔具補助</strong>（請洽耳鼻喉科與社會局）。
+          </div>
+        </div>
+
+        <div class="sim-out" id="simOut">
+          <div>
+            <div class="sim-badge" id="simBadge" style="background:#FEE2E2; color:#991B1B;">🔴 高度警訊（已勾選 3 項）</div>
+            <h3 id="simHead" style="font-size:19px; color:var(--navy); margin-top:10px;">建議同時安排「耳鼻喉科聽力檢查」與「神經內科記憶評估」</h3>
+          </div>
+          <div class="sim-grid">
+            <div class="sim-stat"><small>建議優先檢查項目</small><strong id="simTest">純音聽力檢查（PTA）＋語音辨識率（SDS）＋基礎認知篩檢</strong></div>
+            <div class="sim-stat"><small>對應國際實證依據</small><strong id="simEvid">CHOICE 試驗顯示：MCI 合併中重度聽損配戴 2 年，每 9 人多 1 人逆轉回認知正常</strong></div>
+          </div>
+          <div class="banner" id="simNext">
+            <span class="blabel">👉 護腦行動下一步：</span><span id="simNextTxt">若確診中重度聽損（PTA ≥ 35–40 dB），請找合格聽力師進行雙耳數位助聽器驗配與 4–8 週適應微調，目標每日清醒配戴 6–8 小時，並與家人共同建立清楚溝通環境。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>建議依據：Chen Y et al. <em>JAMA Neurol</em> (2026); Francis L et al. <em>JAMA Neurol</em> (2025); Lin FR et al. <em>Lancet</em> (2023)</span>
+      <span class="pnum">08 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S09 MYTHS & INTERACTIVE QUIZ ==================== -->
+  <section class="slide" data-title="家屬最常見 3 大迷思：互動快問快答"
+    data-notes="最後我們用三個門診家屬最常問到的迷思，來玩一場快問快答！第一題：戴了助聽器，就保證這輩子不會得阿茲海默症或失智症嗎？第二題：六十六歲的阿公聽不清楚，但覺得「等完全聽不見再戴就好」，這樣對嗎？第三題：助聽器很貴，能不能先在網路上買幾百塊的擴音器代替，或是只在出門時才戴一小時？快點擊選項看看正確解答吧！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 迷思破解</span>
+      <h2 class="s-title">家屬最常問的 3 個問題：點擊選項，立刻破解助聽器迷思！</h2>
+    </div>
+    <div class="s-main">
+      <div class="banner" style="padding:10px 18px;">
+        <span class="blabel">💡 黃金配戴心法：</span>剛戴上助聽器的前 <strong>4–8 週</strong>是大腦重新適應聲音的「聽覺復健期」，覺得有點吵或陌生非常正常！由聽力師分階段微調、每天穩定配戴，才能真正幫大腦減壓。
+      </div>
+      <div class="quiz-grid">
+        <div class="q-card">
+          <h4>Q1. 廣告說「戴助聽器就能預防阿茲海默症」，所以只要戴了就保證不會失智嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 對！戴上助聽器就能 100% 阻斷大腦類澱粉斑塊堆積</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 不保證！兩大 RCT 未證實能完全阻斷失智，但可減輕大腦負荷並提升 MCI 認知逆轉率</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 戴助聽器對大腦完全沒有任何好處，只是浪費錢</button>
+          <div class="q-fb">✅ <strong>解析：</strong>ACHIEVE 與 CHOICE 兩大 RCT 整體主要終點皆未達統計顯著，不可誇大為保證防失智；但 CHOICE 證實能顯著提升認知逆轉（NNT = 9），ACHIEVE 高風險族也減緩 48% 衰退。</div>
+        </div>
+        <div class="q-card">
+          <h4>Q2. 66 歲陳伯伯常聽不清家人講話，但他說「還聽得到聲音，等完全聽不見再戴助聽器」，正確嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 正確，越晚戴越省錢，反正大腦不會受影響</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 不對！70 歲前及早介入與失智風險低 61% 相關，拖太久大腦聽覺區退化反而更難適應</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 戴助聽器會讓原本的聽力越戴越差，所以能拖就拖</button>
+          <div class="q-fb">✅ <strong>解析：</strong>Framingham 20 年追蹤指出 70 歲前配戴獲益最顯著（HR 0.39）；合格驗配的助聽器不會害聽力變差，反而是長期「聽不清不處理」會讓大腦語音辨識力加速退化。</div>
+        </div>
+        <div class="q-card">
+          <h4>Q3. 可以在網路上買幾百元的「簡易擴音器」代替助聽器，或只出門逛街時才戴 1 小時嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, true)">A. 不建議！廉價擴音器把噪音一併放大恐傷耳，且每日穩定配戴（目標 6–8 小時）才有效</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">B. 可以，擴音器跟數位助聽器功能一模一樣</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 只要一週戴一次看醫生時戴就好</button>
+          <div class="q-fb">✅ <strong>解析：</strong>專業數位助聽器會依個人各頻率聽損圖精準補償語音並抑制噪音；CHOICE 平均每日戴 5.9 小時仍偏短，ACHIEVE 達 7.2–8.1 小時，日常清醒穩定配戴最關鍵。</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>資料依據：Chen Y et al. <em>JAMA Neurol</em> (2026); Francis L et al. <em>JAMA Neurol</em> (2025); Lin FR et al. <em>Lancet</em> (2023)</span>
+      <span class="pnum">09 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S10 SUMMARY & REFERENCES ==================== -->
+  <section class="slide" data-title="總結與完整學術文獻出處"
+    data-notes="最後用四句話幫大家把今天這支衛教影片打包帶走：第一，重聽是失智症最重要的可調控危險因子之一，但目前只有不到兩成中重度聽損長輩配戴助聽器；第二，二十年長期研究告訴我們，七十歲前及早處理重聽，護腦效益最關鍵；第三，二零二六年 CHOICE 臨床試驗誠實指出，兩年內雖未能證實直接擋下失智轉換，但卻讓輕度認知障礙長輩逆轉回復認知正常的比例飆升近六倍，每九位就多一位受惠；第四，把助聽器當作「大腦減壓與快樂溝通的復健工具」，及早做聽力檢查、找專業聽力師驗配並每天穩定配戴！感謝您的收看！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">總結與出處</span>
+      <h2 class="s-title">4 句話帶走重點 ＆ 本簡報國際期刊原圖與文獻出處</h2>
+    </div>
+    <div class="s-main">
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;">
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>1. 聽損可調控</h3>
+          <p style="font-size:13.2px; line-height:1.45;">聽力損失會造成大腦超載與社交孤立，卻僅約 17% 中重度聽損者實際配戴助聽器。</p>
+        </div>
+        <div class="card navy" style="padding:12px 14px 12px 18px;">
+          <h3>2. 70 歲前更關鍵</h3>
+          <p style="font-size:13.2px; line-height:1.45;">Framingham 20 年研究顯示，70 歲前及早配戴助聽器，失智風險顯著低 61%。</p>
+        </div>
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>3. CHOICE 真實數據</h3>
+          <p style="font-size:13.2px; line-height:1.45;">2 年未能顯著擋下失智（P = .23），但認知逆轉回正常飆升近 6 倍（NNT = 9），記憶進步最顯著。</p>
+        </div>
+        <div class="card coral" style="padding:12px 14px 12px 18px;">
+          <h3>4. 科學定位與行動</h3>
+          <p style="font-size:13.2px; line-height:1.45;">定位為「大腦減壓與溝通復健工具」，及早聽力檢查、專業驗配並每日穩定配戴。</p>
+        </div>
+      </div>
+
+      <div style="flex:1; background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:16px 22px; overflow-y:auto;">
+        <h3 style="font-size:15.5px; color:var(--navy); margin-bottom:10px;">📚 本簡報使用之國際期刊原圖與文獻出處（Peer-Reviewed References）</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px 26px; font-size:12.8px; line-height:1.5; color:var(--slate);">
+          <div><strong>1.</strong> Chen Y, Shi H, Xiang M, Li X, Wang Z, Lu W, et al.; CHOICE Collaborative Research Group. Hearing Intervention for Older Adults With Mild Cognitive Impairment: The CHOICE Randomized Clinical Trial. <em>JAMA Neurology</em>. Published online September 28, 2026. DOI: <code>10.1001/jamaneurol.2026.3395</code>（原圖：Fig. 1, Table 2, Fig. 2, Fig. 3）</div>
+          <div><strong>3.</strong> Lin FR, Pike JR, Albert MS, et al.; ACHIEVE Collaborative Research Group. Hearing intervention versus health education control to reduce cognitive decline in older adults with hearing loss in the USA (ACHIEVE): a multicentre, randomised controlled trial. <em>The Lancet</em>. 2023;402(10404):786–797. DOI: <code>10.1016/S0140-6736(23)01406-X</code></div>
+          <div><strong>2.</strong> Francis L, Seshadri S, Dillard LK, Kujawa SG, Welling DB, Alcabes RL, Beiser AS. Self-Reported Hearing Aid Use and Risk of Incident Dementia. <em>JAMA Neurology</em>. 2025;82(11):1195–1197. DOI: <code>10.1001/jamaneurol.2025.2713</code>（原表：Table 2）</div>
+          <div><strong>4.</strong> Livingston G, Huntley J, Liu KY, et al. Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission. <em>The Lancet</em>. 2024;404(10452):572–628. DOI: <code>10.1016/S0140-6736(24)01296-0</code></div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>衛教聲明：本簡報為大眾醫學科普用途，實際聽力檢查、助聽器驗配與認知評估請諮詢耳鼻喉科、聽力師及神經內科專科醫師。</span>
+      <span class="pnum">10 / 10</span>
+    </div>
+  </section>
+
+</div>
+
+<div class="notes-drawer" id="notesDrawer">
+  <h5>🎙️ 講者備忘稿（按 N 關閉）</h5>
+  <p id="notesText"></p>
+</div>
+
+<div class="controls">
+  <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">🏠 總目錄</a>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" onclick="prevSlide()">← 上一頁</button>
+  <span id="slideCounter" style="font-weight:700; min-width:56px; text-align:center;">01 / 10</span>
+  <button class="ctrl-btn" onclick="nextSlide()">下一頁 →</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnAudio" onclick="toggleAudio()">🔊 播放語音 (P)</button>
+  <button class="ctrl-btn" id="btnAuto" onclick="toggleAutoPlay()">🔁 自動連播：關</button>
+  <button class="ctrl-btn" id="btnSpeed" onclick="cycleSpeed()">1.0x</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnGrid" onclick="toggleGrid()">📑 目錄 (G)</button>
+  <button class="ctrl-btn" id="btnNotes" onclick="toggleNotes()">🎙️ 講稿 (N)</button>
+  <button class="ctrl-btn" onclick="window.print()">🖨️ PDF</button>
+</div>
+<audio id="slideAudio" preload="metadata"></audio>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt="">
+  <div class="lightbox-cap" id="lbCap"></div>
+</div>
+
+<div class="grid-modal" id="gridModal" onclick="if(event.target===this) toggleGrid()">
+  <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; color:#FFF;">
+    <h2 style="font-size:22px;">📑 投影片總覽（點擊跳轉）</h2>
+    <button class="ctrl-btn" onclick="toggleGrid()">✕ 關閉 (Esc)</button>
+  </div>
+  <div class="grid-list" id="gridList"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const audioEl = document.getElementById('slideAudio');
+  let cur = 0, autoPlay = false, speedIdx = 0;
+  const speeds = [1.0, 1.15, 1.25, 0.9];
+
+  if (new URLSearchParams(location.search).get('video') === '1') {
+    document.body.classList.add('video-mode');
+  }
+
+  function updateAudioBtn(playing) {
+    const btn = document.getElementById('btnAudio');
+    btn.textContent = playing ? '⏸ 暫停語音 (P)' : '🔊 播放語音 (P)';
+    btn.classList.toggle('active', playing);
+  }
+  function loadSlideAudio(idx, shouldPlay = false) {
+    // web-only edition (audio disabled)
+    audioEl.playbackRate = speeds[speedIdx];
+    if (shouldPlay) audioEl.play().then(() => updateAudioBtn(true)).catch(() => updateAudioBtn(false));
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAudio() {
+    if (audioEl.paused) audioEl.play().then(() => updateAudioBtn(true)).catch(() => {});
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAutoPlay() {
+    autoPlay = !autoPlay;
+    const btn = document.getElementById('btnAuto');
+    btn.textContent = autoPlay ? '🔁 自動連播：開' : '🔁 自動連播：關';
+    btn.classList.toggle('active', autoPlay);
+    if (autoPlay && audioEl.paused) toggleAudio();
+  }
+  function cycleSpeed() {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    audioEl.playbackRate = speeds[speedIdx];
+    document.getElementById('btnSpeed').textContent = `${speeds[speedIdx].toFixed(2).replace(/0$/, '')}x`;
+  }
+  audioEl.addEventListener('ended', () => {
+    updateAudioBtn(false);
+    if (autoPlay && cur < slides.length - 1) setTimeout(() => renderSlide(cur + 1, true), 500);
+  });
+
+  function renderSlide(idx, playVoice = false) {
+    cur = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    document.getElementById('slideCounter').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    document.getElementById('progressFill').style.width = `${((cur + 1) / slides.length) * 100}%`;
+    document.getElementById('notesText').textContent = slides[cur].dataset.notes || '';
+    loadSlideAudio(cur, playVoice || autoPlay);
+    buildGrid();
+  }
+  function nextSlide() { renderSlide(cur + 1); }
+  function prevSlide() { renderSlide(cur - 1); }
+  function goSlide(i) { renderSlide(i); document.getElementById('gridModal').classList.remove('open'); }
+  function toggleNotes() {
+    const d = document.getElementById('notesDrawer');
+    d.classList.toggle('open');
+    document.getElementById('btnNotes').classList.toggle('active', d.classList.contains('open'));
+  }
+  function toggleGrid() { document.getElementById('gridModal').classList.toggle('open'); }
+  function buildGrid() {
+    document.getElementById('gridList').innerHTML = slides.map((s, i) => `
+      <div class="grid-item ${i === cur ? 'cur' : ''}" onclick="goSlide(${i})">
+        <div class="gnum">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+        <div class="gtitle">${s.dataset.title || ''}</div>
+      </div>`).join('');
+  }
+  function openLightbox(wrap) {
+    document.getElementById('lbImg').src = wrap.querySelector('img').src;
+    const cap = wrap.parentElement.querySelector('.fig-cap');
+    document.getElementById('lbCap').textContent = cap ? cap.textContent : '';
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+  // Interactive Hearing Self-Check & Action Advisor (Slide 8)
+  let ageProfile = 'over70';
+  function toggleChk(btn) {
+    btn.classList.toggle('checked');
+    btn.querySelector('.chk-box').textContent = btn.classList.contains('checked') ? '✓' : '';
+    updateAdvisor();
+  }
+  function setProfile(p) {
+    ageProfile = p;
+    document.querySelectorAll('.a-btn').forEach(b => b.classList.toggle('active', b.dataset.a === p));
+    updateAdvisor();
+  }
+  function updateAdvisor() {
+    const checked = Array.from(document.querySelectorAll('.chk-btn.checked')).map(b => b.dataset.k);
+    const n = checked.length;
+    const hasMci = checked.includes('mci');
+    const out = document.getElementById('simOut');
+    const badge = document.getElementById('simBadge');
+    const head = document.getElementById('simHead');
+    const test = document.getElementById('simTest');
+    const evid = document.getElementById('simEvid');
+    const nextTxt = document.getElementById('simNextTxt');
+
+    if (n === 0) {
+      out.style.borderColor = '#059669';
+      badge.style.background = '#D1FAE5'; badge.style.color = '#065F46';
+      badge.textContent = '🟢 目前無明顯重聽警訊（0 項）';
+      head.textContent = '維持良好聽力保健與定期健檢即可';
+      test.textContent = '建議 60 歲以上每 1–2 年做一次基礎純音聽力檢查（PTA）建立基線';
+      evid.textContent = ageProfile === 'under70'
+        ? 'Framingham 研究提醒：70 歲前及早掌握聽力變化，最能把握護腦黃金期'
+        : '維持清亮聽覺與豐富社交互動，有助保持大腦認知儲備';
+      nextTxt.textContent = '避免長時間暴露於高分貝噪音，控好三高與睡眠；若日後家人反映電視開太大聲，再安排耳鼻喉科評估。';
+    } else if (n <= 2 && !hasMci) {
+      out.style.borderColor = '#D97706';
+      badge.style.background = '#FEF3C7'; badge.style.color = '#92400E';
+      badge.textContent = `🟡 輕中度重聽警訊（已勾選 ${n} 項）`;
+      head.textContent = '建議預約耳鼻喉科做純音聽力檢查，別等完全聽不見！';
+      test.textContent = '耳道檢查（先排除耳垢栓塞）＋純音聽力檢查（PTA）＋語音辨識率（SDS）';
+      evid.textContent = ageProfile === 'under70'
+        ? 'Framingham 20 年追蹤：70 歲前配戴助聽器，失智風險低 61%（HR 0.39）'
+        : (ageProfile === 'highrisk'
+          ? 'ACHIEVE 試驗：合併心血管／失智高風險者配戴助聽器，3 年認知衰退減緩 48%'
+          : 'CHOICE 試驗：聽損達中度（PTA ≥35 dB）即應積極評估聽覺復健');
+      nextTxt.textContent = '先由耳鼻喉科醫師確認是否為可治癒的耳垢或中耳問題；若屬感音神經性聽損且 PTA ≥35–40 dB，建議找合格聽力師試戴驗配，越早適應越輕鬆！';
+    } else {
+      out.style.borderColor = '#DC2626';
+      badge.style.background = '#FEE2E2'; badge.style.color = '#991B1B';
+      badge.textContent = `🔴 高度重聽／護腦行動期（已勾選 ${n} 項）`;
+      head.textContent = hasMci
+        ? '建議同步安排「耳鼻喉科聽力檢查」與「神經內科記憶評估」'
+        : '強烈建議儘速完成專業聽力檢查與雙耳助聽器驗配評估';
+      test.textContent = hasMci
+        ? '純音聽力檢查（PTA）＋語音辨識率（SDS）＋神經內科認知量表（MMSE / CDR）'
+        : '完整純音聽力（PTA）＋語音辨識率（SDS）＋聽力師雙耳真耳驗配評估';
+      evid.textContent = hasMci
+        ? 'CHOICE 試驗（2026）：MCI 合併聽損配戴 2 年，認知逆轉率飆升近 6 倍（15.34% vs. 2.36%, NNT = 9）'
+        : (ageProfile === 'under70'
+          ? 'Framingham（2025）：70 歲前積極配戴，20 年失智風險顯著低 61%'
+          : 'ACHIEVE（2023）與 CHOICE（2026）：高風險與重度聽損長輩配戴助聽器獲益最顯著');
+      nextTxt.textContent = '請找合格聽力師驗配數位助聽器並安排 4–8 週追蹤微調，目標每日清醒配戴 6–8 小時；勿買廉價擴音器。若符合身心障礙聽損標準，別忘申請縣市政府輔具補助！';
+    }
+  }
+  updateAdvisor();
+
+  function answerQuiz(btn, isCorrect) {
+    const card = btn.closest('.q-card');
+    card.querySelectorAll('.q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    card.querySelector('.q-fb').classList.add('show');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeLightbox(); document.getElementById('gridModal').classList.remove('open'); return; }
+    if (document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key === 'Home') renderSlide(0);
+    else if (e.key === 'End') renderSlide(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'g' || e.key === 'G') toggleGrid();
+    else if (e.key === 'p' || e.key === 'P') toggleAudio();
+  });
+
+  const initHash = Number((location.hash.match(/slide=(\d+)/) || [])[1]);
+  renderSlide(initHash ? initHash - 1 : 0);
+</script>
+</body>
+</html>

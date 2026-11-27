@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阿茲海默新藥（Lecanemab / Donanemab）療效與 ARIA 副作用真相｜互動式大眾衛教簡報</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --teal: #0F766E;
+    --teal-soft: #E6F4F1;
+    --coral: #C2410C;
+    --coral-soft: #FFF1EB;
+    --amber-soft: #FEF3C7;
+    --ivory: #F8FAFC;
+    --surface: #FFFFFF;
+    --ink: #1E293B;
+    --slate: #475569;
+    --muted: #64748B;
+    --border: #CBD5E1;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; width: 100%;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    background: #0F172A; color: var(--ink); overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: rgba(255,255,255,0.12); z-index: 100; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #14B8A6, #38BDF8); width: 10%; transition: width 0.35s ease; }
+
+  .deck-stage { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px 20px 68px 20px; }
+  .slide {
+    display: none; width: min(1320px, 100%); height: min(760px, 100%);
+    background: var(--ivory); border-radius: 18px;
+    box-shadow: 0 12px 36px rgba(15,23,42,0.18);
+    overflow: hidden; flex-direction: column; position: relative;
+  }
+  .slide.active { display: flex; }
+
+  /* Cover */
+  .slide.cover { background: linear-gradient(135deg, #102440 0%, #1B365D 60%, #115E59 100%); color: #FFF; flex-direction: row; }
+  .cover-s1 { width: 22px; background: #14B8A6; flex-shrink: 0; }
+  .cover-s2 { width: 7px; background: #F97316; flex-shrink: 0; }
+  .cover-body { flex: 1; padding: 50px 60px 38px 54px; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-kicker { color: #5EEAD4; font-size: 16px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 12px; }
+  .cover-title { font-size: clamp(28px, 3.2vw, 44px); font-weight: 800; line-height: 1.22; margin-bottom: 16px; }
+  .cover-sub { color: #E2E8F0; font-size: 17px; line-height: 1.55; max-width: 960px; }
+  .cover-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0; }
+  .cover-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(94,234,212,0.35); border-radius: 12px; padding: 18px; cursor: pointer; transition: all 0.2s; }
+  .cover-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.15); }
+  .cover-card h4 { color: #5EEAD4; font-size: 16px; margin-bottom: 8px; }
+  .cover-card p { color: #F1F5F9; font-size: 13.5px; line-height: 1.45; }
+  .cover-meta { display: flex; justify-content: space-between; color: #94A3B8; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 14px; }
+
+  /* Standard slide */
+  .s-topbar { height: 6px; background: var(--navy); flex-shrink: 0; }
+  .s-header { display: flex; align-items: center; gap: 16px; padding: 15px 36px 12px 36px; border-bottom: 1.5px solid var(--border); background: var(--surface); flex-shrink: 0; }
+  .badge { background: var(--teal); color: #FFF; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+  .badge.coral { background: var(--coral); }
+  .badge.navy { background: var(--navy); }
+  .s-title { font-size: clamp(19px, 1.9vw, 25px); font-weight: 800; color: var(--navy); }
+  .s-main { flex: 1; padding: 16px 36px 14px 36px; display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow-y: auto; }
+  .row { display: flex; gap: 18px; flex: 1; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+
+  .fig-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 10px 14px 8px 14px; display: flex; flex-direction: column; min-height: 0; position: relative; }
+  .fig-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: zoom-in; position: relative; }
+  .fig-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.2s; }
+  .fig-wrap:hover img { transform: scale(1.015); }
+  .zoom-pill { position: absolute; top: 8px; right: 8px; background: rgba(15,23,42,0.72); color: #FFF; font-size: 11.5px; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+  .fig-cap { font-size: 12.2px; color: var(--slate); text-align: center; margin-top: 6px; line-height: 1.35; }
+
+  .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px 18px 14px 22px; position: relative; display: flex; flex-direction: column; justify-content: center; }
+  .card::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 6px; border-radius: 0 4px 4px 0; background: var(--teal); }
+  .card.coral::before { background: var(--coral); }
+  .card.navy::before { background: var(--navy); }
+  .card h3 { font-size: 16px; font-weight: 800; color: var(--teal); margin-bottom: 8px; }
+  .card.coral h3 { color: var(--coral); }
+  .card.navy h3 { color: var(--navy); }
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .bullets li { font-size: 13.8px; line-height: 1.44; color: var(--ink); }
+  .bullets li strong { color: var(--navy); }
+
+  .banner { border-radius: var(--radius); padding: 11px 16px; border: 1.5px solid var(--teal); background: var(--teal-soft); font-size: 13.6px; line-height: 1.45; }
+  .banner.coral { border-color: var(--coral); background: var(--coral-soft); }
+  .banner.amber { border-color: #D97706; background: var(--amber-soft); }
+  .banner .blabel { font-weight: 800; color: var(--teal); }
+  .banner.coral .blabel { color: var(--coral); }
+  .banner.amber .blabel { color: #B45309; }
+
+  table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+  th { background: var(--navy); color: #FFF; font-size: 13px; font-weight: 700; padding: 9px 11px; text-align: left; }
+  td { font-size: 12.8px; line-height: 1.38; padding: 8px 11px; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+  td:first-child { font-weight: 700; color: var(--navy); }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  /* Interactive APOE4 x Drug ARIA Risk Simulator (Slide 8) */
+  .sim-wrap { display: grid; grid-template-columns: 1.05fr 1.3fr; gap: 18px; flex: 1; min-height: 0; }
+  .sim-panel { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .zone-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .z-btn { border: 2px solid var(--border); background: #F8FAFC; border-radius: 12px; padding: 11px 8px; cursor: pointer; font-family: inherit; text-align: center; transition: all 0.15s; }
+  .z-btn strong { display: block; font-size: 14.5px; margin-bottom: 3px; }
+  .z-btn span { font-size: 11.8px; color: var(--slate); }
+  .z-btn.active.green { border-color: #059669; background: #D1FAE5; color: #065F46; }
+  .z-btn.active.yellow { border-color: #D97706; background: #FEF3C7; color: #92400E; }
+  .z-btn.active.red { border-color: #DC2626; background: #FEE2E2; color: #991B1B; }
+  .drug-btns { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .d-btn { border: 1.5px solid var(--border); background: #F8FAFC; border-radius: 10px; padding: 10px 14px; font-size: 13.5px; font-weight: 700; color: var(--navy); cursor: pointer; font-family: inherit; text-align: left; display: flex; justify-content: space-between; align-items: center; transition: all 0.15s; }
+  .d-btn small { font-weight: 400; font-size: 12px; color: var(--slate); }
+  .d-btn.active { border-color: var(--teal); background: var(--teal); color: #FFF; }
+  .d-btn.active small { color: #CCFBF1; }
+  .sim-out { background: var(--surface); border: 2px solid var(--teal); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .sim-badge { display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 14.5px; font-weight: 800; width: fit-content; }
+  .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sim-stat { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .sim-stat small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+  .sim-stat strong { font-size: 15px; color: var(--navy); line-height: 1.38; display: block; }
+
+  /* Quiz (Slide 9) */
+  .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; }
+  .q-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .q-card h4 { font-size: 14.2px; color: var(--navy); line-height: 1.38; }
+  .q-opt { text-align: left; background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 8px 10px; font-size: 12.8px; cursor: pointer; font-family: inherit; color: var(--ink); transition: all 0.15s; line-height: 1.35; }
+  .q-opt:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .q-opt.correct { border-color: #059669; background: #D1FAE5; color: #065F46; font-weight: 700; }
+  .q-opt.wrong { border-color: #DC2626; background: #FEE2E2; color: #991B1B; }
+  .q-fb { font-size: 12.3px; line-height: 1.4; color: var(--slate); display: none; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .q-fb.show { display: block; }
+
+  .s-footer { height: 40px; padding: 0 36px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 11.2px; color: var(--muted); background: var(--surface); flex-shrink: 0; }
+  .pnum { font-weight: 800; color: var(--navy); font-size: 12.5px; }
+
+  .controls { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.92); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 6px 14px; display: flex; align-items: center; gap: 8px; z-index: 120; color: #F8FAFC; font-size: 13px; }
+  .ctrl-btn { background: rgba(255,255,255,0.1); color: #FFF; border: none; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .ctrl-btn:hover { background: rgba(20,184,166,0.55); }
+  .ctrl-btn.active { background: var(--teal); }
+  .ctrl-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.2); }
+
+  .notes-drawer { position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); width: min(1000px, 92vw); max-height: 210px; overflow-y: auto; background: rgba(15,23,42,0.96); color: #F1F5F9; border: 1px solid rgba(94,234,212,0.45); border-radius: 14px; padding: 16px 22px; z-index: 115; display: none; }
+  .notes-drawer.open { display: block; }
+  .notes-drawer h5 { color: #5EEAD4; font-size: 13px; margin-bottom: 6px; }
+  .notes-drawer p { font-size: 14.5px; line-height: 1.6; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(15,23,42,0.92); z-index: 200; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 28px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 82vh; background: #FFF; border-radius: 12px; padding: 10px; }
+  .lightbox-cap { color: #E2E8F0; font-size: 14px; margin-top: 12px; text-align: center; max-width: 960px; }
+
+  .grid-modal { position: fixed; inset: 0; background: rgba(15,23,42,0.94); z-index: 180; display: none; padding: 40px; overflow-y: auto; }
+  .grid-modal.open { display: block; }
+  .grid-list { max-width: 1100px; margin: 20px auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .grid-item { background: #1E293B; border: 1.5px solid #334155; border-radius: 12px; padding: 16px; color: #F8FAFC; cursor: pointer; }
+  .grid-item:hover, .grid-item.cur { border-color: #14B8A6; background: #134E4A; }
+  .grid-item .gnum { color: #5EEAD4; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .grid-item .gtitle { font-size: 15px; font-weight: 700; }
+
+  /* Video capture mode (?video=1) */
+  body.video-mode { background: var(--ivory); }
+  body.video-mode .progress-track, body.video-mode .controls, body.video-mode .notes-drawer, body.video-mode .zoom-pill { display: none !important; }
+  body.video-mode .deck-stage { padding: 0; width: 100vw; height: 100vh; }
+  body.video-mode .slide { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+
+  @media print {
+    body { background: #FFF; overflow: visible; }
+    .progress-track, .controls, .notes-drawer, .lightbox, .grid-modal, .zoom-pill { display: none !important; }
+    .deck-stage { display: block; padding: 0; height: auto; }
+    .slide { display: flex !important; width: 100%; height: 100vh; page-break-after: always; box-shadow: none; border-radius: 0; }
+  }
+
+  #btnAudio, #btnAuto, #btnSpeed, .ctrl-audio-sep { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="deck-stage">
+
+  <!-- ==================== S01 COVER ==================== -->
+  <section class="slide cover active" data-title="封面：阿茲海默新藥療效與 ARIA 副作用真相"
+    data-notes="大家好！近年阿茲海默症迎來兩款轟動全球的抗類澱粉標靶新藥，Lecanemab 與 Donanemab。許多家屬最想問兩個問題：第一，打這類昂貴的新藥，真的能治好失智、或讓長輩多賺好幾年正常生活嗎？第二，新聞說的腦水腫跟腦出血副作用 ARIA，到底有多可怕？今天我們用十分鐘，全部採用二零二五到二零二六年最新國際醫學期刊原圖與亞洲真實世界數據，帶一般民眾與家屬客觀、安心地看懂療效與安全真相！">
+    <div class="cover-s1"></div>
+    <div class="cover-s2"></div>
+    <div class="cover-body">
+      <div>
+        <div class="cover-kicker">大眾醫學衛教｜阿茲海默症標靶新藥白話解析</div>
+        <h1 class="cover-title">阿茲海默新藥能「治好失智」嗎？<br>Lecanemab 與 Donanemab 療效與 ARIA 副作用真相</h1>
+        <p class="cover-sub">
+          不誇大療效、也不製造恐慌！用最新 2025–2026 年國際期刊真實原圖、亞洲多中心真實世界實證、<br>
+          APOE ε4 基因風險互動模擬器與門診迷思快問快答，陪您做出最安心的醫療決策。
+        </p>
+      </div>
+      <div class="cover-grid">
+        <div class="cover-card" onclick="goSlide(1)">
+          <h4>01 真實療效真相</h4>
+          <p>減緩 27–36% 等於爭取幾個月？能逆轉退化嗎？</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(2)">
+          <h4>02 兩大新藥比一比</h4>
+          <p>斑塊清越乾淨退化越慢？Lecanemab vs Donanemab</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(3)">
+          <h4>03 看懂 ARIA 副作用</h4>
+          <p>真實腦部 MRI 看懂腦水腫、微出血與漸進滴定降風險</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(6)">
+          <h4>04 亞洲實證與模擬器</h4>
+          <p>韓中真實世界數據、APOE ε4 風險模擬與 3 大迷思</p>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>📚 本簡報所有科學圖表與腦部 MRI 皆取材自國際同行審查期刊原圖（零合成圖），每頁附出處與 DOI</span>
+        <span>🔊 鍵盤 ← → 換頁 ｜ 點擊圖片可放大</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S02 REALISTIC EFFICACY (TIME-SAVED & 36M) ==================== -->
+  <section class="slide" data-title="真實療效真相：減緩退化，而非逆轉失智"
+    data-notes="首先我們誠實面對民眾最關心的療效真相。Lecanemab 與 Donanemab 是清除腦中類澱粉斑塊的疾病修飾藥物，它們的角色是「踩煞車、減慢退化速度」，並不能讓已經退化的記憶力倒流。在十八個月的關鍵臨床試驗中，Lecanemab 讓認知退化減慢約兩成七，換算約爭取四到五個月；Donanemab 在早期低中度 Tau 族群減慢三成五到四成，約爭取四點四到七點五個月。而看上方二零二五年發表的 CLARITY AD 三十六個月延伸追蹤原圖，持續治療可讓進展到下一失智分期的風險降低三成，但因為十八個月後沒有隨機安慰劑對照組，能否逐年累積成「延緩數年」，學界仍保持審慎態度！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">01 真實療效真相</span>
+      <h2 class="s-title">新藥能「延緩數年」嗎？——誠實看懂 18 至 36 個月療效數據</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="height: 295px;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/vandyck2025_fig5_time_to_worsening.png" alt="van Dyck 2025 Fig 5">
+        </div>
+        <div class="fig-cap">原圖：Lecanemab 36 個月追蹤（CLARITY AD OLE）——進展至下一失智分期（MCI→輕度→中度）風險下降約 30%（HR = 0.692, P = 0.00003）；18 個月後係與 ADNI 歷史自然病程對照</div>
+      </div>
+      <table>
+        <thead><tr><th>關鍵問題</th><th>Lecanemab（CLARITY AD, 18 個月）</th><th>Donanemab（TRAILBLAZER-ALZ 2, 76 週）</th><th>一般民眾正確期待</th></tr></thead>
+        <tbody>
+          <tr><td>能逆轉或治癒失智嗎？</td><td><strong>不能</strong>（目標為減緩惡化斜率）</td><td><strong>不能</strong>（目標為減緩惡化斜率）</td><td>幫大腦「踩煞車」，非時光倒流</td></tr>
+          <tr><td>18 個月減緩退化幅度</td><td>CDR-SB 減緩約 <strong>27%</strong>（差 −0.45 分）</td><td>低／中 Tau 族群減緩 <strong>35–36%</strong>（合併 29%）</td><td>屬於溫和至中度（modest）效益</td></tr>
+          <tr><td>換算「爭取時間」</td><td>約 <strong>4–5 個月</strong>（保守估 3–4 個月）</td><td>約 <strong>4.4 個月（iADRS）至 7.5 個月（CDR-SB）</strong></td><td>以「月」計，尚無 RCT 證實延緩數年</td></tr>
+          <tr><td>適用階段（限早期！）</td><td>MCI 或輕度失智（<strong>CDR 0.5–1</strong>）＋ Aβ 陽性</td><td>MCI 或輕度失智（<strong>CDR 0.5–1</strong>）＋ Aβ 陽性</td><td>中重度失智（CDR ≥ 2）<strong>不建議使用</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="s-footer">
+      <span>出處：van Dyck CH et al. <em>Alzheimer's &amp; Dementia</em> (2025) Fig. 5 | DOI: 10.1002/alz.70905 (PMID: 41355080)；Fox NC et al. <em>Lancet</em> (2025)</span>
+      <span class="pnum">02 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S03 AMYLOID CLEARANCE & DRUG COMPARISON ==================== -->
+  <section class="slide" data-title="斑塊清越乾淨越有效？兩大新藥比一比"
+    data-notes="許多家屬會問：把腦中的類澱粉斑塊清乾淨，退化真的會變慢嗎？請看二零二五年十二月發表在《JAMA Neurology》的原圖：研究者把參與者依治療後殘餘的腦部類澱粉量分成十組，結果發現群體層級的相關性非常高，殘餘斑塊越少、越接近零，七十六週後的臨床退化分數就越輕，CDR SB 相關係數 R 平方高達 0.87！不過作者也提醒，個別長輩的病程仍會受 Tau 蛋白與腦血管病變影響。下方表格幫大家比較兩款新藥：Lecanemab 每兩週打一次、採持續維持；Donanemab 每四週打一次，一旦正子掃描確認斑塊清乾淨，大約一半患者可在一年內依計畫停藥！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">02 兩大新藥比一比</span>
+      <h2 class="s-title">斑塊清得越乾淨，退化越慢嗎？——Lecanemab 與 Donanemab 比較</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="height: 255px;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/lu2025_fig2_amyloid_clinical.png" alt="Lu 2025 JAMA Neurology Fig 2">
+        </div>
+        <div class="fig-cap">原圖：TRAILBLAZER-ALZ 2 次分析——治療後殘餘類澱粉越低（越靠近左側 0 Centiloids），76 週 iADRS（R²=0.73）與 CDR-SB（R²=0.87）退化越慢（群體層級相關，個人軌跡仍有變異）</div>
+      </div>
+      <table>
+        <thead><tr><th>比較項目</th><th>Lecanemab（樂意保 Leqembi）</th><th>Donanemab（欣智樂 Kisunla）</th></tr></thead>
+        <tbody>
+          <tr><td>標靶對象</td><td>優先結合可溶性 Aβ 原纖維（protofibrils）</td><td>專一鎖定已沉積之成熟類澱粉斑塊（N3pG-Aβ）</td></tr>
+          <tr><td>給藥頻率與方式</td><td>每 <strong>2 週</strong>靜脈輸注一次（體重計量 10 mg/kg）</td><td>每 <strong>4 週</strong>靜脈輸注一次（固定劑量，推薦漸進滴定）</td></tr>
+          <tr><td>停藥機制</td><td>完成 18 個月後通常需持續維持治療</td><td><strong>達標可停藥（Treat-to-clear）</strong>：PET 轉陰可計畫性畢業</td></tr>
+          <tr><td>臨床試驗 ARIA-E 率</td><td>整體約 <strong>12.6%</strong>（有症狀約 2.8%）</td><td>標準劑量 <strong>23.7%</strong> → <strong>漸進滴定降至 13.7%</strong></td></tr>
+          <tr><td>真實世界停藥主因</td><td>ARIA、輸注反應、個人意願、交通與自費經濟負擔</td><td>除副作用與費用外，部分為「清除達標、依計畫停藥」</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="s-footer">
+      <span>出處：Lu M et al. <em>JAMA Neurology</em> (2025) 82(12):1251–1256, Fig. 2 | DOI: 10.1001/jamaneurol.2025.3869 (PMID: 41082199)；Wang et al. (2025)</span>
+      <span class="pnum">03 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S04 WHAT IS ARIA? REAL BRAIN MRI ==================== -->
+  <section class="slide" data-title="看懂 ARIA：真實腦部 MRI 揭秘腦水腫與微出血"
+    data-notes="接下來談大家最擔心的副作用：ARIA，中文叫「類澱粉蛋白相關影像異常」。到底長什麼樣子？請看左邊二零二六年中國六中心真實世界研究的真實腦部 MRI 原圖！上方 A 圖是 ARIA-E，也就是腦部局部水腫或滲出：一月三號可以看到左後方白色箭頭處出現一小塊亮白水腫，但經過暫停給藥與密切追蹤，到五月二十四號水腫就完全消退了！下方 B 圖是 ARIA-H，代表腦部微小出血點或表層鐵沉積。絕大多數 ARIA 完全沒有症狀，是靠定期 MRI 掃描才發現的；但萬一出現劇烈頭痛、意識混亂、視力模糊或抽搐，一定要立刻就醫！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">03 看懂 ARIA 副作用</span>
+      <h2 class="s-title">什麼是 ARIA？從真實腦部 MRI 看懂「腦水腫」與「微出血」</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.05;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/zhang2026_fig4_aria_mri.png" alt="Zhang 2026 Fig 4 MRI">
+          </div>
+          <div class="fig-cap">原圖：(A) ARIA-E 腦水腫追蹤 MRI（1 月出現白箭頭亮斑 → 5 月完全消退）；(B) ARIA-H 微出血點（SWI 影像箭頭處）</div>
+        </div>
+        <div class="col" style="flex: 1.15;">
+          <div class="card">
+            <h3>🌊 ARIA-E（腦水腫／滲出）— 像「清淤時水管暫時滲水」</h3>
+            <ul class="bullets">
+              <li>● <strong>成因：</strong>抗體快速清除腦血管壁的類澱粉蛋白時，可能引起短暫發炎與血管滲漏。</li>
+              <li>● <strong>多數可逆：</strong>高達 <strong>7–8 成無症狀</strong>；依分級暫停用藥觀察數月，影像多會如左圖 A 自行消退。</li>
+            </ul>
+          </div>
+          <div class="card coral">
+            <h3>🩸 ARIA-H（微出血／皮質表層鐵沉積）— 血管壁脆弱警訊</h3>
+            <ul class="bullets">
+              <li>● <strong>成因：</strong>腦小血管微出血點或含鐵血黃素沉積；若基線 MRI 已有<strong>多發微出血或表層鐵沉積</strong>，風險大增。</li>
+              <li>● <strong>極少數嚴重出血：</strong>大出血發生率約 &lt;1%，但併用<strong>抗凝血劑</strong>會顯著拉高出血風險。</li>
+            </ul>
+          </div>
+          <div class="banner coral">
+            <span class="blabel">🚨 家屬必記紅旗警訊（立刻就醫並主動告知用藥）：</span><br>
+            突發<strong>劇烈頭痛、意識混亂、視力改變、步態不穩、噁心嘔吐、單側無力或抽搐</strong>。ARIA 可能模仿中風，<strong>切勿誤打血栓溶解劑（tPA）</strong>，以免引發致命腦出血！
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Zhang S et al. <em>Alzheimer's Research &amp; Therapy</em> (2026) Fig. 4 | DOI: 10.1186/s13195-026-02252-9；Wang et al. (2025)</span>
+      <span class="pnum">04 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S05 WHEN DOES ARIA HAPPEN & APOE4 ==================== -->
+  <section class="slide" data-title="ARIA 黃金監測期：前 6 個月與 APOE ε4 基因分層"
+    data-notes="家屬常問：是不是打越久、腦水腫風險越高？答案其實剛好相反！請看這張 CLARITY AD 三十六個月長期追蹤的原圖：圖中三條線代表三種不同的 APOE 4 基因型，橫軸是治療月數。大家可以一眼看出兩個超級關鍵的規律：第一，三條線幾乎都在「前六個月」快速上升，六個月之後就變得很平緩，代表將近九成的 ARIA-E 都發生在治療初期半年內！第二，基因型影響巨大——最上面深藍色線是攜帶兩套 APOE 4 的同型合子，ARIA-E 累積機率約三成五；淺藍色單套攜帶者約一成三；粉紅色非攜帶者只有約百分之七。所以開打前一定要抽血驗 APOE 基因並按時做 MRI！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">03 看懂 ARIA 副作用</span>
+      <h2 class="s-title">什麼時候最容易發生 ARIA？——「前 6 個月」與 APOE ε4 基因真相</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="height: 315px;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/vandyck2025_fig1_aria_time.png" alt="van Dyck 2025 Fig 1">
+        </div>
+        <div class="fig-cap">原圖：CLARITY AD 36 個月長期安全性（Lecanemab）——ARIA-E 絕大多數發生於前 6 個月，之後曲線趨平；APOE ε4 同型合子（深藍 ~35%）明顯高於雜合子（淺藍 ~13%）與非攜帶者（粉紅 ~7%）</div>
+      </div>
+      <div class="row">
+        <div class="card navy" style="flex: 1.25;">
+          <h3>🛡️ 治療前中後「三道安全防護網」</h3>
+          <ul class="bullets">
+            <li>● <strong>開打前必做：</strong>抽血檢測 <strong>APOE ε4 基因型</strong> ＋ 基準腦部 MRI（排除 &gt;4 個微出血、表層鐵沉積或大片出血）。</li>
+            <li>● <strong>前半年密集監測：</strong>Lecanemab 於第 5、7、14 次輸注前安排 MRI（高風險者加掃第 3、26 次）；Donanemab 亦於前幾劑密集排檢。</li>
+            <li>● <strong>長期安全穩定：</strong>CLARITY AD 36 個月追蹤（1,616 人）證實，6 個月後新發 ARIA-E 比率降至接近安慰劑水準，死亡率與安慰劑相當。</li>
+          </ul>
+        </div>
+        <div class="banner amber" style="flex: 0.85;">
+          <div class="blabel">🧬 APOE ε4 基因小常識</div>
+          <p style="margin-top:6px;">每個人都有兩份 APOE 基因。帶有 <strong>2 份 ε4（同型合子）</strong>者 ARIA 風險最高，歐盟與部分指引甚至對此族群設限；<strong>務必在用藥前與醫師充分討論利弊</strong>，不要盲目跟風！</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：van Dyck CH et al. <em>Alzheimer's &amp; Dementia</em> (2025) Fig. 1, Table 2 | DOI: 10.1002/alz.70905 (PMID: 41355080)</span>
+      <span class="pnum">05 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S06 MODIFIED TITRATION BREAKTHROUGH ==================== -->
+  <section class="slide" data-title="降風險突破：Donanemab 漸進式劑量滴定大降 ARIA"
+    data-notes="既然前六個月風險最高，醫學界有沒有辦法讓治療更安全？二零二五年發表在《阿茲海默症與失智症》期刊的 TRAILBLAZER-ALZ 6 第三期試驗，帶來非常振奮的好消息！研究者把 Donanemab 的初期給藥方式從原本直接打七百毫克，改成「漸進式劑量滴定」，第一劑減半從三百五十毫克慢慢往上爬升。請看左邊原圖：整體 ARIA-E 發生率從百分之二十三點七大幅降到十三點七，相對風險下降超過四成！尤其是最高風險的 APOE 4 同型合子，ARIA-E 竟然從百分之五十七暴降到百分之十九，而且完全沒有出現嚴重等級的腦水腫！更棒的是，二十四週清除腦中斑塊的效果幾乎一模一樣，安全與療效可以兼得！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">03 降低風險新策略</span>
+      <h2 class="s-title">好消息！Donanemab「漸進式劑量滴定」讓高風險組 ARIA-E 暴降</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.05;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/wang2025_fig3a_apoe4_titration.png" alt="Wang 2025 Fig 3A">
+          </div>
+          <div class="fig-cap">原圖：TRAILBLAZER-ALZ 6（24 週）——採漸進滴定（紅柱）後，APOE ε4 同型合子 ARIA-E 從 57% 大降至 19%</div>
+        </div>
+        <div class="col" style="flex: 1.25;">
+          <table>
+            <thead><tr><th>TRAILBLAZER-ALZ 6（n=843, 24 週）</th><th>傳統標準劑量<br>(700×3→1400mg)</th><th>漸進式滴定<br>(350→700→1050→1400mg)</th></tr></thead>
+            <tbody>
+              <tr><td>整體 ARIA-E 發生率</td><td>23.7%</td><td><strong>13.7%</strong>（相對風險降 <strong>40.5%</strong>）</td></tr>
+              <tr><td>APOE ε4 同型合子 ARIA-E</td><td>57.1%（有症狀 4.8%）</td><td><strong>19.0%（有症狀 0%！）</strong></td></tr>
+              <tr><td>影像嚴重度（Severe ARIA-E）</td><td>有嚴重案例</td><td><strong>0 例嚴重 ARIA-E</strong>（P = 0.011）</td></tr>
+              <tr><td>皮質表層鐵沉積（cSS）</td><td>12.6%</td><td><strong>6.6%</strong>（相對風險降 45%）</td></tr>
+              <tr><td>24 週類澱粉清除幅度（PET）</td><td>−58.8 Centiloids</td><td><strong>−56.3 Centiloids（藥效相當！）</strong></td></tr>
+              <tr><td>24 週達停藥門檻（&lt;24.1 CL）</td><td>56.7%</td><td><strong>50.7%</strong>（血漿 p-tau217 降幅一致）</td></tr>
+            </tbody>
+          </table>
+          <div class="banner">
+            <span class="blabel">💡 科學原理白話說：</span>「起跑慢一點、溫和清淤」，避免一開始大量抗體沖刷血管壁造成滲水，第 12 週後血中藥物濃度完全重疊，<strong>安全性大升、清斑塊不打折！</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Wang H et al. <em>Alzheimer's &amp; Dementia</em> (2025) 21(4):e70062, Fig. 3A, Table 2 | DOI: 10.1002/alz.70062 (PMID: 40172303)</span>
+      <span class="pnum">06 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S07 ASIAN REAL-WORLD EVIDENCE ==================== -->
+  <section class="slide" data-title="亞洲真實世界實證：韓國 663 人與中國 108 人數據"
+    data-notes="歐美臨床試驗跟我們亞洲人一樣嗎？二零二六年最新發表的韓國三十二家醫院 JOY-ALZ 登錄研究，以及中國六中心真實世界世代，給了台灣病友極具參考價值的答案！請看左邊韓國六百五十七位使用 Lecanemab 患者的原圖：東亞族群的 ARIA-E 腦水腫發生率只有百分之四點一，有症狀的更只有百分之零點六，明顯低於歐美試驗！中國漸進滴定 Donanemab 世代的 ARIA-E 也只有百分之二點八。但要特別提醒兩個亞洲實務重點：第一，輸注相關反應如發燒、皮疹相當常見，韓國 Lecanemab 達兩成七，中國 Donanemab 在第二次增量輸注時甚至有百分之一點九過敏性休克；第二，基線 MRI 若有表面鐵沉積，ARIA-E 風險會暴增七點四五倍！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">04 亞洲真實世界</span>
+      <h2 class="s-title">亞洲人打新藥更安全嗎？——韓國 663 人 ＆ 中國 108 人最新實證</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.05;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/kang2026_fig3_joyalz_aria.png" alt="Kang 2026 JOY-ALZ Fig 3">
+          </div>
+          <div class="fig-cap">原圖：韓國 JOY-ALZ（n=657, Lecanemab）——(A) 依 APOE4 分層之 ARIA 比例；(B–C) 多發生於前幾次輸注；(D) 前 7 個月免除 ARIA 機率曲線</div>
+        </div>
+        <div class="col" style="flex: 1.25;">
+          <table>
+            <thead><tr><th>真實世界／試驗世代</th><th>ARIA-E</th><th>ARIA-H</th><th>輸注反應 (IRR)</th><th>關鍵停藥／安全提醒</th></tr></thead>
+            <tbody>
+              <tr><td>歐美 RCT（CLARITY AD）<br>Lecanemab n=898</td><td>12.6%</td><td>17.3%</td><td>26.4%</td><td>有症狀 ARIA-E 2.8%</td></tr>
+              <tr><td><strong>韓國 JOY-ALZ（2026）</strong><br>Lecanemab n=663</td><td><strong>4.1%</strong><br>(有症狀 0.6%)</td><td>孤立 12.0%</td><td><strong>26.7%</strong><br>(發燒 9.7%)</td><td>表層鐵沉積 HR <strong>7.45</strong>；預給藥降 IRR（24%→13.8%）</td></tr>
+              <tr><td><strong>中國六中心（2026）</strong><br>Donanemab 滴定 n=108</td><td><strong>2.8%</strong><br>(併發 2.8%)</td><td>5.6%</td><td>13.0%<br>(休克 <strong>1.9%</strong>)</td><td>第 2 次升至 700mg IRR 高峰；12 月 32% PET 轉陰</td></tr>
+              <tr><td>日本全國監測（2026）<br>Lecanemab n=2,672</td><td colspan="2">28 週停藥率 <strong>7.3%</strong></td><td>佔停藥 11.3%</td><td>停藥主因：意願 27.7%、非 ARIA AE 26.7%、ARIA 12.3%</td></tr>
+            </tbody>
+          </table>
+          <div class="banner amber">
+            <span class="blabel">🇹🇼 對台灣門診的 3 大啟示：</span>
+            ① 東亞 ARIA-E 雖偏低，仍須嚴格判讀基線 MRI（微出血與表面鐵沉積）；② 初期輸注務必備妥<strong>預給藥與抗過敏急救準備</strong>；③ 自費負擔高，務必做好長期財務與追蹤規劃。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Kang SH et al. <em>Alzheimers Res Ther</em> (2026) Fig. 3 | DOI: 10.1186/s13195-026-02232-z；Zhang S et al. (2026) DOI: 10.1186/s13195-026-02252-9</span>
+      <span class="pnum">07 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S08 INTERACTIVE APOE4 x DRUG RISK SIMULATOR ==================== -->
+  <section class="slide" data-title="互動模擬器：APOE ε4 基因 × 新藥方案風險評估"
+    data-notes="接下來請大家動手操作這個「APOE 4 基因與新藥方案互動模擬器」！步驟一，先選擇長輩的 APOE 4 基因型：是非攜帶者、帶有一套 ε4，還是帶有兩套 ε4 的同型合子；步驟二，再切換三種治療方案：Lecanemab 標準療程、Donanemab 漸進式滴定，或傳統 Donanemab 標準劑量。右邊會即時顯示根據國際第三期試驗與東亞真實世界整理的 ARIA-E 預估風險、給藥特色，以及門診醫病共享決策建議。趕快點點看不同組合的差別吧！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 風險互動模擬</span>
+      <h2 class="s-title">🎛️ 互動體驗：APOE ε4 基因 × 新藥方案，ARIA 風險差多少？</h2>
+    </div>
+    <div class="s-main">
+      <div class="sim-wrap">
+        <div class="sim-panel">
+          <div>
+            <h3 style="font-size:15px; color:var(--navy); margin-bottom:10px;">步驟 1：選擇 APOE ε4 基因型（用藥前必驗）</h3>
+            <div class="zone-btns">
+              <button class="z-btn green" data-g="non" onclick="setGeno('non')"><strong>🟢 非攜帶者</strong><span>ε3/ε3（風險最低）</span></button>
+              <button class="z-btn yellow active" data-g="het" onclick="setGeno('het')"><strong>🟡 單套雜合子</strong><span>ε3/ε4（中度風險）</span></button>
+              <button class="z-btn red" data-g="hom" onclick="setGeno('hom')"><strong>🔴 雙套同型合子</strong><span>ε4/ε4（最高風險）</span></button>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size:15px; color:var(--navy); margin-bottom:10px;">步驟 2：選擇抗類澱粉新藥與給藥方案</h3>
+            <div class="drug-btns">
+              <button class="d-btn active" data-d="lec" onclick="setDrug('lec')"><span>Lecanemab 標準療程</span><small>每 2 週輸注・持續維持</small></button>
+              <button class="d-btn" data-d="don_mod" onclick="setDrug('don_mod')"><span>Donanemab 漸進式滴定（推薦）</span><small>每 4 週・350→1400mg・達標可停</small></button>
+              <button class="d-btn" data-d="don_std" onclick="setDrug('don_std')"><span>Donanemab 傳統標準劑量</span><small>每 4 週・700mg 起跳（對照參考）</small></button>
+            </div>
+          </div>
+          <div class="banner" style="margin-top:auto;">
+            <span class="blabel">📌 風險不只看基因！</span><br>
+            若基線腦部 MRI 已有 <strong>≥5 個微出血</strong>、<strong>皮質表層鐵沉積（HR 7.45）</strong>或正在服用<strong>抗凝血劑</strong>，ARIA 風險會再大幅上升，須由神經科醫師個別評估。
+          </div>
+        </div>
+
+        <div class="sim-out" id="simOut">
+          <div>
+            <div class="sim-badge" id="simBadge" style="background:#FEF3C7; color:#92400E;">🟡 中度 ARIA 風險族群</div>
+            <h3 id="simHead" style="font-size:19.5px; color:var(--navy); margin-top:10px;">Lecanemab × APOE ε4 雜合子（單套）</h3>
+          </div>
+          <div class="sim-grid">
+            <div class="sim-stat"><small>預估 ARIA-E 發生率（試驗／亞洲實務）</small><strong id="simAria">全球試驗約 11–13%（東亞真實世界 JOY-ALZ 約 3.1%）</strong></div>
+            <div class="sim-stat"><small>預期 18 個月療效與給藥特色</small><strong id="simEff">退化減緩約 27%（爭取 4–5 個月）；每 2 週回診輸注</strong></div>
+          </div>
+          <div class="banner" id="simNext">
+            <span class="blabel">👉 門診醫病共享決策（SDM）建議：</span><span id="simNextTxt">屬於臨床常見適合評估族群。需落實前 6 個月排程 MRI（第 5、7、14 次輸注前），並於初期給予抗過敏預給藥以降低發燒等輸注反應。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>模擬數據依據：van Dyck et al. <em>Alzheimers Dement</em> (2025); Wang et al. <em>Alzheimers Dement</em> (2025); Kang et al. <em>Alzheimers Res Ther</em> (2026)</span>
+      <span class="pnum">08 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S09 MYTHS & INTERACTIVE QUIZ ==================== -->
+  <section class="slide" data-title="門診最常被問的 3 大迷思：互動快問快答"
+    data-notes="接下來用三個門診最常被家屬問到的真實情境，來做快問快答！第一題：打完新藥把腦中斑塊清乾淨後，長輩記憶力會恢復到生病前、或保證延緩失智三到五年嗎？第二題：正在打阿茲海默新藥的長輩，萬一突然單側無力或講話不清送急診，家屬第一時間一定要告訴醫師什麼？第三題：已經是中重度失智、生活無法自理的長輩，自費打新藥有效嗎？快點擊選項看看即時解析吧！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 迷思破解</span>
+      <h2 class="s-title">門診家屬最常問的 3 大迷思：點擊選項，立刻看正確答案！</h2>
+    </div>
+    <div class="s-main">
+      <div class="banner" style="padding:10px 18px;">
+        <span class="blabel">🩺 國際專家共識原則：</span>抗類澱粉新藥是阿茲海默症治療史上的重要里程碑，但必須建立在<strong>「正確分期（早期 CDR 0.5–1）、合理療效期待、嚴謹影像安全監測」</strong>三大前提上！
+      </div>
+      <div class="quiz-grid">
+        <div class="q-card">
+          <h4>Q1. 新聞說新藥能把腦中類澱粉斑塊清乾淨，那打完後長輩記憶會恢復正常，或保證多賺 3–5 年嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 會！斑塊清完記憶就會完全恢復到生病前</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 不會逆轉記憶；18 個月約減緩退化 27–36%（爭取 4–7.5 月），能否累積成數年尚待驗證</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 只要打一劑就能終身免疫不再退化</button>
+          <div class="q-fb">✅ <strong>解析：</strong>UpToDate 與 Lancet 2025 皆強調，現有 RCT 顯示的是 18 個月內「以月計算」的減緩效益，且停藥後斑塊可能緩慢再累積，屬「減速」而非「治癒」。</div>
+        </div>
+        <div class="q-card">
+          <h4>Q2. 正在打 Lecanemab 或 Donanemab 的長輩，某天突然講話不清、單側無力送急診，家屬最該做什麼？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 什麼都不用說，讓急診趕快打通血路針（血栓溶解劑 tPA）</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 第一時間告知急診「正在打阿茲海默抗類澱粉新藥」，請先評估是否為 ARIA 再決定用藥</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 先帶回家睡一覺，隔天再回神經內科門診</button>
+          <div class="q-fb">✅ <strong>解析：</strong>TRAILBLAZER-ALZ 6 曾有患者因 ARIA 表現酷似急性中風，誤打血栓溶解劑引發致命大出血！建議隨身攜帶「新藥治療警訊卡」。</div>
+        </div>
+        <div class="q-card">
+          <h4>Q3. 80 歲阿公已經中重度失智（CDR 2–3）、認不得家人，家屬想集資自費打新藥「拚拚看」，適合嗎？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 適合，越嚴重打起來效果越明顯</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 不建議！新藥僅核准用於早期（MCI／輕度失智 CDR 0.5–1），中重度缺乏療效證據且風險高</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">C. 不需要做任何基因或 MRI 檢查，直接自費就能打</button>
+          <div class="q-fb">✅ <strong>解析：</strong>進入中重度後下游 Tau 與神經退化已主導病程，清除 Aβ 難帶來臨床好處；此刻更應把資源投入失智照護、防跌與照顧者支持。</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>資料依據：Fox NC et al. <em>Lancet</em> (2025); Wang H et al. <em>Alzheimers Dement</em> (2025); UpToDate Amyloid-targeted therapies (v5.0)</span>
+      <span class="pnum">09 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S10 SUMMARY & REFERENCES ==================== -->
+  <section class="slide" data-title="總結與完整學術文獻出處"
+    data-notes="最後用四句話，幫大家把今天整支衛教影片打包帶走：第一，抗類澱粉新藥是減緩退化而非逆轉失智，十八個月約爭取四到七點五個月，越早期介入效果越明顯；第二，不是人人都適合，必須限於輕度認知障礙或輕度失智，且開打前要確認類澱粉陽性、驗 APOE 4 基因與做基線腦部 MRI；第三，ARIA 腦水腫九成發生在前六個月，多數無症狀且可逆，Donanemab 漸進式滴定更能大幅降低高風險族的風險；第四，請與神經內科醫師充分討論自費負擔與回診頻率，急診就醫務必主動告知用藥史！感謝您的收看！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">總結與出處</span>
+      <h2 class="s-title">4 句話帶走重點 ＆ 本簡報國際期刊原圖與文獻出處</h2>
+    </div>
+    <div class="s-main">
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;">
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>1. 減緩而非逆轉</h3>
+          <p style="font-size:13px; line-height:1.45;">18 個月減速 27–36%（爭取約 4–7.5 月），幫大腦踩煞車，越早介入越有機會保留功能。</p>
+        </div>
+        <div class="card navy" style="padding:12px 14px 12px 18px;">
+          <h3>2. 精準篩選對象</h3>
+          <p style="font-size:13px; line-height:1.45;">限早期 AD（CDR 0.5–1）；開打前必確認 Aβ 病理、APOE ε4 基因與基線腦部 MRI。</p>
+        </div>
+        <div class="card" style="padding:12px 14px 12px 18px;">
+          <h3>3. ARIA 可防可控</h3>
+          <p style="font-size:13px; line-height:1.45;">9 成發生在前 6 個月且多無症狀；漸進式滴定讓高風險組 ARIA-E 風險大幅下降。</p>
+        </div>
+        <div class="card coral" style="padding:12px 14px 12px 18px;">
+          <h3>4. 醫病共享決策</h3>
+          <p style="font-size:13px; line-height:1.45;">衡酌自費、輸注與 MRI 負擔；隨身帶警訊卡，急診務必主動告知用藥避免誤打 tPA。</p>
+        </div>
+      </div>
+
+      <div style="flex:1; background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:15px 22px; overflow-y:auto;">
+        <h3 style="font-size:15px; color:var(--navy); margin-bottom:10px;">📚 本簡報使用之國際期刊原圖與文獻出處（Peer-Reviewed References）</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px 26px; font-size:12.3px; line-height:1.46; color:var(--slate);">
+          <div><strong>1.</strong> van Dyck CH, Sabbagh M, Cohen S, et al. Long-Term Safety and Efficacy of Lecanemab in Early Alzheimer's Disease: Results From the Clarity AD Open-Label Extension Study. <em>Alzheimer's &amp; Dementia</em>. 2025;21:e70905. DOI: <code>10.1002/alz.70905</code>｜PMID: <code>41355080</code>（原圖：Fig. 1, Fig. 5）</div>
+          <div><strong>4.</strong> Kang SH, et al. Safety, short-term clinical outcomes, and associated factors of lecanemab: a multicenter real-world study from the Korean JOY-ALZ registry. <em>Alzheimer's Research &amp; Therapy</em>. 2026. DOI: <code>10.1186/s13195-026-02232-z</code>（原圖：Fig. 3）</div>
+          <div><strong>2.</strong> Lu M, Kim MJ, Collins EC, et al. Posttreatment Amyloid Levels and Clinical Outcomes Following Donanemab for Early Symptomatic Alzheimer Disease: A Secondary Analysis of TRAILBLAZER-ALZ 2. <em>JAMA Neurology</em>. 2025;82(12):1251–1256. DOI: <code>10.1001/jamaneurol.2025.3869</code>｜PMID: <code>41082199</code>（原圖：Fig. 2）</div>
+          <div><strong>5.</strong> Zhang S, Yang Y, Wang M, et al. Real-world study of donanemab in Alzheimer's disease: a six-center Chinese cohort. <em>Alzheimer's Research &amp; Therapy</em>. 2026. DOI: <code>10.1186/s13195-026-02252-9</code>（原圖：Fig. 4）</div>
+          <div><strong>3.</strong> Wang H, Nery ES, Ardayfio P, et al. Modified titration of donanemab reduces ARIA risk and maintains amyloid reduction (TRAILBLAZER-ALZ 6). <em>Alzheimer's &amp; Dementia</em>. 2025;21(4):e70062. DOI: <code>10.1002/alz.70062</code>｜PMID: <code>40172303</code>（原圖：Fig. 3A）</div>
+          <div><strong>6.</strong> 補充實證綜述：Fox NC et al. <em>Lancet</em> (2025) PMID: <code>40997839</code>；日本全國 Lecanemab 上市後監測（PMC13014925, n=2,672）；UpToDate《Amyloid-targeted therapies for AD》v5.0。</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>衛教聲明：本簡報為大眾醫學科普用途，實際是否適合抗類澱粉標靶治療、基因與影像評估請諮詢神經內科或記憶門診專科醫師。</span>
+      <span class="pnum">10 / 10</span>
+    </div>
+  </section>
+
+</div>
+
+<div class="notes-drawer" id="notesDrawer">
+  <h5>🎙️ 講者備忘稿（按 N 關閉）</h5>
+  <p id="notesText"></p>
+</div>
+
+<div class="controls">
+  <a class="ctrl-btn" href="../index.html" style="text-decoration:none;">🏠 總目錄</a>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" onclick="prevSlide()">← 上一頁</button>
+  <span id="slideCounter" style="font-weight:700; min-width:56px; text-align:center;">01 / 10</span>
+  <button class="ctrl-btn" onclick="nextSlide()">下一頁 →</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnAudio" onclick="toggleAudio()">🔊 播放語音 (P)</button>
+  <button class="ctrl-btn" id="btnAuto" onclick="toggleAutoPlay()">🔁 自動連播：關</button>
+  <button class="ctrl-btn" id="btnSpeed" onclick="cycleSpeed()">1.0x</button>
+  <div class="ctrl-sep"></div>
+  <button class="ctrl-btn" id="btnGrid" onclick="toggleGrid()">📑 目錄 (G)</button>
+  <button class="ctrl-btn" id="btnNotes" onclick="toggleNotes()">🎙️ 講稿 (N)</button>
+  <button class="ctrl-btn" onclick="window.print()">🖨️ PDF</button>
+</div>
+<audio id="slideAudio" preload="metadata"></audio>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt="">
+  <div class="lightbox-cap" id="lbCap"></div>
+</div>
+
+<div class="grid-modal" id="gridModal" onclick="if(event.target===this) toggleGrid()">
+  <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; color:#FFF;">
+    <h2 style="font-size:22px;">📑 投影片總覽（點擊跳轉）</h2>
+    <button class="ctrl-btn" onclick="toggleGrid()">✕ 關閉 (Esc)</button>
+  </div>
+  <div class="grid-list" id="gridList"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const audioEl = document.getElementById('slideAudio');
+  let cur = 0, autoPlay = false, speedIdx = 0;
+  const speeds = [1.0, 1.15, 1.25, 0.9];
+
+  if (new URLSearchParams(location.search).get('video') === '1') {
+    document.body.classList.add('video-mode');
+  }
+
+  function updateAudioBtn(playing) {
+    const btn = document.getElementById('btnAudio');
+    btn.textContent = playing ? '⏸ 暫停語音 (P)' : '🔊 播放語音 (P)';
+    btn.classList.toggle('active', playing);
+  }
+  function loadSlideAudio(idx, shouldPlay = false) {
+    // web-only edition (audio disabled)
+    audioEl.playbackRate = speeds[speedIdx];
+    if (shouldPlay) audioEl.play().then(() => updateAudioBtn(true)).catch(() => updateAudioBtn(false));
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAudio() {
+    if (audioEl.paused) audioEl.play().then(() => updateAudioBtn(true)).catch(() => {});
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  function toggleAutoPlay() {
+    autoPlay = !autoPlay;
+    const btn = document.getElementById('btnAuto');
+    btn.textContent = autoPlay ? '🔁 自動連播：開' : '🔁 自動連播：關';
+    btn.classList.toggle('active', autoPlay);
+    if (autoPlay && audioEl.paused) toggleAudio();
+  }
+  function cycleSpeed() {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    audioEl.playbackRate = speeds[speedIdx];
+    document.getElementById('btnSpeed').textContent = `${speeds[speedIdx].toFixed(2).replace(/0$/, '')}x`;
+  }
+  audioEl.addEventListener('ended', () => {
+    updateAudioBtn(false);
+    if (autoPlay && cur < slides.length - 1) setTimeout(() => renderSlide(cur + 1, true), 500);
+  });
+
+  function renderSlide(idx, playVoice = false) {
+    cur = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    document.getElementById('slideCounter').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    document.getElementById('progressFill').style.width = `${((cur + 1) / slides.length) * 100}%`;
+    document.getElementById('notesText').textContent = slides[cur].dataset.notes || '';
+    loadSlideAudio(cur, playVoice || autoPlay);
+    buildGrid();
+  }
+  function nextSlide() { renderSlide(cur + 1); }
+  function prevSlide() { renderSlide(cur - 1); }
+  function goSlide(i) { renderSlide(i); document.getElementById('gridModal').classList.remove('open'); }
+  function toggleNotes() {
+    const d = document.getElementById('notesDrawer');
+    d.classList.toggle('open');
+    document.getElementById('btnNotes').classList.toggle('active', d.classList.contains('open'));
+  }
+  function toggleGrid() { document.getElementById('gridModal').classList.toggle('open'); }
+  function buildGrid() {
+    document.getElementById('gridList').innerHTML = slides.map((s, i) => `
+      <div class="grid-item ${i === cur ? 'cur' : ''}" onclick="goSlide(${i})">
+        <div class="gnum">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+        <div class="gtitle">${s.dataset.title || ''}</div>
+      </div>`).join('');
+  }
+  function openLightbox(wrap) {
+    document.getElementById('lbImg').src = wrap.querySelector('img').src;
+    const cap = wrap.parentElement.querySelector('.fig-cap');
+    document.getElementById('lbCap').textContent = cap ? cap.textContent : '';
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+  // Interactive APOE4 x Drug ARIA Risk Simulator (Slide 8)
+  let simGeno = 'het', simDrug = 'lec';
+  const simMatrix = {
+    non: {
+      lec: {
+        level: 'green', badge: '🟢 相對低 ARIA 風險族群',
+        head: 'Lecanemab × APOE ε4 非攜帶者（ε3/ε3）',
+        aria: '全球試驗 ARIA-E 約 5–7%（東亞 JOY-ALZ 約 4.0%，多無症狀）',
+        eff: '18 個月退化減緩約 27%（爭取 4–5 個月）；每 2 週輸注',
+        next: 'ARIA 風險屬所有基因型中最低。若符合早期 AD（CDR 0.5–1）且基線 MRI 無多發微出血或表層鐵沉積，是相對安全的評估族群；仍須按時完成前半年 MRI 與預防輸注反應。'
+      },
+      don_mod: {
+        level: 'green', badge: '🟢 相對低 ARIA 風險族群（達標可停）',
+        head: 'Donanemab 漸進式滴定 × APOE ε4 非攜帶者',
+        aria: 'TRAILBLAZER-ALZ 6 漸進組 24 週 ARIA-E 約 12%（中國實務約 2.8%）',
+        eff: '低／中 Tau 減緩約 35–36%（爭取 4.4–7.5 月）；每 4 週輸注，PET 轉陰可停藥',
+        next: '兼具每月一次便利性、漸進滴定低水腫風險與「清乾淨可畢業」優勢；第 2 次升至 700mg 時須注意監測過敏／輸注反應（IRR）。'
+      },
+      don_std: {
+        level: 'yellow', badge: '🟡 低至中度風險（建議改採漸進滴定）',
+        head: 'Donanemab 傳統標準劑量 × APOE ε4 非攜帶者',
+        aria: 'TRAILBLAZER-ALZ 6 標準組 24 週 ARIA-E 約 15%',
+        eff: '24 週類澱粉清除幅度（−58.8 CL）與漸進滴定組（−56.3 CL）相當',
+        next: '由於漸進式滴定可在「不犧牲清除療效」的前提下進一步降低水腫與表層鐵沉積，目前臨床優先推薦改採漸進式劑量方案。'
+      }
+    },
+    het: {
+      lec: {
+        level: 'yellow', badge: '🟡 中度 ARIA 風險族群',
+        head: 'Lecanemab × APOE ε4 單套雜合子（ε3/ε4）',
+        aria: '全球試驗 ARIA-E 約 11–13%（東亞 JOY-ALZ 真實世界僅約 3.1%）',
+        eff: '18 個月退化減緩約 27%（爭取 4–5 個月）；每 2 週回診輸注',
+        next: '屬於臨床最常見的適合評估族群。需嚴格落實前 6 個月排程 MRI（第 5、7、14 次輸注前），並於初期常規給予抗過敏預給藥以減少發燒等 IRR。'
+      },
+      don_mod: {
+        level: 'yellow', badge: '🟡 中度風險（漸進滴定顯著降險）',
+        head: 'Donanemab 漸進式滴定 × APOE ε4 單套雜合子',
+        aria: '漸進組 24 週 ARIA-E 降至 14%（有症狀 3.5%），顯著優於標準組 23%',
+        eff: '低／中 Tau 減緩約 35–36%（爭取 4.4–7.5 月）；PET 轉陰可計畫停藥',
+        next: '漸進滴定讓雜合子風險明顯下降且無嚴重 ARIA-E；開打前須確認基線 MRI 無多發微出血或表層鐵沉積，並於第 2 次增量輸注時密切觀察過敏反應。'
+      },
+      don_std: {
+        level: 'red', badge: '🟠 偏高 ARIA 風險（不建議傳統起跳）',
+        head: 'Donanemab 傳統標準劑量 × APOE ε4 單套雜合子',
+        aria: '標準組 24 週 ARIA-E 達 23%（有症狀約 8.0%）',
+        eff: '清除斑塊速度與漸進組相近，但初期血管衝擊較大',
+        next: '相較於漸進式滴定，傳統 700mg 起跳的 ARIA-E 風險明顯偏高，臨床建議優先改採 350mg 起跳的漸進式滴定方案。'
+      }
+    },
+    hom: {
+      lec: {
+        level: 'red', badge: '🔴 高風險族群（務必審慎評估利弊）',
+        head: 'Lecanemab × APOE ε4 雙套同型合子（ε4/ε4）',
+        aria: '全球試驗 ARIA-E 高達 33–35%（東亞 JOY-ALZ ARIA-E 8.4%、孤立 ARIA-H 24.1%）',
+        eff: '雖仍具斑塊清除效果，但腦水腫與微出血風險為非攜帶者數倍',
+        next: '歐盟與多國指引對此族群設有嚴格限制或禁忌。若經審慎討論仍決定治療，必須排除任何基線微出血／表層鐵沉積、避免抗凝血劑並加密前半年 MRI（含第 3 次輸注前）。'
+      },
+      don_mod: {
+        level: 'red', badge: '🟠 高風險但可大幅降險（仍須嚴格監測）',
+        head: 'Donanemab 漸進式滴定 × APOE ε4 雙套同型合子',
+        aria: 'TRAILBLAZER-ALZ 6 漸進組從 57% 暴降至 19%（有症狀 0%），但樣本較小仍屬高警戒',
+        eff: '24 週清除效果維持不變；唯中國真實世界顯示 ε4/ε4 停藥風險仍高（HR 5.12）',
+        next: '若同型合子患者評估使用 Donanemab，務必採用漸進滴定並搭配高密度 MRI 監測、完整基線血管篩檢與急診警訊卡，不可掉以輕心。'
+      },
+      don_std: {
+        level: 'red', badge: '🔴 極高 ARIA 風險（臨床高度警示）',
+        head: 'Donanemab 傳統標準劑量 × APOE ε4 雙套同型合子',
+        aria: 'TRAILBLAZER-ALZ 6 標準組 24 週 ARIA-E 高達 57.1%！',
+        eff: '超過半數會出現腦水腫影像異常，風險效益比極不理想',
+        next: '此組合腦水腫風險極高！務必與神經內科專科醫師討論替代策略（如漸進滴定、其他照護或臨床試驗），切勿在未經完整基因與 MRI 評估下貿然施打。'
+      }
+    }
+  };
+
+  function setGeno(g) {
+    simGeno = g;
+    document.querySelectorAll('.z-btn').forEach(b => b.classList.toggle('active', b.dataset.g === g));
+    updateSim();
+  }
+  function setDrug(d) {
+    simDrug = d;
+    document.querySelectorAll('.d-btn').forEach(b => b.classList.toggle('active', b.dataset.d === d));
+    updateSim();
+  }
+  function updateSim() {
+    const item = simMatrix[simGeno][simDrug];
+    const out = document.getElementById('simOut');
+    const badge = document.getElementById('simBadge');
+    if (item.level === 'green') {
+      out.style.borderColor = '#059669';
+      badge.style.background = '#D1FAE5'; badge.style.color = '#065F46';
+    } else if (item.level === 'yellow') {
+      out.style.borderColor = '#D97706';
+      badge.style.background = '#FEF3C7'; badge.style.color = '#92400E';
+    } else {
+      out.style.borderColor = '#DC2626';
+      badge.style.background = '#FEE2E2'; badge.style.color = '#991B1B';
+    }
+    badge.textContent = item.badge;
+    document.getElementById('simHead').textContent = item.head;
+    document.getElementById('simAria').textContent = item.aria;
+    document.getElementById('simEff').textContent = item.eff;
+    document.getElementById('simNextTxt').textContent = item.next;
+  }
+  updateSim();
+
+  function answerQuiz(btn, isCorrect) {
+    const card = btn.closest('.q-card');
+    card.querySelectorAll('.q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    card.querySelector('.q-fb').classList.add('show');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeLightbox(); document.getElementById('gridModal').classList.remove('open'); return; }
+    if (document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key === 'Home') renderSlide(0);
+    else if (e.key === 'End') renderSlide(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'g' || e.key === 'G') toggleGrid();
+    else if (e.key === 'p' || e.key === 'P') toggleAudio();
+  });
+
+  const initHash = Number((location.hash.match(/slide=(\d+)/) || [])[1]);
+  renderSlide(initHash ? initHash - 1 : 0);
+</script>
+</body>
+</html>
