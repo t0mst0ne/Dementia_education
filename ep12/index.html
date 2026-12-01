@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>巴金森遇上阿茲海默：雙重病理如何「雙向交互干擾」讓症狀加倍惡化？｜互動式大眾衛教簡報</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --navy-dark: #102442;
+    --teal: #0F766E;
+    --teal-soft: #E6F4F1;
+    --coral: #DC2626;
+    --coral-soft: #FEF2F2;
+    --amber: #D97706;
+    --amber-soft: #FFFBEB;
+    --purple: #6D28D9;
+    --purple-soft: #F5F3FF;
+    --ivory: #FAFAF7;
+    --white: #FFFFFF;
+    --slate: #334155;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif;
+    background: #0F172A; color: var(--slate); overflow: hidden;
+  }
+  .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: rgba(255,255,255,0.12); z-index: 90; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #14B8A6, #38BDF8); transition: width 0.35s ease; }
+
+  .deck-stage {
+    width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 18px 20px 68px;
+  }
+  .slide {
+    display: none; position: relative;
+    width: min(1420px, 96vw); height: min(810px, calc(100vh - 86px));
+    background: var(--ivory); border-radius: 18px; box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+    overflow: hidden; flex-direction: column;
+  }
+  .slide.active { display: flex; animation: fadeIn 0.28s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cover */
+  .slide.cover {
+    background: linear-gradient(135deg, #0D1E38 0%, #1B365D 52%, #0F5C56 100%);
+    color: var(--white);
+  }
+  .cover-s1 { position: absolute; right: -90px; top: -90px; width: 420px; height: 420px; border-radius: 50%; background: rgba(20,184,166,0.14); }
+  .cover-s2 { position: absolute; left: -110px; bottom: -130px; width: 440px; height: 440px; border-radius: 50%; background: rgba(56,189,248,0.09); }
+  .cover-body {
+    position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column;
+    justify-content: space-between; padding: 48px 56px 38px;
+  }
+  .cover-kicker {
+    display: inline-block; padding: 7px 16px; border-radius: 999px;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
+    font-size: 14px; font-weight: 600; letter-spacing: 0.5px; width: fit-content;
+  }
+  .cover-title { font-size: 40px; font-weight: 800; line-height: 1.24; margin-top: 16px; letter-spacing: -0.5px; }
+  .cover-sub { font-size: 18px; color: #CBD5E1; line-height: 1.62; margin-top: 14px; max-width: 980px; }
+  .cover-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+  .cover-card {
+    background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 14px; padding: 16px 18px; cursor: pointer; transition: all 0.2s ease;
+  }
+  .cover-card:hover { background: rgba(255,255,255,0.18); transform: translateY(-3px); }
+  .cover-card h4 { font-size: 16px; color: #5EEAD4; margin-bottom: 6px; }
+  .cover-card p { font-size: 13.5px; color: #E2E8F0; line-height: 1.48; }
+  .cover-meta {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.16); padding-top: 16px; font-size: 13px; color: #CBD5E1;
+  }
+
+  /* Standard slide chrome */
+  .s-topbar { height: 6px; background: linear-gradient(90deg, var(--navy), var(--teal)); flex-shrink: 0; }
+  .s-header {
+    padding: 16px 36px 10px; display: flex; align-items: center; gap: 14px;
+    border-bottom: 1px solid var(--border); background: var(--white); flex-shrink: 0;
+  }
+  .badge {
+    padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    background: var(--teal); color: var(--white); white-space: nowrap;
+  }
+  .badge.navy { background: var(--navy); }
+  .badge.coral { background: var(--coral); }
+  .badge.purple { background: var(--purple); }
+  .s-title { font-size: 23px; font-weight: 800; color: var(--navy); line-height: 1.25; }
+  .s-main {
+    flex: 1; padding: 16px 34px 12px; display: flex; flex-direction: column; gap: 12px;
+    overflow: hidden; min-height: 0;
+  }
+  .s-footer {
+    padding: 8px 34px; border-top: 1px solid var(--border); background: #F1F5F9;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--muted); flex-shrink: 0;
+  }
+  .s-footer .pnum { font-weight: 700; color: var(--navy); }
+
+  /* Layouts & cards */
+  .row { display: flex; gap: 16px; flex: 1; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 13px;
+    padding: 14px 18px; box-shadow: 0 2px 10px rgba(15,23,42,0.03); position: relative;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px;
+    border-radius: 4px; background: var(--teal);
+  }
+  .card.navy::before { background: var(--navy); }
+  .card.coral::before { background: var(--coral); }
+  .card.amber::before { background: var(--amber); }
+  .card.purple::before { background: var(--purple); }
+  .card h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 7px; padding-left: 4px; }
+  .card.coral h3 { color: var(--coral); }
+  .card.purple h3 { color: var(--purple); }
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; padding-left: 4px; }
+  .bullets li { font-size: 14px; line-height: 1.5; color: var(--slate); }
+  .bullets li strong { color: var(--navy); }
+
+  .banner {
+    background: var(--teal-soft); border: 1px solid #99F6E4; border-radius: 11px;
+    padding: 11px 16px; font-size: 13.8px; line-height: 1.5; color: #134E4A;
+  }
+  .banner.amber { background: var(--amber-soft); border-color: #FCD34D; color: #78350F; }
+  .banner.coral { background: var(--coral-soft); border-color: #FCA5A5; color: #7F1D1D; }
+  .banner.purple { background: var(--purple-soft); border-color: #C4B5FD; color: #4C1D95; }
+  .banner .blabel { font-weight: 800; }
+
+  /* Figure container */
+  .fig-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 13px;
+    padding: 10px 12px 8px; display: flex; flex-direction: column; min-height: 0;
+    box-shadow: var(--shadow);
+  }
+  .fig-wrap {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+    background: #FFFFFF; border-radius: 8px; overflow: hidden; cursor: zoom-in; position: relative;
+  }
+  .fig-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .zoom-pill {
+    position: absolute; right: 8px; bottom: 8px; background: rgba(15,23,42,0.72); color: #FFF;
+    font-size: 11px; padding: 3px 8px; border-radius: 999px; pointer-events: none;
+  }
+  .fig-cap {
+    margin-top: 7px; font-size: 12px; color: var(--muted); line-height: 1.38;
+    border-top: 1px dashed var(--border); padding-top: 6px;
+  }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 11px; overflow: hidden; border: 1px solid var(--border); }
+  th { background: var(--navy); color: var(--white); font-size: 13.5px; padding: 8px 12px; text-align: left; }
+  td { font-size: 13.2px; padding: 8px 12px; border-top: 1px solid var(--border); line-height: 1.44; vertical-align: top; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  /* KPI strip */
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kpi {
+    background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; text-align: center; box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+  }
+  .kpi .knum { font-size: 28px; font-weight: 900; color: var(--coral); line-height: 1.15; }
+  .kpi.teal .knum { color: var(--teal); }
+  .kpi.navy .knum { color: var(--navy); }
+  .kpi.purple .knum { color: var(--purple); }
+  .kpi .klbl { font-size: 13px; font-weight: 700; color: var(--navy); margin-top: 4px; }
+  .kpi .ksub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  /* Quiz */
+  .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; min-height: 0; }
+  .q-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 13px;
+    padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .q-card h4 { font-size: 14.5px; color: var(--navy); line-height: 1.45; }
+  .q-opt {
+    padding: 9px 11px; border-radius: 9px; border: 1.5px solid var(--border);
+    background: #F8FAFC; font-size: 13px; text-align: left; cursor: pointer;
+    line-height: 1.4; transition: all 0.15s; font-family: inherit;
+  }
+  .q-opt:hover { border-color: var(--teal); background: #F0FDFA; }
+  .q-opt.correct { border-color: #16A34A; background: #DCFCE7; color: #14532D; font-weight: 700; }
+  .q-opt.wrong { border-color: var(--coral); background: var(--coral-soft); color: #7F1D1D; }
+  .q-fb {
+    display: none; margin-top: auto; padding: 9px 11px; border-radius: 9px;
+    background: #F1F5F9; font-size: 12.6px; line-height: 1.46; color: var(--slate);
+  }
+  .q-fb.show { display: block; }
+
+  /* Controls & Lightbox */
+  .controls {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 999px;
+    padding: 7px 14px; display: flex; align-items: center; gap: 8px; z-index: 95; color: #F8FAFC;
+  }
+  .ctrl-btn {
+    background: rgba(255,255,255,0.10); border: none; color: #F8FAFC;
+    padding: 6px 12px; border-radius: 999px; font-size: 13px; cursor: pointer;
+    font-family: inherit; font-weight: 600; transition: background 0.15s;
+  }
+  .ctrl-btn:hover { background: rgba(255,255,255,0.22); }
+  .ctrl-btn.playing { background: var(--teal); }
+  .ctrl-page { font-size: 13px; font-weight: 700; min-width: 66px; text-align: center; color: #5EEAD4; }
+
+  .notes-drawer {
+    position: fixed; bottom: 66px; left: 50%; transform: translateX(-50%);
+    width: min(1060px, 92vw); max-height: 230px; overflow-y: auto;
+    background: rgba(15, 23, 42, 0.95); color: #F1F5F9; border: 1px solid rgba(94,234,212,0.35);
+    border-radius: 14px; padding: 14px 20px; display: none; z-index: 92;
+  }
+  .notes-drawer.open { display: block; }
+  .notes-drawer h5 { color: #5EEAD4; font-size: 13px; margin-bottom: 6px; }
+  .notes-drawer p { font-size: 14px; line-height: 1.62; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(15,23,42,0.92); z-index: 200; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 28px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 82vh; background: #FFF; border-radius: 12px; padding: 10px; }
+  .lightbox-cap { color: #E2E8F0; font-size: 14px; margin-top: 12px; text-align: center; max-width: 960px; }
+
+  .grid-modal { position: fixed; inset: 0; background: rgba(15,23,42,0.94); z-index: 180; display: none; padding: 40px; overflow-y: auto; }
+  .grid-modal.open { display: block; }
+  .grid-list { max-width: 1100px; margin: 20px auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .grid-item { background: #1E293B; border: 1.5px solid #334155; border-radius: 12px; padding: 16px; color: #F8FAFC; cursor: pointer; }
+  .grid-item:hover, .grid-item.cur { border-color: #14B8A6; background: #134E4A; }
+  .grid-item .gnum { color: #5EEAD4; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .grid-item .gtitle { font-size: 15px; font-weight: 700; }
+
+  /* Video capture mode (?video=1) */
+  body.video-mode { background: var(--ivory); }
+  body.video-mode .progress-track, body.video-mode .controls, body.video-mode .notes-drawer, body.video-mode .zoom-pill { display: none !important; }
+  body.video-mode .deck-stage { padding: 0; width: 100vw; height: 100vh; }
+  body.video-mode .slide { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+
+  @media print {
+    body { background: #FFF; overflow: visible; }
+    .progress-track, .controls, .notes-drawer, .lightbox, .grid-modal, .zoom-pill { display: none !important; }
+    .deck-stage { display: block; padding: 0; height: auto; }
+    .slide { display: flex !important; width: 100%; height: 100vh; page-break-after: always; box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="deck-stage">
+
+  <!-- ==================== S01 COVER ==================== -->
+  <section class="slide cover active" data-title="封面：巴金森遇上阿茲海默的雙向交互干擾" data-notes="【主持】哈囉大家好，歡迎回到 AI 幫你讀！我們之前聊過路易氏體失智常合併阿茲海默病理，今天要更深入回答門診裡超多人問的一題：如果巴金森氏症跟阿茲海默症同時出現在同一個大腦裡，它們會互相干擾、讓兩邊的症狀都變得更差嗎？ 【醫師】答案非常明確：會！而且不只是單方面的影響，而是貨真價實的「雙向交互干擾」。 【主持】雙向交互干擾聽起來好驚人！今天我們特別整理了二零二六年台灣失智症年會的專題演講精華，搭配六張國際頂尖期刊的真實原圖，從分子機轉、腦部影像到最新的基因分流研究，一次帶大家看懂！">
+    <div class="cover-s1"></div>
+    <div class="cover-s2"></div>
+    <div class="cover-body">
+      <div>
+        <div class="cover-kicker">EP12 大眾醫學衛教｜2026 台灣失智症年會最新實證白話解析</div>
+        <h1 class="cover-title">巴金森遇上阿茲海默：雙重病理如何<br>「雙向交互干擾」，讓症狀加倍惡化？</h1>
+        <p class="cover-sub">
+          過去以為巴金森氏症歸巴金森、阿茲海默症歸阿茲海默；但最新屍檢與 2024–2026 年國際頂尖期刊證實：<br>
+          超過一半的患者腦中「兩種蛋白並存」，而且彼此不是和平共處，而是會互相催化擴散、讓動作、記憶與精神症狀全面惡化！
+        </p>
+      </div>
+      <div class="cover-grid">
+        <div class="cover-card" onclick="goSlide(1)">
+          <h4>01 打破二分法</h4>
+          <p>61% AD 帶路易氏體、51% LBD 帶中重度 AD 病理！</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(2)">
+          <h4>02 AD 如何拖垮 PD</h4>
+          <p>Aβ 縮短手抖到失智間隔、放大 α-syn 擴散與海馬迴傷害</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(5)">
+          <h4>03 PD 如何拖垮 AD</h4>
+          <p>路易氏體加速 Tau 堆積，讓妄想暴增 5.5 倍、冷漠 3.5 倍</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(7)">
+          <h4>04 基因分流與照護</h4>
+          <p>沒帶 APOE ε4 的 AD 為何反易缺多巴胺？精準辨識與避雷</p>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>📚 本簡報 6 張核心科學圖全數取自國際同行審查期刊原圖（零合成圖），每頁附完整出處與 DOI</span>
+        <span>🔊 按 P 播放 Gemini 3.8 雙人對談語音 ｜ 鍵盤 ← → 換頁 ｜ 點擊圖片可放大</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S02 WHY MIXED DISEASE MATTERS ==================== -->
+  <section class="slide" data-title="打破二分法：超過半數高齡大腦同時存在兩種病理" data-notes="【主持】醫師，以前我們總以為巴金森氏症歸巴金森、阿茲海默症歸阿茲海默，為什麼現在神經科專家一直強調要打破這個二分法？ 【醫師】你看畫面上方這兩個經典屍檢數字就會明白：在散發性阿茲海默症患者的大腦裡，高達百分之六十一合併了路易氏體病理；反過來，在路易氏體疾病患者裡，也有百分之五十一合併中重度的阿茲海默病理！ 【主持】超過一半耶！那這兩種蛋白住在一起，到底怎麼「雙向」互相拖垮？ 【醫師】方向一是阿茲海默的 A beta 斑塊會放大巴金森的 alpha 突觸核蛋白擴散，讓巴金森病友提早邁向失智；方向二更震撼，路易氏體共病也會反過來加速阿茲海默腦內的 Tau 蛋白堆積，讓記憶退化更快，而且妄想、冷漠跟睡眠障礙暴增！今天這張總表就是我們整集的路線圖。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">01 打破二分法</span>
+      <h2 class="s-title">不是「AD 或 PD」二選一！屍檢證實超過半數大腦同時存在兩種病理</h2>
+    </div>
+    <div class="s-main">
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="knum">61%</div>
+          <div class="klbl">散發性 AD 合併路易氏體</div>
+          <div class="ksub">88 / 145 例屍檢（Hamilton 2000）</div>
+        </div>
+        <div class="kpi navy">
+          <div class="knum">51%</div>
+          <div class="klbl">LBD 合併中重度 AD 病理</div>
+          <div class="ksub">108 / 213 例屍檢（Irwin 2017）</div>
+        </div>
+        <div class="kpi purple">
+          <div class="knum">雙向放大</div>
+          <div class="klbl">Cross-Seeding 交互催化</div>
+          <div class="ksub">Aβ、Tau、α-syn 互相助長擴散</div>
+        </div>
+        <div class="kpi teal">
+          <div class="knum">1+1 &gt; 2</div>
+          <div class="klbl">臨床症狀雙重惡化</div>
+          <div class="ksub">失智提早、MMSE 驟降、BPSD 激增</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>交互方向</th><th>代表性實證機制</th><th>對患者造成的臨床後果</th><th>關鍵文獻</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>方向一：AD 病理 → 拖垮 PD / LBD</strong></td>
+            <td>Aβ 斑塊放大 α-synuclein 擴散、並改變皮質與海馬迴 CA1 分布</td>
+            <td><strong>大幅縮短「巴金森動作症狀 → 失智」的間隔</strong>，失智提早報到、視空間惡化</td>
+            <td>Irwin 2017 (*Lancet Neurol*)<br>Yoo 2020 (*Ann Neurol*)<br>Bassil 2020 (*Neuron*)</td>
+          </tr>
+          <tr>
+            <td><strong>方向二：PD / 路易氏體 → 拖垮 AD</strong></td>
+            <td>α-synuclein（CSF SAA+）加速 Aβ 驅動的 Tau 蛋白皮質擴散（Braak III–VI）</td>
+            <td><strong>認知（MMSE）退化更快</strong>，且<strong>妄想（OR 5.52）、冷漠（OR 3.45）、焦慮與睡眠障礙</strong>激增</td>
+            <td>Tosun 2024 (*Alzheimers Dement*)<br>Bellomo 2024 (*Alzheimers Dement*)<br>Kang 2026 (*Alzheimers Dement*)</td>
+          </tr>
+          <tr>
+            <td><strong>基因分流效應（APOE ε4）</strong></td>
+            <td>ε4+ 偏向基底前腦膽鹼能萎縮；<strong>ε4− 反而是尾狀核多巴胺（DAT）嚴重受損</strong></td>
+            <td>沒帶 APOE ε4 基因的 AD 患者，反而更容易走「多巴胺／路易氏體共病軸線」</td>
+            <td>Kang 2026 (*EJNMMI*)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="banner">
+        <span class="blabel">🧭 2026 失智症診療核心轉向：</span>面對高齡認知或動作障礙長輩，重點不再只是貼「AD 或 PD」單一標籤，而是評估大腦裡<strong>「幾種主要病理各自佔了多大比重」</strong>！
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Hamilton RL <em>Brain Pathol</em> (2000) 10:378–384；Irwin DJ et al. <em>Lancet Neurol</em> (2017) 16:55–65；Taiwan Dementia Society Annual Meeting (2026)</span>
+      <span class="pnum">02 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S03 DIRECTION 1A: AD SHORTENS MOTOR-TO-DEMENTIA INTERVAL ==================== -->
+  <section class="slide" data-title="方向一（AD 拖垮 PD）：AD 斑塊讓巴金森失智提早報到" data-notes="【主持】先來看第一個方向：為什麼有些巴金森病友手抖了十年都頭腦清楚，有些人卻很快出現失智？ 【醫師】賓州大學發表在《刺胳針神經學》兩百一十三例屍檢研究證實，腦中合併的阿茲海默病理越重，從巴金森動作發病到出現失智的時間間隔就顯著越短，存活期也更短。 【主持】那左邊這張《神經學年鑑》的散點圖，是在活體病人身上掃描到的嗎？ 【醫師】沒錯！這是同時做多巴胺跟類澱粉雙重正子掃描的研究。橫軸是失智發作減去巴金森發作的年數，縱軸是頂葉類澱粉斑塊的堆積量。你看趨勢線明顯往下斜：頂葉斑塊越多，失智就越早搶在手抖前面或同步報到！另外屍檢也發現，合併 AD 病理時，路易氏體連阿茲海默最脆弱的海馬迴 CA1 區都會嚴重攻佔。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">02 方向一：AD 拖垮 PD / LBD</span>
+      <h2 class="s-title">AD 斑塊越多，巴金森到失智的時間越短！——屍檢與活體 PET 雙重實證</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.05;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/yoo2020_fig4_amyloid_onset_interval.png" alt="Yoo 2020 Fig 4 Amyloid and motor-dementia interval">
+          </div>
+          <div class="fig-cap">原圖：頂葉類澱粉 PET 攝取量（FBB SUVR）越高，［失智發作 − 巴金森發作］年數越負（失智越早出現；<em>r</em> = −0.52, <em>p</em> = 0.003）</div>
+        </div>
+        <div class="col" style="flex: 1.18;">
+          <div class="card navy" style="flex: 1;">
+            <h3>兩大世代一致證實「失智提早報到」</h3>
+            <ul class="bullets">
+              <li>● <strong>賓大屍檢世代（Irwin et al., <em>Lancet Neurol</em> 2017，n = 213）：</strong>將病理確診 LBD 依 AD 共病分為無／輕／中／重四級，結果顯示 <strong>AD 病理越重，從巴金森動作發病到出現失智的時間顯著越短（<em>p</em> &lt; 0.001）</strong>，且總存活期也更短。</li>
+              <li>● <strong>韓國活體雙 PET 研究（Yoo et al., <em>Ann Neurol</em> 2020，n = 48）：</strong>同時掃描多巴胺轉運體與類澱粉 PET，發現頂葉 Aβ 負荷越高，失智越早搶在手抖前或同步發作（轉為 DLB 表型）。</li>
+              <li>● <strong>區域性路易氏體分布被改寫（Ruffmann et al., 2016，n = 121）：</strong>合併較多 AD 病理的 DLB，在顳頂葉皮質與 <strong>AD 易損區海馬迴 CA1</strong> 堆積的 α-synuclein 遠重於純 PDD。</li>
+            </ul>
+          </div>
+          <div class="banner amber">
+            <span class="blabel">💡 白話解讀「一年法則」的真相：</span><br>
+            臨床用「動作後 1 年內失智叫 DLB、超過 1 年叫 PDD」劃分，其實它們是同一條路易氏體光譜——<strong>真正決定誰提早失智的幕後推手，往往就是腦中合併的 AD 斑塊！</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Yoo HS et al. <em>Ann Neurol</em> (2020) 87:739–750, Fig. 4 (DOI: 10.1002/ana.25707)；Irwin DJ et al. <em>Lancet Neurol</em> (2017) 16:55–65；Ruffmann C et al. (2016)</span>
+      <span class="pnum">03 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S04 DIRECTION 1B: CROSS-SEEDING SYNERGY ==================== -->
+  <section class="slide" data-title="分子機轉：Aβ 斑塊如何像野火催化路易氏體與 Tau？" data-notes="【主持】所以阿茲海默斑塊不是剛好路過，而是真的會去「催化」巴金森的路易氏體嗎？ 【醫師】請看這張發表在《Neuron》神經元期刊的全腦熱圖！研究團隊在健康小鼠跟長滿 A beta 斑塊的小鼠腦中，注入一模一樣微量的 alpha 突觸核蛋白種子。看上排健康小鼠，六個月後大多還是灰綠色；但下排帶 A beta 斑塊的小鼠，六個月後橘紅色病理像野火一樣燒遍全腦！ 【主持】哇，畫面對比太強烈了！背後到底是怎麼回事？ 【醫師】科學界稱為「跨晶種播種」，也就是 Cross-Seeding。A beta 斑塊會像濃縮反應器一樣加速路易氏體聚集、塞爆細胞垃圾車，甚至連 Tau 蛋白跟 alpha 突觸核蛋白也能互相充當模板放大毒性，最後導致中腦多巴胺神經元銳減近四成，人腦屍檢兩者相關係數更高達零點八二！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">02 方向一：AD 拖垮 PD / LBD</span>
+      <h2 class="s-title">分子層級「共犯效應」：Aβ 斑塊與 Tau 如何交叉催化 α-突觸核蛋白？</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="flex: 1.25;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/bassil2020_fig2k_spreading_heatmap.png" alt="Bassil 2020 Fig 2K">
+        </div>
+        <div class="fig-cap">原圖：注入等量 α-突觸核蛋白種子（PFF）後之全腦病理熱圖——上排野生型小鼠（WT）6 個月維持局部灰綠；下排帶 Aβ 斑塊小鼠（5xFAD）橘紅色病理全腦爆發！</div>
+      </div>
+      <div class="row" style="flex: 0.78;">
+        <div class="card coral" style="flex: 1.4;">
+          <h3>三種異常蛋白的「惡性循環三角」</h3>
+          <ul class="bullets">
+            <li>● <strong>Aβ 斑塊當催化劑（Bassil et al., <em>Neuron</em> 2020）：</strong>斑塊周邊受損的神經突起會濃縮聚集 α-synuclein，並塞爆細胞自噬清除通道，使路易氏體在 6 個月內橫掃全腦皮質，<strong>中腦多巴胺神經元銳減近 40%</strong>。</li>
+            <li>● <strong>Tau × α-synuclein 交叉播種（Cross-Seeding，Williams et al., <em>Brain Commun</em> 2020）：</strong>Tau 與 α-synuclein 在分子構形上能互相充當「模板種子」，進一步放大神經纖維纏結與路易氏體沉積。</li>
+          </ul>
+        </div>
+        <div class="banner" style="flex: 0.85;">
+          <div class="blabel">🔬 人腦屍檢同步印證</div>
+          <p style="margin-top:6px;">人腦屍檢數據證實，皮質 Aβ 斑塊負荷與 α-突觸核蛋白呈高度正相關（<strong><em>r</em> = 0.82</strong>）。兩種蛋白並非巧合路過，而是貨真價實的「生化共犯」！</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Bassil F, Trojanowski JQ, Lee VM-Y et al. <em>Neuron</em> (2020) 105:260–275, Fig. 2K (DOI: 10.1016/j.neuron.2019.10.010)；Williams et al. <em>Brain Commun</em> (2020)</span>
+      <span class="pnum">04 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S05 DIRECTION 1C: SUSTAIN 3 TRAJECTORIES ==================== -->
+  <section class="slide" data-title="814 例屍檢軌跡：為何「腦先型」最常綁定 AD 病理？" data-notes="【主持】醫師，常聽到「腦先型」跟「身體先型」巴金森氏症，這跟會不會合併阿茲海默病理也有關係嗎？ 【醫師】二零二四年發表在《自然通訊》的研究，用 AI 演算法分析八百一十四例屍檢大腦，找出了路易氏體蔓延的三條經典路線，就是畫面這張原圖。 【主持】我看圖分成 S1、S2 跟 S3 三欄，差別在哪裡？ 【醫師】最左邊的 S1 叫「嗅球與邊緣系統早期型」，一開始就直攻杏仁核跟內嗅皮質，正好踩在阿茲海默最脆弱的記憶核心區，結果它的 A beta 斑塊跟 Tau 纏結負荷是三組裡最高的！反觀最右邊的 S3「腦幹早期型」，比較像從周邊神經往上爬的身體先型，合併的阿茲海默病理就相對最低。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">02 方向一：AD 拖垮 PD / LBD</span>
+      <h2 class="s-title">路易氏體在大腦的 3 條蔓延路線：為何「嗅球→邊緣系統」最易綁定 AD？</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="flex: 1.32;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/mastenbrook2024_Fig2.png" alt="Mastenbrook 2024 Fig 2 SuStaIn trajectories">
+        </div>
+        <div class="fig-cap">原圖：AI 演算法（SuStaIn）分析 814 例屍檢大腦推論出三條路易氏體進展亞型：S1 嗅球→邊緣系統早期、S2 嗅球→腦幹早期、S3 腦幹早期→嗅球晚期（Mastenbrook et al., <em>Nat Commun</em> 2024, Fig. 2）</div>
+      </div>
+      <div class="row" style="flex: 0.72;">
+        <div class="card" style="flex: 1.4;">
+          <h3>AD 病理負荷排序：S1 &gt; S2 &gt; S3</h3>
+          <ul class="bullets">
+            <li>● <strong>S1（嗅球／邊緣系統早期，偏「腦先型」）：</strong>早期直接攻進杏仁核與內嗅皮質（正好是 AD 最脆弱的記憶中樞），合併<strong>最高量的 Aβ 斑塊與最快累積的 Tau 纏結</strong>！</li>
+            <li>● <strong>S3（腦幹早期、嗅球較晚，偏「身體先型」）：</strong>較常先從周邊自律神經／腦幹往上爬（伴隨多年 RBD、便秘、心臟 MIBG 異常），合併的 AD 病理負荷相對最低。</li>
+          </ul>
+        </div>
+        <div class="banner purple" style="flex: 0.85;">
+          <div class="blabel">🧠 臨床關鍵洞察</div>
+          <p style="margin-top:6px;">AD 病理造成的邊緣系統微環境脆弱，可能像「磁鐵」一樣吸引 α-synuclein 優先在記憶核心區落腳，解釋了為何許多患者一開始就以失智表現！</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Mastenbrook SE et al. <em>Nature Communications</em> (2024) 15:5133, Fig. 2 | DOI: 10.1038/s41467-024-49402-x（Open Access CC-BY）；Horsager J et al. <em>Brain</em> (2020)</span>
+      <span class="pnum">05 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S06 DIRECTION 2A: LB ACCELERATES TAU IN AD ==================== -->
+  <section class="slide" data-title="方向二（PD/LB 拖垮 AD）：路易氏體反過來加速 AD 腦內 Tau 堆積" data-notes="【主持】聽完 AD 怎麼拖垮巴金森，接下來更精彩了！反過來，如果本來是阿茲海默症患者，腦中又潛伏了路易氏體共病，會讓阿茲海默症變得更差嗎？ 【醫師】這正是二零二四年 ADNI 大型研究最關鍵的發現！現在醫學界能用腦脊髓液的種子擴增檢驗，簡稱 SAA，以高達百分之九十七的特異度揪出潛伏的路易氏體。你看左邊這張原圖，在失智跟早期 AD 族群裡，同時雙陽性的紅線隨著年齡明顯一路往上爬。 【主持】那驗出 SAA 陽性之後，大腦裡的 Tau 蛋白真的有差嗎？ 【醫師】差很大！在五百九十二人的橫斷面分析裡，合併 SAA 陽性者的 Tau PET 負荷顯著更高；更驚人的是兩百九十人追蹤兩年半後，SAA 陽性患者每年 A beta 相關的 Tau 累積速度明顯更快，而且特別往中後期皮質擴散！這證明雙向惡性循環真的會互相幫倒忙！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">03 方向二：PD / 路易氏體反過來拖垮 AD</span>
+      <h2 class="s-title">反過來也成立！AD 合併路易氏體（SAA+），會加速 Aβ 相關的 Tau 蛋白堆積</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.05;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/tosun2024_fig2.jpg" alt="Tosun 2024 Fig 2 ADNI SAA positivity">
+          </div>
+          <div class="fig-cap">原圖：ADNI 世代各認知分期之腦脊髓液 α-synuclein SAA 與 AD 標記陽性率隨年齡變化——失智與早期 AD 族群中，AD+/SAA+ 紅線隨年齡顯著爬升（Tosun et al., <em>Alzheimers Dement</em> 2024, Fig. 2）</div>
+        </div>
+        <div class="col" style="flex: 1.18;">
+          <div class="card coral" style="flex: 1;">
+            <h3>ADNI 大型追蹤：路易氏體是 Tau 擴散的加速器</h3>
+            <ul class="bullets">
+              <li>● <strong>什麼是 CSF α-syn SAA？</strong>利用「種子擴增檢驗」偵測腦脊髓液中微量路易氏體蛋白，屍檢驗證<strong>特異度高達 97%</strong>、彌漫皮質型敏感度達 100%。</li>
+              <li>● <strong>基準期橫斷面（ADNI, n = 592）：</strong>在 Aβ 陽性大腦中，合併 SAA+ 者的 <strong>Tau PET 負荷顯著更高</strong>（顳葉 meta-ROI：<em>β</em> = 0.147, <em>p</em> = 0.010），廣泛涵蓋 Braak I、III/IV 與 V/VI 皮質。</li>
+              <li>● <strong>縱向 2.5 年追蹤（ADNI, n = 290）：</strong>SAA+ 患者每年 <strong>Aβ 相關 Tau 累積速度顯著更快</strong>（<em>β</em> = 0.175, <em>p</em> = 0.0363），而且特別加速往中後期皮質（Braak III–VI）蔓延！</li>
+            </ul>
+          </div>
+          <div class="banner coral">
+            <span class="blabel">⚡ 雙向惡性循環正式閉環：</span><br>
+            不只是 AD 斑塊會催生路易氏體——<strong>一旦 AD 腦中出現路易氏體共病，它也會回過頭來「幫倒忙」，把 AD 的 Tau 纏結推向全腦！</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Tosun D et al. <em>Alzheimer's &amp; Dementia</em> (2024) 20(8):5114–5131, Fig. 2 | DOI: 10.1002/alz.13858 (PMID: 38770829, PMC11350010)</span>
+      <span class="pnum">06 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S07 DIRECTION 2B: WORSE COGNITION & BPSD IN AD+LB ==================== -->
+  <section class="slide" data-title="方向二（症狀惡化）：AD 合併路易氏體讓退化更快、妄想暴增 5.5 倍" data-notes="【主持】腦裡的 Tau 蛋白堆更快，那反映在長輩日常生活的表現上，家屬會看到什麼不一樣嗎？ 【醫師】不只記性退化更快，精神行為症狀更會大爆發！首先義大利 Perugia 世代追蹤近三年證實，合併路易氏體的 AD 患者，MMSE 認知分數掉得顯著更快，畫圖跟視空間能力也更差。 【主持】那右下角這張二零二六年《阿茲海默與失智症》期刊的風險比表格，數字看得我起雞皮疙瘩！ 【醫師】這篇研究把 A beta、Tau 跟 SAA 放進同一個模型校正後發現：在 AD 患者身上，只要合併路易氏體 SAA 陽性，出現被害或被偷妄想的風險就暴增五點五二倍、冷漠提不起勁增加三點四五倍，焦慮跟夜間睡眠障礙也雙雙超過兩倍！如果 AD 長輩突然出現嚴重妄想或冷漠，背後很可能是路易氏體在作祟。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">03 方向二：PD / 路易氏體反過來拖垮 AD</span>
+      <h2 class="s-title">不只是記性變差！AD 合併路易氏體，妄想暴增 5.5 倍、冷漠 3.5 倍</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 0.92;">
+          <div class="fig-wrap" onclick="openLightbox(this)">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/kang2026_ad_fig1.jpg" alt="Kang 2026 Alzheimers Dement Fig 1">
+          </div>
+          <div class="fig-cap">原圖：ADNI 336 位 Aβ 陽性患者中，Tau 負荷與精神行為症狀關聯之大腦皮質分布（Kang et al., <em>Alzheimers Dement</em> 2026, Fig. 1）</div>
+        </div>
+        <div class="col" style="flex: 1.35;">
+          <div class="card navy" style="flex: 0 0 auto;">
+            <h3>認知退化加速（Bellomo et al., <em>Alzheimers Dement</em> 2024, n = 240）</h3>
+            <ul class="bullets">
+              <li>● <strong>MMSE 每年退步顯著更快：</strong>平均追蹤 2.9 年，SAA+ 的 AD 患者認知下降速度遠快於純 AD（校正 <em>p</em> = <strong>0.0038</strong>）。</li>
+              <li>● <strong>視空間與畫圖能力更差：</strong>基準期畫圖臨摹測驗顯著落後（校正 <em>p</em> = <strong>0.0058</strong>），正是路易氏體共病的典型指紋。</li>
+            </ul>
+          </div>
+          <table style="flex: 1;">
+            <thead>
+              <tr><th>AD 精神行為症狀（NPI）</th><th>Tau 蛋白風險比</th><th>路易氏體 SAA+ 風險比</th><th>臨床照護意義（Kang 2026, n=238）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>被害／被偷妄想</strong></td><td>OR = 3.18</td><td><strong style="color:var(--coral);">OR = 5.52（暴增 5.5 倍）</strong></td><td>Tau 與路易氏體雙重推升，最易讓家屬崩潰</td></tr>
+              <tr><td><strong>冷漠、提不起勁</strong></td><td>未達顯著</td><td><strong style="color:var(--coral);">OR = 3.45（3.5 倍）</strong></td><td>由路易氏體共病獨立主導，常被誤認為憂鬱</td></tr>
+              <tr><td><strong>焦慮與夜間睡眠障礙</strong></td><td>未達顯著</td><td><strong style="color:var(--coral);">焦慮 2.25 倍／睡眠 2.10 倍</strong></td><td>高度提示潛伏路易氏體，開立安眠／精神藥物須極謹慎</td></tr>
+              <tr><td>躁動攻擊／易怒</td><td>OR = 2.12 / 1.59</td><td>未達顯著</td><td>主要由 AD 的 Tau 病理驅動</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Kang S et al. <em>Alzheimers Dement</em> (2026) 22:e71116, Fig. 1 (DOI: 10.1002/alz.71116, PMID: 41549415)；Bellomo G et al. <em>Alzheimers Dement</em> (2024) 20:2444–2452</span>
+      <span class="pnum">07 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S08 GENE DIVERGENCE: KANG 2026 EJNMMI ==================== -->
+  <section class="slide" data-title="基因分流真相：沒帶 APOE ε4 的 AD 反而更容易缺多巴胺！" data-notes="【主持】最後這張二零二六年核醫學頂刊 EJNMMI 的腦部灌流圖，標題寫「沒帶 APOE epsilon 4 基因的 AD 患者，反而更容易缺多巴胺」，這完全顛覆我的認知耶！ 【醫師】這確實是今年最令人驚豔的基因神經學發現！研究團隊分析了三百八十七位正子確診的阿茲海默患者。看上半部 A 圖，帶有 APOE epsilon 4 基因的族群，主要是基底前腦的膽鹼能核萎縮，走的是經典純記性差的阿茲海默路徑。 【主持】那下半部 B 圖，沒帶 epsilon 4 基因的族群呢？ 【醫師】反過來看最底排的 B 圖！沒帶 epsilon 4 基因的 AD 患者，後尾狀核的多巴胺轉運體反而流失得顯著更嚴重，導致整個額葉跟紋狀體灌流低下，也更容易伴隨幻覺、妄想、執行障礙跟輕微巴金森動作變慢！這提醒我們，沒帶風險基因的 AD 患者，背後往往背負著更重的路易氏體多巴胺共病。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge purple">04 基因分流與精準醫療</span>
+      <h2 class="s-title">顛覆直覺！沒帶 APOE ε4 基因的 AD 患者，反而更容易出現多巴胺流失？</h2>
+    </div>
+    <div class="s-main">
+      <div class="fig-card" style="flex: 1.25;">
+        <div class="fig-wrap" onclick="openLightbox(this)">
+          <span class="zoom-pill">🔍 點擊放大原圖</span>
+          <img src="assets/figures/kang2026_ejnmmi_fig2.png" alt="Kang 2026 EJNMMI Fig 2 BFV vs DAT-PC perfusion">
+        </div>
+        <div class="fig-cap">原圖：387 位 Amyloid PET 確診 AD 患者腦灌流分析——(A) APOE ε4+ 由基底前腦萎縮（BFV）主導典型灌流異常；(B) APOE ε4− 反由後尾狀核多巴胺流失（DAT-PC）廣泛影響額葉-紋狀體皮質下灌流（Kang et al., <em>EJNMMI</em> 2026, Fig. 2）</div>
+      </div>
+      <div class="row" style="flex: 0.78;">
+        <div class="card navy" style="flex: 1;">
+          <h3>🔵 APOE ε4 攜帶者（n = 205）</h3>
+          <ul class="bullets">
+            <li>● <strong>基底前腦膽鹼能核（BFV）萎縮更重</strong>（<em>p</em> = 0.027）→ 牽動後扣帶迴（PCC）與顳頂葉低灌流。</li>
+            <li>● <strong>臨床表型：</strong>偏向經典「純記性差」阿茲海默軸線，膽鹼酯酶抑制劑對位精準。</li>
+          </ul>
+        </div>
+        <div class="card purple" style="flex: 1;">
+          <h3>🟣 APOE ε4 非攜帶者（n = 182）</h3>
+          <ul class="bullets">
+            <li>● <strong>後尾狀核多巴胺轉運體（DAT-PC）流失更重</strong>（<em>p</em> = 0.003）→ 牽動額葉-紋狀體廣泛低灌流。</li>
+            <li>● <strong>臨床表型：</strong>更常背後藏著路易氏體共病，伴隨幻覺、妄想、執行障礙與輕度巴金森動作遲緩！</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：Kang S et al. <em>Eur J Nucl Med Mol Imaging (EJNMMI)</em> (2026) | DOI: 10.1007/s00259-026-08165-x (PMID: 42714593, PMC13727942, Open Access CC-BY)</span>
+      <span class="pnum">08 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S09 CLINICAL RECOGNITION & QUIZ ==================== -->
+  <section class="slide" data-title="家屬必懂 3 題快問快答：看懂床邊警訊與用藥紅線" data-notes="【主持】聽完這麼多震撼的實證，家屬在日常生活中，有沒有不用花大錢做檢查、就能先觀察到的床邊線索？ 【醫師】有三個非常實用的床邊警訊：第一是半夜睡夢中大喊揮拳的 RBD；第二是站起來頭暈血壓掉或嚴重便秘的自律神經異常；第三是早期嗅覺變差，加上剛剛提過的突發妄想與冷漠。 【主持】來快速核對一下畫面上的三題快問快答！第一題，AD 合併路易氏體會加速 Tau 堆積，並讓妄想與冷漠大增；第二題，決定巴金森病友會不會提早失智的關鍵，就是腦中是否合併 AD 斑塊與 Tau 纏結。 【醫師】第三題最攸關安全：如果沒帶 epsilon 4 的 AD 長輩突然妄想又動作變慢，千萬不要隨便請診所開強效傳統抗精神病藥壓制，因為合併路易氏體的患者對這類藥物極度敏感，一定要由神經內科醫師完整評估調整！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 基因分流與精準醫療</span>
+      <h2 class="s-title">❓ 家屬與醫師必懂 3 題快問快答：如何揪出雙重病理、避開治療地雷？</h2>
+    </div>
+    <div class="s-main">
+      <div class="banner">
+        <span class="blabel">🔎 床邊免花大錢的三個重要線索（McKeith 2017 / 2020）：</span>
+        當 AD 長輩同時出現 <strong>① 睡夢中大喊揮拳（RBD）</strong>、<strong>② 站起來頭暈血壓驟降／嚴重便秘（自律神經異常）</strong>、<strong>③ 早期嗅覺喪失或突發妄想冷漠</strong>，就高度提示腦中潛伏路易氏體共病！
+      </div>
+      <div class="quiz-grid">
+        <div class="q-card">
+          <h4>Q1. 已經確診阿茲海默症的長輩，如果腦中又合併路易氏體共病，會怎麼樣？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 兩種蛋白各走各的，不影響退化速度</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 會加速 Tau 堆積與 MMSE 退化，且妄想、冷漠與睡眠障礙大幅增加</button>
+          <div class="q-fb">✅ <strong>解析：</strong>ADNI 與 Perugia 世代證實，α-syn SAA+ 會加速 Aβ 誘發的 Tau 擴散，並讓妄想風險飆升 5.52 倍、冷漠 3.45 倍！</div>
+        </div>
+        <div class="q-card">
+          <h4>Q2. 巴金森氏症病友為什麼有人十年都頭腦清楚，有人卻很快失智？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, true)">A. 腦中是否合併 AD 類澱粉斑塊與 Tau 纏結是關鍵推手</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">B. 純粹只是巴金森藥物吃太多造成的副作用</button>
+          <div class="q-fb">✅ <strong>解析：</strong>Irwin (2017) 屍檢與 Yoo (2020) 雙 PET 均證實，合併越重 AD 病理，巴金森動作到失智的間隔就越短，且 Aβ 會催化路易氏體全腦擴散。</div>
+        </div>
+        <div class="q-card">
+          <h4>Q3. 沒帶 APOE ε4 基因的 AD 長輩突然出現妄想、動作變慢，該注意什麼？</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 直接請診所開強效傳統抗精神病藥壓制妄想</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 高度警覺多巴胺／路易氏體共病，嚴避傳統抗精神病藥並請神經科評估</button>
+          <div class="q-fb">✅ <strong>解析：</strong>Kang (2026 EJNMMI) 發現 ε4 非攜帶者反易合併尾狀核多巴胺流失；這類患者對傳統抗精神病藥極度敏感，切勿自行加藥！</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>臨床提醒：面對疑似混合病理長輩，建議結合臨床徵候與互補生物標記（Amyloid PET / DAT / p-tau217 / SAA）由神經內科醫師整體規劃</span>
+      <span class="pnum">09 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== S10 TAKEAWAYS & REFERENCES ==================== -->
+  <section class="slide" data-title="重點總結與完整文獻出處" data-notes="【主持】最後我們用四句話，幫大家把今天「巴金森遇上阿茲海默」的雙向真相打包帶走！ 【醫師】第一，超過一半的高齡 AD 與 LBD 大腦同時存在雙重病理，混合病理是常態而不是例外。第二，AD 斑塊會催化路易氏體擴散，大幅縮短巴金森病友從手抖到失智的間隔。 【主持】第三，反過來，路易氏體共病也會加速 AD 腦內的 Tau 堆積與認知退化，讓妄想暴增五點五倍、冷漠三點五倍。第四，沒帶 APOE epsilon 4 的 AD 反易合併多巴胺流失，留意睡眠揮拳、自律神經與嗅覺警訊，並嚴格避開傳統抗精神病藥地雷！ 【醫師】所有六張國際期刊原圖與完整 DOI 出處都附在畫面下方，歡迎截圖帶去門診跟神經內科醫師討論。感謝大家的收看，我們下集見！ 【主持】大家拜拜！">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">重點打包帶走</span>
+      <h2 class="s-title">4 句話帶走「巴金森 × 阿茲海默雙向交互作用」核心真相</h2>
+    </div>
+    <div class="s-main">
+      <div class="row" style="flex: 0 0 auto;">
+        <div class="card" style="flex:1;">
+          <h3>1️⃣ 混合病理是常態</h3>
+          <p style="font-size:13.5px; line-height:1.48;">61% 散發性 AD 帶路易氏體、51% LBD 帶中重度 AD 病理，高齡失智須擺脫「二選一」思維。</p>
+        </div>
+        <div class="card navy" style="flex:1;">
+          <h3>2️⃣ AD 拖垮 PD</h3>
+          <p style="font-size:13.5px; line-height:1.48;">Aβ 斑塊會催化 α-syn 擴散與海馬迴 CA1 受損，大幅縮短巴金森病友邁向失智的時間。</p>
+        </div>
+        <div class="card coral" style="flex:1;">
+          <h3>3️⃣ PD 也拖垮 AD</h3>
+          <p style="font-size:13.5px; line-height:1.48;">路易氏體共病（SAA+）反過來加速 Tau 堆積與認知惡化，讓妄想暴增 5.5 倍、冷漠 3.5 倍。</p>
+        </div>
+        <div class="card purple" style="flex:1;">
+          <h3>4️⃣ 精準辨識＋避開雷區</h3>
+          <p style="font-size:13.5px; line-height:1.48;">沒帶 APOE ε4 的 AD 反易缺多巴胺；留意 RBD、自律神經與嗅覺線索，嚴避傳統抗精神病藥！</p>
+        </div>
+      </div>
+
+      <div class="card navy" style="flex: 1; overflow-y: auto;">
+        <h3>📚 本簡報完整同行審查文獻出處（Peer-Reviewed References，共 6 張原圖）</h3>
+        <div style="font-size: 12.1px; line-height: 1.54; color: var(--slate); display: flex; flex-direction: column; gap: 4px; padding-left: 4px;">
+          <div><strong>1.</strong> Hamilton RL. Lewy bodies in Alzheimer's disease: a neuropathological review of 145 cases. <em>Brain Pathol</em>. 2000;10:378–384. DOI: <code>10.1111/j.1750-3639.2000.tb00269.x</code></div>
+          <div><strong>2.</strong> Irwin DJ, Grossman M, Weintraub D, et al. Neuropathological and genetic correlates of survival and dementia onset in synucleinopathies. <em>Lancet Neurol</em>. 2017;16:55–65. DOI: <code>10.1016/S1474-4422(16)30291-5</code></div>
+          <div><strong>3.</strong> Yoo HS, Lee S, Ye BS, et al. Dopaminergic Depletion, β-Amyloid Burden, and Cognition in Lewy Body Disease. <em>Ann Neurol</em>. 2020;87:739–750. DOI: <code>10.1002/ana.25707</code>（原圖：Fig. 4）</div>
+          <div><strong>4.</strong> Bassil F, Trojanowski JQ, Lee VM-Y, et al. Aβ Plaques Promote Seeding and Spreading of α-Synuclein and Tau. <em>Neuron</em>. 2020;105:260–275. DOI: <code>10.1016/j.neuron.2019.10.010</code>（原圖：Fig. 2K）</div>
+          <div><strong>5.</strong> Mastenbrook SE et al. Data-driven disease progression modeling of Lewy body pathology with and without AD copathology. <em>Nat Commun</em>. 2024;15:5133. DOI: <code>10.1038/s41467-024-49402-x</code>（原圖：Fig. 2）</div>
+          <div><strong>6.</strong> Tosun D et al. α-Synuclein seed amplification assay in ADNI: Prevalence and associations with AD biomarkers and cognition. <em>Alzheimers Dement</em>. 2024;20:5114–5131. DOI: <code>10.1002/alz.13858</code>（原圖：Fig. 2）</div>
+          <div><strong>7.</strong> Bellomo G et al. Clinical phenotype of AD patients with α-synuclein copathology. <em>Alzheimers Dement</em>. 2024;20:2444–2452. DOI: <code>10.1002/alz.13689</code></div>
+          <div><strong>8.</strong> Kang S et al. Effect of tau burden and Lewy pathology on neuropsychiatric symptoms in Aβ-positive individuals. <em>Alzheimers Dement</em>. 2026;22:e71116. DOI: <code>10.1002/alz.71116</code>（原圖：Fig. 1）</div>
+          <div><strong>9.</strong> Kang S et al. APOE4-dependent cholinergic/dopaminergic contributions to clinical symptoms across AD spectrum. <em>EJNMMI</em>. 2026. DOI: <code>10.1007/s00259-026-08165-x</code>（原圖：Fig. 2）</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>免責聲明：本簡報僅供大眾醫學衛教與醫病溝通參考，任何診斷與藥物調整請務必諮詢神經內科專科醫師。</span>
+      <span class="pnum">10 / 10</span>
+    </div>
+  </section>
+
+</div>
+
+<div class="notes-drawer" id="notesDrawer">
+  <h5>🎙️ 雙人對談逐字稿（Gemini 3.8 Flash TTS）</h5>
+  <p id="notesText"></p>
+</div>
+
+<div class="controls">
+  <button class="ctrl-btn" onclick="prevSlide()">← 上一頁</button>
+  <span class="ctrl-page" id="pageIndicator">01 / 10</span>
+  <button class="ctrl-btn" onclick="nextSlide()">下一頁 →</button>
+  <button class="ctrl-btn" id="audioBtn" onclick="toggleAudio()">🔊 播放語音 (P)</button>
+  <button class="ctrl-btn" onclick="toggleNotes()">📝 講稿 (N)</button>
+  <button class="ctrl-btn" onclick="toggleGrid()">🗂️ 總覽 (G)</button>
+  <button class="ctrl-btn" onclick="window.print()">🖨️ PDF</button>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt="">
+  <div class="lightbox-cap" id="lbCap"></div>
+</div>
+
+<div class="grid-modal" id="gridModal" onclick="if(event.target===this) toggleGrid()">
+  <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; color:#FFF;">
+    <h3>🗂️ 投影片總覽（點擊跳轉）</h3>
+    <button class="ctrl-btn" onclick="toggleGrid()">✕ 關閉</button>
+  </div>
+  <div class="grid-list" id="gridList"></div>
+</div>
+
+<audio id="slideAudio" preload="none"></audio>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let cur = 0;
+  const audioEl = document.getElementById('slideAudio');
+  const audioBtn = document.getElementById('audioBtn');
+
+  if (new URLSearchParams(location.search).get('video') === '1') {
+    document.body.classList.add('video-mode');
+  }
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function updateAudioBtn(playing) {
+    audioBtn.textContent = playing ? '⏸️ 暫停語音 (P)' : '🔊 播放語音 (P)';
+    audioBtn.classList.toggle('playing', playing);
+  }
+  function loadAudioForSlide(idx, shouldPlay = false) {
+    audioEl.pause();
+    audioEl.src = `assets/audio/slide_${pad(idx + 1)}.mp3`;
+    if (shouldPlay) audioEl.play().then(() => updateAudioBtn(true)).catch(() => updateAudioBtn(false));
+    else updateAudioBtn(false);
+  }
+  function toggleAudio() {
+    if (!audioEl.src || !audioEl.src.endsWith(`slide_${pad(cur + 1)}.mp3`)) {
+      loadAudioForSlide(cur, true); return;
+    }
+    if (audioEl.paused) audioEl.play().then(() => updateAudioBtn(true)).catch(() => {});
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  audioEl.addEventListener('ended', () => {
+    if (cur < total - 1) { goSlide(cur + 1, true); } else updateAudioBtn(false);
+  });
+
+  function goSlide(idx, autoPlay = false) {
+    cur = Math.max(0, Math.min(total - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    document.getElementById('pageIndicator').textContent = `${pad(cur + 1)} / ${pad(total)}`;
+    document.getElementById('progressFill').style.width = `${((cur + 1) / total) * 100}%`;
+    document.getElementById('notesText').textContent = slides[cur].dataset.notes || '';
+    if (!document.body.classList.contains('video-mode')) {
+      history.replaceState(null, '', `#slide=${cur + 1}`);
+    }
+    loadAudioForSlide(cur, autoPlay);
+    renderGrid();
+  }
+  function nextSlide() { goSlide(cur + 1); }
+  function prevSlide() { goSlide(cur - 1); }
+  function toggleNotes() { document.getElementById('notesDrawer').classList.toggle('open'); }
+  function toggleGrid() { document.getElementById('gridModal').classList.toggle('open'); renderGrid(); }
+  function renderGrid() {
+    const gl = document.getElementById('gridList');
+    gl.innerHTML = slides.map((s, i) => `
+      <div class="grid-item ${i === cur ? 'cur' : ''}" onclick="goSlide(${i}); toggleGrid();">
+        <div class="gnum">SLIDE ${pad(i + 1)}</div>
+        <div class="gtitle">${s.dataset.title || ''}</div>
+      </div>`).join('');
+  }
+  function openLightbox(wrap) {
+    const img = wrap.querySelector('img');
+    const cap = wrap.parentElement.querySelector('.fig-cap');
+    document.getElementById('lbImg').src = img.src;
+    document.getElementById('lbCap').textContent = cap ? cap.textContent : img.alt;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+  function answerQuiz(btn, isCorrect) {
+    const card = btn.closest('.q-card');
+    card.querySelectorAll('.q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    card.querySelector('.q-fb').classList.add('show');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeLightbox(); document.getElementById('gridModal').classList.remove('open'); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key.toLowerCase() === 'n') toggleNotes();
+    else if (e.key.toLowerCase() === 'g') toggleGrid();
+    else if (e.key.toLowerCase() === 'p') toggleAudio();
+  });
+
+  const m = location.hash.match(/slide=(\d+)/);
+  goSlide(m ? parseInt(m[1], 10) - 1 : 0);
+</script>
+</body>
+</html>
