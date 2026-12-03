@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>快速變差的失智症：何時懷疑自體免疫腦炎？｜臨床神經醫學互動簡報</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --navy-dark: #102442;
+    --teal: #0F766E;
+    --teal-soft: #E6F4F1;
+    --coral: #DC2626;
+    --coral-soft: #FEF2F2;
+    --amber: #D97706;
+    --amber-soft: #FFFBEB;
+    --purple: #6D28D9;
+    --purple-soft: #F5F3FF;
+    --ivory: #FAFAF7;
+    --white: #FFFFFF;
+    --slate: #334155;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif;
+    background: #0F172A; color: var(--slate); overflow: hidden;
+  }
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: rgba(255,255,255,0.12); z-index: 90; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #14B8A6, #38BDF8); transition: width 0.35s ease; }
+
+  .deck-stage {
+    width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 18px 20px 68px;
+  }
+  .slide {
+    display: none; position: relative;
+    width: min(1420px, 96vw); height: min(810px, calc(100vh - 86px));
+    background: var(--ivory); border-radius: 18px; box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+    overflow: hidden; flex-direction: column;
+  }
+  .slide.active { display: flex; animation: fadeIn 0.28s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cover */
+  .slide.cover {
+    background: linear-gradient(135deg, #0D1E38 0%, #1B365D 52%, #0F5C56 100%);
+    color: var(--white);
+  }
+  .cover-s1 { position: absolute; right: -90px; top: -90px; width: 420px; height: 420px; border-radius: 50%; background: rgba(20,184,166,0.14); }
+  .cover-s2 { position: absolute; left: -110px; bottom: -130px; width: 440px; height: 440px; border-radius: 50%; background: rgba(56,189,248,0.09); }
+  .cover-body {
+    position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column;
+    justify-content: space-between; padding: 48px 56px 38px;
+  }
+  .cover-kicker {
+    display: inline-block; padding: 7px 16px; border-radius: 999px;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
+    font-size: 14px; font-weight: 600; letter-spacing: 0.5px; width: fit-content;
+  }
+  .cover-title { font-size: 42px; font-weight: 800; line-height: 1.24; margin-top: 16px; letter-spacing: -0.5px; }
+  .cover-sub { font-size: 18px; color: #CBD5E1; line-height: 1.62; margin-top: 14px; max-width: 980px; }
+  .cover-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+  .cover-card {
+    background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 14px; padding: 16px 18px; cursor: pointer; transition: all 0.2s ease;
+  }
+  .cover-card:hover { background: rgba(255,255,255,0.18); transform: translateY(-3px); }
+  .cover-card h4 { font-size: 16px; color: #5EEAD4; margin-bottom: 6px; }
+  .cover-card p { font-size: 13.5px; color: #E2E8F0; line-height: 1.48; }
+  .cover-meta {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.16); padding-top: 16px; font-size: 13px; color: #CBD5E1;
+  }
+
+  /* Standard slide chrome */
+  .s-topbar { height: 6px; background: linear-gradient(90deg, var(--navy), var(--teal)); flex-shrink: 0; }
+  .s-header {
+    padding: 16px 36px 10px; display: flex; align-items: center; gap: 14px;
+    border-bottom: 1px solid var(--border); background: var(--white); flex-shrink: 0;
+  }
+  .badge {
+    padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    background: var(--teal); color: var(--white); white-space: nowrap;
+  }
+  .badge.navy { background: var(--navy); }
+  .badge.coral { background: var(--coral); }
+  .badge.purple { background: var(--purple); }
+  .s-title { font-size: 23px; font-weight: 800; color: var(--navy); line-height: 1.25; }
+  .s-main {
+    flex: 1; padding: 16px 34px 12px; display: flex; flex-direction: column; gap: 12px;
+    overflow: hidden; min-height: 0;
+  }
+  .s-footer {
+    padding: 8px 34px; border-top: 1px solid var(--border); background: #F1F5F9;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    font-size: 12px; color: var(--muted); flex-shrink: 0;
+  }
+  .s-footer a { color: var(--teal); font-weight: 600; }
+  .s-footer .pnum { font-weight: 700; color: var(--navy); white-space: nowrap; }
+
+  /* Layouts & cards */
+  .row { display: flex; gap: 16px; flex: 1; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; flex: 1; min-height: 0; }
+  .card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 13px;
+    padding: 14px 18px; box-shadow: 0 2px 10px rgba(15,23,42,0.03); position: relative;
+    display: flex; flex-direction: column; justify-content: flex-start;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px;
+    border-radius: 4px; background: var(--teal);
+  }
+  .card.navy::before { background: var(--navy); }
+  .card.coral::before { background: var(--coral); }
+  .card.amber::before { background: var(--amber); }
+  .card.purple::before { background: var(--purple); }
+  .card h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 7px; padding-left: 4px; }
+  .card.coral h3 { color: var(--coral); }
+  .card.purple h3 { color: var(--purple); }
+  .card p { font-size: 14px; line-height: 1.56; color: var(--slate); padding-left: 4px; }
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; padding-left: 4px; }
+  .bullets li { font-size: 14px; line-height: 1.5; color: var(--slate); }
+  .bullets li strong { color: var(--navy); }
+
+  .banner {
+    background: var(--teal-soft); border: 1px solid #99F6E4; border-radius: 11px;
+    padding: 11px 16px; font-size: 13.8px; line-height: 1.54; color: #134E4A;
+  }
+  .banner.amber { background: var(--amber-soft); border-color: #FCD34D; color: #78350F; }
+  .banner.coral { background: var(--coral-soft); border-color: #FCA5A5; color: #7F1D1D; }
+  .banner.purple { background: var(--purple-soft); border-color: #C4B5FD; color: #4C1D95; }
+  .banner .blabel { font-weight: 800; }
+
+  /* Figure container */
+  .fig-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 13px;
+    padding: 10px 12px 8px; display: flex; flex-direction: column; min-height: 0;
+    box-shadow: var(--shadow);
+  }
+  .fig-wrap {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+    background: #FFFFFF; border-radius: 8px; overflow: hidden; cursor: zoom-in; position: relative;
+  }
+  .fig-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .zoom-pill {
+    position: absolute; right: 8px; bottom: 8px; background: rgba(15,23,42,0.72); color: #FFF;
+    font-size: 11px; padding: 3px 8px; border-radius: 999px; pointer-events: none;
+  }
+  .fig-cap {
+    margin-top: 7px; font-size: 12px; color: var(--muted); line-height: 1.38;
+    border-top: 1px dashed var(--border); padding-top: 6px;
+  }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 11px; overflow: hidden; border: 1px solid var(--border); }
+  th { background: var(--navy); color: var(--white); font-size: 13.8px; padding: 9px 13px; text-align: left; }
+  td { font-size: 13.5px; padding: 9px 13px; border-top: 1px solid var(--border); line-height: 1.48; vertical-align: top; }
+  td:first-child { font-weight: 700; color: var(--navy); width: 20%; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  table.compact th { font-size: 13px; padding: 7px 11px; }
+  table.compact td { font-size: 12.8px; padding: 7px 11px; line-height: 1.42; }
+
+  /* Interactive criteria box */
+  .criteria-box {
+    background: var(--white); border: 1px solid var(--border); border-radius: 13px;
+    padding: 12px 16px; position: relative; box-shadow: 0 2px 10px rgba(15,23,42,0.03);
+  }
+  .criteria-box::before {
+    content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px;
+    border-radius: 4px; background: var(--teal);
+  }
+  .criteria-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; padding-left: 4px; flex-wrap: wrap; }
+  .criteria-head h3 { font-size: 15px; font-weight: 800; color: var(--navy); }
+  .criteria-checks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding-left: 4px; }
+  .criteria-checks label {
+    display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px;
+    background: #F8FAFC; border: 1px solid var(--border); border-radius: 9px;
+    font-size: 12.8px; line-height: 1.4; cursor: pointer; transition: all 0.15s;
+  }
+  .criteria-checks label:hover { border-color: var(--teal); background: #F0FDFA; }
+  .criteria-checks input[type="checkbox"] { margin-top: 2px; accent-color: var(--teal); width: 15px; height: 15px; flex-shrink: 0; }
+  .criteria-result {
+    margin-top: 8px; margin-left: 4px; padding: 7px 12px; border-radius: 8px;
+    background: var(--amber-soft); border: 1px solid #FCD34D; color: #78350F;
+    font-size: 12.8px; font-weight: 700;
+  }
+  .criteria-result.met { background: #DCFCE7; border-color: #86EFAC; color: #14532D; }
+
+  /* Quiz */
+  .quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; min-height: 0; }
+  .q-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 13px;
+    padding: 13px 15px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .q-card h4 { font-size: 14px; color: var(--navy); line-height: 1.45; }
+  .q-opt {
+    padding: 8px 11px; border-radius: 9px; border: 1.5px solid var(--border);
+    background: #F8FAFC; font-size: 13px; text-align: left; cursor: pointer;
+    line-height: 1.4; transition: all 0.15s; font-family: inherit; color: var(--slate);
+  }
+  .q-opt:hover { border-color: var(--teal); background: #F0FDFA; }
+  .q-opt.correct { border-color: #16A34A; background: #DCFCE7; color: #14532D; font-weight: 700; }
+  .q-opt.wrong { border-color: var(--coral); background: var(--coral-soft); color: #7F1D1D; }
+  .q-fb {
+    display: none; margin-top: auto; padding: 8px 10px; border-radius: 9px;
+    background: #F1F5F9; font-size: 12.4px; line-height: 1.45; color: var(--slate);
+  }
+  .q-fb.show { display: block; }
+
+  /* Controls & Lightbox */
+  .controls {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 999px;
+    padding: 7px 14px; display: flex; align-items: center; gap: 8px; z-index: 95; color: #F8FAFC;
+  }
+  .ctrl-btn {
+    background: rgba(255,255,255,0.10); border: none; color: #F8FAFC;
+    padding: 6px 12px; border-radius: 999px; font-size: 13px; cursor: pointer;
+    font-family: inherit; font-weight: 600; transition: background 0.15s; white-space: nowrap;
+  }
+  .ctrl-btn:hover { background: rgba(255,255,255,0.22); }
+  .ctrl-btn.playing { background: var(--teal); }
+  select.ctrl-btn { appearance: none; -webkit-appearance: none; padding: 6px 10px; text-align: center; }
+  select.ctrl-btn option { background: #0F172A; color: #F8FAFC; }
+  .ctrl-page { font-size: 13px; font-weight: 700; min-width: 66px; text-align: center; color: #5EEAD4; }
+
+  .notes-drawer {
+    position: fixed; bottom: 66px; left: 50%; transform: translateX(-50%);
+    width: min(1060px, 92vw); max-height: 230px; overflow-y: auto;
+    background: rgba(15, 23, 42, 0.95); color: #F1F5F9; border: 1px solid rgba(94,234,212,0.35);
+    border-radius: 14px; padding: 14px 20px; display: none; z-index: 92;
+  }
+  .notes-drawer.open { display: block; }
+  .notes-drawer h5 { color: #5EEAD4; font-size: 13px; margin-bottom: 6px; }
+  .notes-drawer p { font-size: 14px; line-height: 1.62; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(15,23,42,0.92); z-index: 200; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 28px; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 82vh; background: #FFF; border-radius: 12px; padding: 10px; }
+  .lightbox-cap { color: #E2E8F0; font-size: 14px; margin-top: 12px; text-align: center; max-width: 960px; }
+
+  .grid-modal { position: fixed; inset: 0; background: rgba(15,23,42,0.94); z-index: 180; display: none; padding: 40px; overflow-y: auto; }
+  .grid-modal.open { display: block; }
+  .grid-list { max-width: 1100px; margin: 20px auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .grid-item { background: #1E293B; border: 1.5px solid #334155; border-radius: 12px; padding: 16px; color: #F8FAFC; cursor: pointer; }
+  .grid-item:hover, .grid-item.cur { border-color: #14B8A6; background: #134E4A; }
+  .grid-item .gnum { color: #5EEAD4; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .grid-item .gtitle { font-size: 15px; font-weight: 700; }
+
+  /* Video capture mode (?video=1) */
+  body.video-mode { background: var(--ivory); }
+  body.video-mode .progress-track, body.video-mode .controls, body.video-mode .notes-drawer, body.video-mode .zoom-pill { display: none !important; }
+  body.video-mode .deck-stage { padding: 0; width: 100vw; height: 100vh; }
+  body.video-mode .slide { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+
+  @media print {
+    body { background: #FFF; overflow: visible; }
+    .progress-track, .controls, .notes-drawer, .lightbox, .grid-modal, .zoom-pill { display: none !important; }
+    .deck-stage { display: block; padding: 0; height: auto; }
+    .slide { display: flex !important; width: 100%; height: 100vh; page-break-after: always; box-shadow: none; border-radius: 0; }
+    .q-fb { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="deck-stage">
+
+  <!-- ==================== S01 COVER ==================== -->
+  <section class="slide cover active" data-title="封面：快速變差的失智症，何時懷疑自體免疫腦炎？" data-notes="主持：病人幾週內就從能獨立生活，變成嚴重健忘，應該先想到什麼？醫師：先找急性與可治療原因，同時辨認自體免疫腦炎的線索。今天從時間軸、鑑別診斷、紅旗和檢查四個方向整理。">
+    <div class="cover-s1"></div>
+    <div class="cover-s2"></div>
+    <div class="cover-body">
+      <div>
+        <div class="cover-kicker">EP13 臨床神經醫學教學｜Rapidly Progressive Dementia × Autoimmune Encephalitis</div>
+        <h1 class="cover-title">快速變差的失智症：<br>何時懷疑自體免疫腦炎？</h1>
+        <p class="cover-sub">
+          醫師／跨科教學版 · 文獻核對 2026-12-03<br>
+          面對幾週至數月內急遽惡化的認知與行為退化，如何區分譫妄與真正 RPD、保留完整可治療鑑別，並掌握自體免疫腦炎（AE）的臨床紅旗與 2026 最新原圖實證？
+        </p>
+      </div>
+      <div class="cover-grid">
+        <div class="cover-card" onclick="goSlide(1)">
+          <h4>01 先辨認時間軸</h4>
+          <p>區分譫妄、RPD 與慢性退化加速，釐清準則時間條件</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(2)">
+          <h4>02 保留完整鑑別</h4>
+          <p>可治療病因優先，同步保留 CJD、血管結構與腫瘤</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(4)">
+          <h4>03 抓住 AE 紅旗</h4>
+          <p>新發細微癲癇、FBDS、Graus 三條件與臨床抗體組合</p>
+        </div>
+        <div class="cover-card" onclick="goSlide(7)">
+          <h4>04 檢查與原圖證據</h4>
+          <p>平行安排 MRI、EEG、CSF 與 2026 Neurology 原圖判讀</p>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>📚 含 Piura et al. (2026) <em>Neurology</em> 原始論文原圖 2 張（300 DPI），每頁附完整文獻出處與 DOI</span>
+        <span>🔊 按 P 播放雙人對談語音 ｜ 鍵盤 ← → 換頁 ｜ 點擊圖片可放大</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== S02 TIMELINE ==================== -->
+  <section class="slide" data-title="先問：多久變差？（譫妄、RPD 與慢性退化）" data-notes="主持：家屬說最近突然變差，就等於快速進展性失智症嗎？醫師：要分清楚幾天內的譫妄，和幾週到幾個月持續退化。原有失智症突然加速時，先找疊加的急性原因。自體免疫腦炎準則的三個月，並不是所有快速進展性失智症的定義。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">01 先辨認時間軸</span>
+      <h2 class="s-title">先問：多久變差？區分譫妄、RPD 與慢性退化加速</h2>
+    </div>
+    <div class="s-main">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%;">時間軸與臨床病程</th>
+            <th>臨床優先思考方向</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>小時至數天，注意力與清醒度波動</td>
+            <td><strong>譫妄</strong>、感染、藥物／毒物、代謝異常、中風、非痙攣性癲癇重積狀態（NCSE）</td>
+          </tr>
+          <tr>
+            <td>數週至數月，持續喪失認知與日常功能</td>
+            <td><strong>RPD（快速進展性失智症）</strong>：AE、感染、CJD、血管／腫瘤／代謝疾病及快速退化型</td>
+          </tr>
+          <tr>
+            <td>數年慢性退化，近期突然加速</td>
+            <td><strong>先找疊加的急性可逆因子</strong>：感染、脫水、藥物調整、疼痛、癲癇或新發結構病灶</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="row" style="flex: 0 0 auto;">
+        <div class="card" style="flex: 1;">
+          <h3>⏱️ 釐清「真正起點」</h3>
+          <p>家屬常把「最近被發現」誤當作「最近才發生」，問診務必回溯獨立理財、用藥與工作能力最後一次完全正常的時間點。</p>
+        </div>
+        <div class="card navy" style="flex: 1;">
+          <h3>🔎 排除疊加急性事件</h3>
+          <p>原本已有失智症的長輩突然退化加速，最常見原因是感染、藥物或代謝失衡，而非立刻歸因於罕見快速失智病因。</p>
+        </div>
+      </div>
+      <div class="banner amber" style="margin-top: auto;">
+        <span class="blabel">⚠️ 定義邊界提醒：</span>RPD 沒有單一通用時間切點；部分研究採 &lt;1–2 年。AE 的 &lt;3 個月是 Graus 診斷準則的時間條件，<strong>不能用來定義所有 RPD</strong>。
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>文獻：<a href="https://doi.org/10.1016/S1474-4422(15)00401-9" target="_blank" rel="noopener">[2] Graus 2016 (DOI: 10.1016/S1474-4422(15)00401-9)</a> · <a href="https://doi.org/10.1038/s41582-022-00659-0" target="_blank" rel="noopener">[3] Hermann &amp; Zerr 2022 (DOI: 10.1038/s41582-022-00659-0)</a></span>
+      <span class="pnum">02 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== S03 DIFFERENTIAL 1 ==================== -->
+  <section class="slide" data-title="鑑別診斷 ①：先找能改變處置的原因" data-notes="主持：哪些病因需要優先找？醫師：藥物與代謝異常、感染、癲癇和免疫發炎疾病，因為及時辨認會改變處置。發燒沒有出現，也不能排除腦炎。反覆發呆、短暫失語或意識波動，要考慮腦電圖。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">02 保留完整鑑別</span>
+      <h2 class="s-title">鑑別診斷 ①：先找能改變處置的可治療原因</h2>
+    </div>
+    <div class="s-main">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 18%;">類別</th>
+            <th style="width: 40%;">代表病因</th>
+            <th>關鍵線索／檢查</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>毒性／代謝／營養</td>
+            <td>抗膽鹼藥、鎮靜藥；低鈉、高鈣、肝腎衰竭；B1／B12 缺乏</td>
+            <td>用藥時間軸、抽血；營養不良或酒精使用者注意 Wernicke 腦病變</td>
+          </tr>
+          <tr>
+            <td>感染</td>
+            <td>HSV／VZV、HIV、神經梅毒；依宿主與暴露考慮 TB、真菌、Whipple、PML</td>
+            <td>發燒可缺席；CSF 病原檢測依臨床與免疫狀態情境安排</td>
+          </tr>
+          <tr>
+            <td>癲癇</td>
+            <td>局灶性癲癇、NCSE、反覆發作後混亂</td>
+            <td>發呆、短暫失語、自動症；安排 EEG，必要時延長監測</td>
+          </tr>
+          <tr>
+            <td>免疫／發炎</td>
+            <td>神經抗體相關 AE、CAA-ri、血管炎、神經結節病、系統自體免疫病</td>
+            <td>MRI、CSF 發炎、全身線索；CAA-ri 特別注意 SWI 微出血</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="banner" style="margin-top: auto;">
+        <span class="blabel">💡 臨床優先原則：</span>發燒缺席絕不能排除感染性或自體免疫腦炎；遇到反覆短暫發呆、失語或意識起伏，應及早安排 EEG 避免漏掉可治療的 NCSE。
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>文獻：<a href="https://doi.org/10.1038/s41582-022-00659-0" target="_blank" rel="noopener">[3] 10.1038/s41582-022-00659-0</a> · <a href="https://doi.org/10.1177/1756286421998906" target="_blank" rel="noopener">[5] 10.1177/1756286421998906</a> · <a href="https://doi.org/10.1016/j.jinf.2026.106873" target="_blank" rel="noopener">[7] 10.1016/j.jinf.2026.106873</a></span>
+      <span class="pnum">03 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== S04 DIFFERENTIAL 2 ==================== -->
+  <section class="slide" data-title="鑑別診斷 ②：保留 CJD、血管與腫瘤" data-notes="主持：快速退化是不是就等於庫賈氏病？醫師：不是，還要排除血管、結構、腫瘤及其他退化性疾病。硬腦膜動靜脈瘻和中樞神經淋巴瘤都是容易漏掉的鑑別。類固醇有反應，也不能單獨證明自體免疫腦炎。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">02 保留完整鑑別</span>
+      <h2 class="s-title">鑑別診斷 ②：保留 CJD、血管結構、腫瘤與快速退化型</h2>
+    </div>
+    <div class="s-main">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 20%;">類別</th>
+            <th style="width: 38%;">代表病因</th>
+            <th>判讀重點</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>血管／結構</td>
+            <td>多發梗塞、硬腦膜動靜脈瘻（dAVF）、靜脈竇血栓、硬膜下血腫、水腦症</td>
+            <td>階梯式病程、頭痛、局灶徵象；MRI ± 血管／靜脈影像</td>
+          </tr>
+          <tr>
+            <td>腫瘤</td>
+            <td>原發 CNS 淋巴瘤、瀰漫浸潤性膠質瘤、腦膜癌病</td>
+            <td>增強 MRI；CSF 細胞學／flow cytometry；必要時組織診斷</td>
+          </tr>
+          <tr>
+            <td>普利昂疾病</td>
+            <td>散發性 CJD 等</td>
+            <td>快速多領域退化、共濟失調、肌躍症；DWI／ADC 與 CSF RT-QuIC</td>
+          </tr>
+          <tr>
+            <td>神經退化及其他模仿疾病</td>
+            <td>快速型 AD、DLB、FTD；依表現考慮遺傳／白質疾病、精神疾病</td>
+            <td>AD 或 DLB 也可能快速惡化；須整合病程與生物標記，並找共病</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="banner coral" style="margin-top: auto;">
+        <span class="blabel">⚠️ 關鍵誤區警告：</span><strong>類固醇反應不等於 AE！</strong>原發性 CNS 淋巴瘤給予類固醇後也可暫時改善，且會破壞病理型態、影響後續切片診斷。
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>文獻：<a href="https://doi.org/10.1038/s41582-022-00659-0" target="_blank" rel="noopener">[3] 10.1038/s41582-022-00659-0</a> · <a href="https://doi.org/10.1177/1756286421998906" target="_blank" rel="noopener">[5] 10.1177/1756286421998906</a> · <a href="https://doi.org/10.1001/jamaneurol.2022.4251" target="_blank" rel="noopener">[6] 10.1001/jamaneurol.2022.4251</a></span>
+      <span class="pnum">04 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== S05 AE RED FLAGS ==================== -->
+  <section class="slide" data-title="哪些 RPD 要積極考慮 AE？" data-notes="主持：哪些線索讓人更懷疑自體免疫腦炎？醫師：亞急性病程合併新發癲癇、異常動作、自律神經或睡眠變化，尤其值得注意。老年人記憶快速變差，若還有短促的臉部手臂發作或低血鈉，要特別想到 L G I 一型。正常磁振造影和常規腦脊髓液，不足以單獨排除。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">03 抓住 AE 紅旗</span>
+      <h2 class="s-title">哪些 RPD 要積極考慮自體免疫腦炎（AE）？</h2>
+    </div>
+    <div class="s-main">
+      <div class="grid-2">
+        <div class="card">
+          <h3>⚡ 亞急性新發症候群</h3>
+          <p>數週至數月內出現明顯記憶或行為變化，惡化速度與過去認知功能不成比例。</p>
+        </div>
+        <div class="card coral">
+          <h3>🎯 新發或細微癲癇</h3>
+          <p>發呆、短暫失語、突發恐懼、自動症；反覆短促單側臉部與手臂抽動提示 <strong>FBDS（faciobrachial dystonic seizures）</strong>。</p>
+        </div>
+        <div class="card purple">
+          <h3>🧠 超出單純失憶的表現</h3>
+          <p>新發精神症狀、異常動作、自律神經不穩、明顯睡眠障礙或多系統神經徵象。</p>
+        </div>
+        <div class="card navy">
+          <h3>🔬 檢查支持或典型組合</h3>
+          <p>內側顳葉 FLAIR 異常、CSF 發炎表現；長者快速失憶合併 <strong>FBDS／低血鈉</strong>，尤其警覺 <strong>LGI1</strong> 腦炎。</p>
+        </div>
+      </div>
+      <div class="banner amber" style="margin-top: auto;">
+        <span class="blabel">⚠️ 判讀邊界：</span>低血鈉與精神症狀各自都不具特異性；同時，<strong>正常 MRI、無 CSF 白血球增多，皆不能單獨排除 AE</strong>。
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>文獻：<a href="https://doi.org/10.1016/S1474-4422(15)00401-9" target="_blank" rel="noopener">[2] 10.1016/S1474-4422(15)00401-9</a> · <a href="https://doi.org/10.1212/NXI.0000000000001039" target="_blank" rel="noopener">[4] 10.1212/NXI.0000000000001039</a> · <a href="https://doi.org/10.1177/1756286421998906" target="_blank" rel="noopener">[5] 10.1177/1756286421998906</a></span>
+      <span class="pnum">05 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== S06 POSSIBLE AE CRITERIA ==================== -->
+  <section class="slide" data-title="Possible AE：三個條件都要符合" data-notes="主持：有一項異常就能診斷嗎？醫師：不行。可能自體免疫腦炎需要亞急性的症候群、至少一項指定佐證，以及合理排除其他原因。一般腦電圖異常不是獨立的準則項目。抗體陰性的診斷，也需要更嚴謹的證據。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">03 抓住 AE 紅旗</span>
+      <h2 class="s-title">Graus 2016 準則：Possible AE 三個條件都要符合</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="card" style="flex: 1;">
+          <h3>① 亞急性起病（&lt;3 個月）</h3>
+          <ul class="bullets">
+            <li>● 工作／短期記憶缺損</li>
+            <li>● 精神狀態改變（意識程度、嗜睡或人格改變）</li>
+            <li>● 或新發精神症狀</li>
+          </ul>
+        </div>
+        <div class="card navy" style="flex: 1;">
+          <h3>② 至少一項指定佐證</h3>
+          <ul class="bullets">
+            <li>● 新發局灶性 CNS 徵象</li>
+            <li>● 非既有癲癇可解釋的新發作</li>
+            <li>● CSF pleocytosis（WBC &gt;5/mm³）</li>
+            <li>● MRI 特徵支持腦炎</li>
+          </ul>
+        </div>
+        <div class="card coral" style="flex: 1;">
+          <h3>③ 合理排除替代病因</h3>
+          <ul class="bullets">
+            <li>● 尤其須排除感染性腦炎</li>
+            <li>● 癲癇相關繼發變化</li>
+            <li>● 毒性代謝異常與中樞腫瘤</li>
+          </ul>
+        </div>
+      </div>
+      <div class="banner amber">
+        <span class="blabel">⚠️ EEG 與診斷層級：</span>EEG 是重要輔助檢查，但<strong>一般 EEG 異常不是 possible AE 的獨立條件</strong>。Possible 僅是啟動評估的框架，後續仍需區分 probable／definite 與抗體／症候群證據。
+      </div>
+      <div class="banner purple">
+        <span class="blabel">🔎 非典型與抗體陰性 AE：</span>不符合三條件仍可能是非典型 AE；但<strong>抗體陰性 AE 需更嚴謹的客觀佐證</strong>，不能只靠「類固醇有效」就下診斷。
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>文獻：<a href="https://doi.org/10.1016/S1474-4422(15)00401-9" target="_blank" rel="noopener">[2] 10.1016/S1474-4422(15)00401-9</a> · <a href="https://doi.org/10.1001/jamaneurol.2022.4251" target="_blank" rel="noopener">[6] 10.1001/jamaneurol.2022.4251</a> · <a href="https://doi.org/10.1016/j.jinf.2026.106873" target="_blank" rel="noopener">[7] 10.1016/j.jinf.2026.106873</a></span>
+      <span class="pnum">06 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== S07 ANTIBODY SYNDROMES ==================== -->
+  <section class="slide" data-title="用臨床組合選抗體與腫瘤評估" data-notes="主持：是不是每一種抗體都長得一樣？醫師：臨床組合很重要。L G I 一注意失憶、細微發作與低鈉；C A S P R 二注意失眠和周邊神經過度興奮。嚴重癲癇的邊緣系統腦炎要想到 GABA B 受體。特殊睡眠、延髓症狀或腹瀉消瘦，也能引導檢查。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge purple">03 抓住 AE 紅旗</span>
+      <h2 class="s-title">用臨床症候群組合，選擇抗體檢驗與腫瘤評估</h2>
+    </div>
+    <div class="s-main">
+      <table class="compact">
+        <thead>
+          <tr>
+            <th style="width: 19%;">抗體／疾病</th>
+            <th style="width: 45%;">有辨識力的症候群</th>
+            <th>腫瘤／其他提示</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>LGI1</td>
+            <td>中老年亞急性失憶、局灶發作／FBDS、低鈉</td>
+            <td>常規 CSF 可正常；低鈉非必要條件</td>
+          </tr>
+          <tr>
+            <td>CASPR2</td>
+            <td>邊緣系統症狀＋失眠、自律神經症狀、周邊神經過度興奮</td>
+            <td>Morvan 症候群；依情境找胸腺瘤</td>
+          </tr>
+          <tr>
+            <td>GABA-BR／AMPAR</td>
+            <td>邊緣系統腦炎；GABA-BR 常有嚴重癲癇</td>
+            <td>積極評估腫瘤，包含肺癌等</td>
+          </tr>
+          <tr>
+            <td>NMDAR</td>
+            <td>精神行為→語言、癲癇、異常動作、自律神經症狀</td>
+            <td>不限年輕人；依年齡與性別評估畸胎瘤等</td>
+          </tr>
+          <tr>
+            <td>DPPX／IgLON5</td>
+            <td>DPPX：腹瀉、體重減輕、過度驚嚇；IgLON5：睡眠、喘鳴、延髓與步態異常</td>
+            <td>IgLON5 可較慢性；不宜硬套典型急性腦炎表現</td>
+          </tr>
+          <tr>
+            <td>GFAP astrocytopathy</td>
+            <td>失智樣表現可伴精神症狀／異常動作而無癲癇；常有 CSF 發炎</td>
+            <td>重視 CSF GFAP-IgG；MRI 可見血管周圍放射狀增強</td>
+          </tr>
+          <tr>
+            <td>細胞內／副腫瘤抗體</td>
+            <td>Hu、Ma2、CRMP5 等：多灶神經症候群／邊緣系統腦炎</td>
+            <td>積極找腫瘤；機轉與免疫治療反應不同於表面抗體型</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="s-footer">
+      <span>文獻：<a href="https://doi.org/10.1016/S1474-4422(15)00401-9" target="_blank" rel="noopener">[2] 10.1016/S1474-4422(15)00401-9</a> · <a href="https://doi.org/10.1177/1756286421998906" target="_blank" rel="noopener">[5] 10.1177/1756286421998906</a> · <a href="https://doi.org/10.1016/j.jinf.2026.106873" target="_blank" rel="noopener">[7] 10.1016/j.jinf.2026.106873</a> · <a href="https://doi.org/10.1212/WNL.0000000000214933" target="_blank" rel="noopener">[9] 10.1212/WNL.0000000000214933</a></span>
+      <span class="pnum">07 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== S08 WORKUP ==================== -->
+  <section class="slide" data-title="MRI、EEG、CSF：平行安排" data-notes="主持：先等抗體，還是先做其他檢查？醫師：要平行安排血液、磁振造影、腦電圖與腰椎穿刺。懷疑自體免疫腦炎，就及早留取成對血清和腦脊髓液。不同抗體適合的檢體不同，檢驗方法也影響敏感度；不能只憑單一陰性報告排除。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">04 檢查與證據</span>
+      <h2 class="s-title">MRI、EEG、CSF 與成對抗體：平行安排、不延誤留樣</h2>
+    </div>
+    <div class="s-main">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 16%;">檢查</th>
+            <th style="width: 42%;">初步評估</th>
+            <th>依線索加做</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>血液與病史</td>
+            <td>CBC、電解質／鈣、肝腎、血糖、甲狀腺、B12；完整藥物與暴露史</td>
+            <td>B1、HIV／梅毒、全身自體免疫與毒物等依風險安排</td>
+          </tr>
+          <tr>
+            <td>MRI</td>
+            <td>DWI＋ADC、FLAIR、SWI／T2*、T1；依情境加顯影</td>
+            <td>血管／靜脈影像；追蹤 MRI；選擇性 FDG-PET</td>
+          </tr>
+          <tr>
+            <td>EEG</td>
+            <td>找局灶發作、NCSE 與背景異常</td>
+            <td>短程陰性但仍高度懷疑時，安排延長／連續監測</td>
+          </tr>
+          <tr>
+            <td>CSF</td>
+            <td>細胞、糖、蛋白；感染檢測；OCB／IgG index</td>
+            <td>成對血清＋CSF 神經抗體；RT-QuIC、AD biomarkers、細胞學／flow 依情境</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="banner" style="margin-top: auto;">
+        <span class="blabel">💡 送檢與檢體要點：</span>懷疑 AE 時可同步送抗體，不需等感染全部排除才送檢。盡量於治療前留樣，但不延誤急救。<strong>NMDAR 重視 CSF</strong>；<strong>LGI1／CASPR2</strong> 檢出率受檢體與檢驗方法影響，單一陰性不能直接排除。
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>文獻：<a href="https://doi.org/10.1038/s41582-022-00659-0" target="_blank" rel="noopener">[3] 10.1038/s41582-022-00659-0</a> · <a href="https://doi.org/10.1016/j.jinf.2026.106873" target="_blank" rel="noopener">[7] 10.1016/j.jinf.2026.106873</a> · <a href="https://doi.org/10.1017/cjn.2024.16" target="_blank" rel="noopener">[8] 10.1017/cjn.2024.16</a></span>
+      <span class="pnum">08 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== S09 CJD VS AE ==================== -->
+  <section class="slide" data-title="CJD 與 AE：避免只靠一個標記" data-notes="主持：十四之三之三蛋白升高，就能確認庫賈氏病嗎？醫師：不能，那是神經損傷指標。要結合擴散影像和 R T QuIC 等證據。另一方面，癲癇或疱疹病毒也會造成皮質與顳葉異常；阿茲海默生物標記陽性，也不能直接解釋這次的快速惡化。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">04 檢查與證據</span>
+      <h2 class="s-title">CJD 與 AE：避免只靠單一生物標記下結論</h2>
+    </div>
+    <div class="s-main">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 16%;">面向</th>
+            <th style="width: 42%;">較支持 CJD</th>
+            <th>較支持 AE／可治療模仿疾病</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>病程／表現</td>
+            <td>快速多領域退化、肌躍症、共濟失調</td>
+            <td>亞急性邊緣系統症候群、新發局灶發作／FBDS</td>
+          </tr>
+          <tr>
+            <td>MRI</td>
+            <td>皮質帶狀或紋狀體擴散受限，需核對 ADC</td>
+            <td>顳葉 FLAIR 腫脹／異常；但 MRI 可正常</td>
+          </tr>
+          <tr>
+            <td>CSF</td>
+            <td>RT-QuIC 支持普利昂疾病</td>
+            <td>神經抗體與相符臨床；發炎可有可無</td>
+          </tr>
+          <tr>
+            <td>重要限制</td>
+            <td>14-3-3／total tau 是神經損傷指標，非 CJD 專一</td>
+            <td>癲癇、HSV 等也可造成皮質／顳葉異常</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="banner amber" style="margin-top: auto;">
+        <span class="blabel">⚠️ 判讀限制：</span>RT-QuIC 陰性不能絕對排除所有普利昂疾病；陽性 AD biomarkers 也不代表足以解釋此次快速惡化。務必整合影像、病程與檢體品質。
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>文獻：<a href="https://doi.org/10.1016/S1474-4422(15)00401-9" target="_blank" rel="noopener">[2] 10.1016/S1474-4422(15)00401-9</a> · <a href="https://doi.org/10.1038/s41582-022-00659-0" target="_blank" rel="noopener">[3] 10.1038/s41582-022-00659-0</a> · <a href="https://doi.org/10.1212/NXI.0000000000001039" target="_blank" rel="noopener">[4] 10.1212/NXI.0000000000001039</a> · <a href="https://doi.org/10.1177/1756286421998906" target="_blank" rel="noopener">[5] 10.1177/1756286421998906</a></span>
+      <span class="pnum">09 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== S10 PIURA 2026 FIG 1 ==================== -->
+  <section class="slide" data-title="2026 原圖：組合判斷優於單項檢查（Piura Fig. 1）" data-notes="主持：這張二零二六年原圖要怎麼讀？醫師：紅色是自體免疫腦炎，藍色是其他快速進展性失智症。單純記憶差的區分能力有限，需要組合病程、發作與客觀檢查。這個轉診世代中，準則敏感度百分之八十九、特異度百分之九十六，但不能直接套成一般門診的機率。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge">04 檢查與證據</span>
+      <h2 class="s-title">2026 原圖：組合判斷優於單項檢查（Piura et al., Neurology）</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.15;">
+          <div class="fig-wrap" onclick="openLightbox(this)" tabindex="0" role="button" aria-label="放大檢視 Piura 2026 Figure 1">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/piura2026_fig1.png" alt="Piura 2026 Figure 1：AE 與其他 RPD 的 Graus 特徵雷達圖">
+          </div>
+          <div class="fig-cap">原圖（Piura et al., <em>Neurology</em> 2026, Fig. 1）：紅線＝AE（n = 74）；藍線＝其他 RPD（n = 187）。單純記憶退化在兩組皆常見，組合病程、發作與客觀檢查才具鑑別力。</div>
+        </div>
+        <div class="col" style="flex: 1;">
+          <div class="card navy">
+            <h3>📊 261 人，雙中心轉診世代</h3>
+            <p>AE 共 74 人（28%）；此為高度轉診族群比例，<strong>不是一般失智門診的盛行率</strong>。</p>
+          </div>
+          <div class="card">
+            <h3>✅ Possible AE 整體表現</h3>
+            <p>敏感度 <strong>89%</strong>、特異度 <strong>96%</strong>；證據等級屬 <strong>Class III</strong> 診斷準確度研究。</p>
+          </div>
+          <div class="card coral">
+            <h3>⚠️ MRI 單項敏感度僅 30%</h3>
+            <p>此處指研究定義的腦炎影像特徵，而非所有影像異常；再度印證正常 MRI 不能排除 AE。</p>
+          </div>
+          <div class="banner amber" style="margin-top: auto;">
+            <span class="blabel">🔎 外推限制：</span>研究排除了明顯急性事件、譫妄與猛爆感染；準則中的「排除其他病因」與最終診斷存在重疊，套用至一般臨床須謹慎。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：<a href="https://doi.org/10.1212/WNL.0000000000218783" target="_blank" rel="noopener">[1] Piura YD et al. <em>Neurology</em> (2026) 107:e218783 | DOI: 10.1212/WNL.0000000000218783</a> | Fig. 1 | PMID 43008255</span>
+      <span class="pnum">10 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== S11 PIURA 2026 FIG 2 ==================== -->
+  <section class="slide" data-title="治療及時重要，但相關性不等於因果（Piura Fig. 2）" data-notes="主持：治療延遲和後來認知障礙有關，代表每個月風險都固定增加嗎？醫師：這是觀察性研究的勝算比，不是絕對風險，也不能單獨證明因果。圖是單變項結果，旁邊列的是內文校正結果。使用二線藥物與較差結果相關，可能反映原本病情較嚴重。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">04 檢查與證據</span>
+      <h2 class="s-title">治療及時重要，但觀察性相關不等於因果（Piura Fig. 2）</h2>
+    </div>
+    <div class="s-main">
+      <div class="row">
+        <div class="fig-card" style="flex: 1.15;">
+          <div class="fig-wrap" onclick="openLightbox(this)" tabindex="0" role="button" aria-label="放大檢視 Piura 2026 Figure 2">
+            <span class="zoom-pill">🔍 點擊放大原圖</span>
+            <img src="assets/figures/piura2026_fig2.png" alt="Piura 2026 Figure 2：AiD 相關因子單變項森林圖">
+          </div>
+          <div class="fig-cap">原圖（Piura et al., <em>Neurology</em> 2026, Fig. 2）：AiD（autoimmune dementia）相關因子之<strong>單變項 OR 與 95% CI</strong>（虛線為 OR = 1）。</div>
+        </div>
+        <div class="col" style="flex: 1;">
+          <div class="card navy">
+            <h3>📌 47／72 存活者（65%）</h3>
+            <p>認知障礙持續超過 3 個月，符合研究提出的 AiD 定義；<strong>不等於永久不可逆</strong>。</p>
+          </div>
+          <div class="card">
+            <h3>⏱️ 內文多變項校正結果</h3>
+            <p>每延遲 1 個月治療：<strong>aOR 1.4（95% CI 1.1–1.9）</strong>；屬觀察性勝算比關聯，<strong>非絕對風險增加 40%</strong>。</p>
+          </div>
+          <div class="card purple">
+            <h3>🧪 Rituximab 的關聯解讀</h3>
+            <p><strong>aOR 4.3</strong>；可能反映嚴重／難治病人的<strong>適應症混淆（confounding by indication）</strong>，不能解讀為藥物導致失智。</p>
+          </div>
+          <div class="banner amber" style="margin-top: auto;">
+            <span class="blabel">⚠️ 統計邊界：</span>圖中的未校正單變項 OR 與內文多變項 aOR 不同；追蹤時間與族群選擇亦限制因果推論。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>出處：<a href="https://doi.org/10.1212/WNL.0000000000218783" target="_blank" rel="noopener">[1] Piura YD et al. <em>Neurology</em> (2026) 107:e218783 | DOI: 10.1212/WNL.0000000000218783</a> | Fig. 2 | PMID 43008255</span>
+      <span class="pnum">11 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== S12 MANAGEMENT & MISDIAGNOSIS ==================== -->
+  <section class="slide" data-title="處置與誤診防線" data-notes="主持：怎麼避免一方面漏診，一方面過度診斷？醫師：先處理生命徵象、癲癇和可能的感染。若臨床高度懷疑自體免疫腦炎，並已合理評估替代原因，可由專科及早決定免疫治療。抗體必須符合症候群；甲狀腺抗體或非特異性血清抗體陽性，本身不能確診。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge coral">05 處置與誤診防線</span>
+      <h2 class="s-title">臨床處置與誤診防線：不漏診，也不過度診斷</h2>
+    </div>
+    <div class="s-main">
+      <div class="grid-2">
+        <div class="card coral">
+          <h3>🚨 懷疑腦炎：先穩定與處理感染</h3>
+          <p>新發癲癇、發燒／頭痛、意識下降或自律神經不穩需急評。依情境給予經驗性抗感染；高度懷疑 HSV 時注意早期 PCR 偽陰性。</p>
+        </div>
+        <div class="card">
+          <h3>🩺 高度疑似 AE：專科整合決策</h3>
+          <p>在感染等替代診斷已合理評估後，考慮及早免疫治療，通常不必等抗體報告；一線常用類固醇、IVIG 或血漿置換。</p>
+        </div>
+        <div class="card purple">
+          <h3>🧬 抗體要與症候群相符</h3>
+          <p>低量 GAD65、TPO、未分型 VGKC 等不能單獨確診。血清單獨陽性且臨床表現不符時，應與實驗室討論確認。</p>
+        </div>
+        <div class="card navy">
+          <h3>🔄 持續重新評估</h3>
+          <p>Flanagan (2023) 107 例 AE 誤診病例中，<strong>72% 不符準則</strong>。此為誤診選樣研究，不能當作所有疑似 AE 的總體誤診率。</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>文獻：<a href="https://doi.org/10.1016/S1474-4422(15)00401-9" target="_blank" rel="noopener">[2] 10.1016/S1474-4422(15)00401-9</a> · <a href="https://doi.org/10.1001/jamaneurol.2022.4251" target="_blank" rel="noopener">[6] 10.1001/jamaneurol.2022.4251</a> · <a href="https://doi.org/10.1016/j.jinf.2026.106873" target="_blank" rel="noopener">[7] 10.1016/j.jinf.2026.106873</a> · <a href="https://doi.org/10.1017/cjn.2024.16" target="_blank" rel="noopener">[8] 10.1017/cjn.2024.16</a></span>
+      <span class="pnum">12 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== S13 INTERACTIVE CRITERIA + QUIZ ==================== -->
+  <section class="slide" data-title="互動：準則核對＋三題臨床情境" data-notes="主持：最後用三個情境核對。第一，長者快速失憶加上短促臉部手臂動作，即使磁振造影正常也要考慮 L G I 一。第二，慢性健忘加上甲狀腺抗體陽性，不能直接診斷腦炎。第三，發燒、抽搐和顳葉異常時，必須同步處理疱疹病毒等感染的可能性。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge purple">互動演練</span>
+      <h2 class="s-title">❓ Possible AE 準則核對 ＋ 3 題臨床情境快問快答</h2>
+    </div>
+    <div class="s-main">
+      <div class="criteria-box">
+        <div class="criteria-head">
+          <h3>✅ Possible AE 條件核對（教學用途，非診斷評分）</h3>
+        </div>
+        <div class="criteria-checks">
+          <label><input type="checkbox" id="subacute"> <span>① &lt;3 個月的記憶／精神狀態／精神症狀變化</span></label>
+          <label><input type="checkbox" id="support"> <span>② ≥1 項指定佐證：局灶徵象／新發癲癇／CSF pleocytosis／MRI</span></label>
+          <label><input type="checkbox" id="exclude"> <span>③ 替代病因已合理排除</span></label>
+        </div>
+        <div class="criteria-result" id="criteriaResult" aria-live="polite">尚未核對全部條件；未符合不能完全排除非典型 AE。不要把本表當作治療指示。</div>
+      </div>
+
+      <div class="quiz-grid" id="quiz">
+        <div class="q-card">
+          <h4>Q1. 72 歲長者，6 週失憶＋每天多次短促單側臉／手臂動作，MRI 正常。</h4>
+          <button class="q-opt" onclick="answerQuiz(this, true)">A. 仍積極考慮 LGI1 自體免疫腦炎</button>
+          <button class="q-opt" onclick="answerQuiz(this, false)">B. MRI 正常即可排除 AE</button>
+          <div class="q-fb" aria-live="polite">✅ <strong>解析：</strong>應辨認 FBDS，安排 EEG 與成對血清／CSF 抗體等評估；正常 MRI 不足以排除 AE。</div>
+        </div>
+        <div class="q-card">
+          <h4>Q2. 3 年緩慢健忘，只有 TPO 抗體陽性，無新發神經症狀或亞急性惡化。</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 可直接診斷自體免疫腦炎</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 不足以診斷 AE</button>
+          <div class="q-fb" aria-live="polite">✅ <strong>解析：</strong>TPO 缺乏神經疾病特異性；應回到病程、症候群與客觀發炎／影像證據評估。</div>
+        </div>
+        <div class="q-card">
+          <h4>Q3. 發燒、頭痛、抽搐，腦部 MRI 見內側顳葉 FLAIR 異常。</h4>
+          <button class="q-opt" onclick="answerQuiz(this, false)">A. 直接視為 AE 並單獨給予類固醇</button>
+          <button class="q-opt" onclick="answerQuiz(this, true)">B. 同步處理 HSV 等感染性腦炎</button>
+          <div class="q-fb" aria-live="polite">✅ <strong>解析：</strong>顳葉病灶並非 AE 專一；感染評估與必要的經驗性抗病毒／抗感染處置不可延誤。</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>文獻：<a href="https://doi.org/10.1016/S1474-4422(15)00401-9" target="_blank" rel="noopener">[2] 10.1016/S1474-4422(15)00401-9</a> · <a href="https://doi.org/10.1212/NXI.0000000000001039" target="_blank" rel="noopener">[4] 10.1212/NXI.0000000000001039</a> · <a href="https://doi.org/10.1001/jamaneurol.2022.4251" target="_blank" rel="noopener">[6] 10.1001/jamaneurol.2022.4251</a> · <a href="https://doi.org/10.1016/j.jinf.2026.106873" target="_blank" rel="noopener">[7] 10.1016/j.jinf.2026.106873</a></span>
+      <span class="pnum">13 / 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== S14 TAKEAWAYS & REFERENCES ==================== -->
+  <section class="slide" data-title="四句重點與核心文獻" data-notes="主持：今天最重要的是什麼？醫師：先辨認譫妄和可治療原因。亞急性退化伴隨新發或細微癲癇，要積極考慮自體免疫腦炎。正常影像與常規腦脊髓液不能單獨排除，抗體陽性也不能單獨確診。最後仍要整合病程、症候群與客觀證據。">
+    <div class="s-topbar"></div>
+    <div class="s-header">
+      <span class="badge navy">重點打包帶走</span>
+      <h2 class="s-title">4 句重點與完整同行審查核心文獻</h2>
+    </div>
+    <div class="s-main">
+      <div class="row" style="flex: 0 0 auto;">
+        <div class="card" style="flex: 1;">
+          <h3>1️⃣ 先辨認譫妄與疊加病因</h3>
+          <p style="font-size: 13.4px; line-height: 1.46;">區分數天波動譫妄、原有失智疊加急性因子，與真正數週至數月退化的 RPD。</p>
+        </div>
+        <div class="card navy" style="flex: 1;">
+          <h3>2️⃣ 平行找可治療與退化病因</h3>
+          <p style="font-size: 13.4px; line-height: 1.46;">毒性代謝、感染、癲癇、免疫、血管、腫瘤與 CJD 並行鑑別，不漏掉可逆病因。</p>
+        </div>
+        <div class="card coral" style="flex: 1;">
+          <h3>3️⃣ 亞急性＋細微癲癇警覺 AE</h3>
+          <p style="font-size: 13.4px; line-height: 1.46;">數週至數月退化合併新發或細微癲癇、FBDS、異常動作或睡眠障礙，積極評估 AE。</p>
+        </div>
+        <div class="card purple" style="flex: 1;">
+          <h3>4️⃣ 單項檢查不排除也不確診</h3>
+          <p style="font-size: 13.4px; line-height: 1.46;">正常 MRI／常規 CSF 不能單獨排除；非特異抗體陽性亦不能單獨確診。</p>
+        </div>
+      </div>
+
+      <div class="card navy" style="flex: 1; overflow-y: auto;">
+        <h3>📚 核心文獻與補充指引（Peer-Reviewed References；僅 Fig. 1–2 為論文原圖）</h3>
+        <div style="font-size: 11.8px; line-height: 1.5; color: var(--slate); display: flex; flex-direction: column; gap: 3px; padding-left: 4px;">
+          <div><strong>[1]</strong> Piura YD et al. (2026). Performance of Diagnostic Criteria for Autoimmune Encephalitis in Patients With Suspected Rapidly Progressive Dementia. <em>Neurology</em> 107:e218783. <a href="https://doi.org/10.1212/WNL.0000000000218783" target="_blank" rel="noopener">DOI: 10.1212/WNL.0000000000218783</a> · PMID 43008255（原圖：Fig. 1–2）</div>
+          <div><strong>[2]</strong> Graus F et al. (2016). A clinical approach to diagnosis of autoimmune encephalitis. <em>Lancet Neurology</em> 15:391–404. <a href="https://doi.org/10.1016/S1474-4422(15)00401-9" target="_blank" rel="noopener">DOI: 10.1016/S1474-4422(15)00401-9</a> · PMID 26906964</div>
+          <div><strong>[3]</strong> Hermann P, Zerr I (2022). Rapidly progressive dementias — aetiologies, diagnosis and management. <em>Nature Reviews Neurology</em> 18:363–376. <a href="https://doi.org/10.1038/s41582-022-00659-0" target="_blank" rel="noopener">DOI: 10.1038/s41582-022-00659-0</a></div>
+          <div><strong>[4]</strong> Bastiaansen AEM et al. (2021). Autoimmune Encephalitis Resembling Dementia Syndromes. <em>Neurol Neuroimmunol Neuroinflamm</em> 8:e1039. <a href="https://doi.org/10.1212/NXI.0000000000001039" target="_blank" rel="noopener">DOI: 10.1212/NXI.0000000000001039</a> · PMID 34341093</div>
+          <div><strong>[5]</strong> Banks SA, Sechi E, Flanagan EP (2021). Autoimmune encephalopathies presenting as dementia of subacute onset and rapid progression. <em>Ther Adv Neurol Disord</em> 14. <a href="https://doi.org/10.1177/1756286421998906" target="_blank" rel="noopener">DOI: 10.1177/1756286421998906</a> · PMID 33796145</div>
+          <div><strong>[6]</strong> Flanagan EP et al. (2023; online 2022). Autoimmune Encephalitis Misdiagnosis in Adults. <em>JAMA Neurology</em> 80:30–39. <a href="https://doi.org/10.1001/jamaneurol.2022.4251" target="_blank" rel="noopener">DOI: 10.1001/jamaneurol.2022.4251</a> · PMID 36441519</div>
+          <div><strong>[7]</strong> Michael BD et al. (2026). Management of suspected infectious and autoimmune encephalitis in adults – National Guidelines from the UK Joint Societies. <em>J Infect</em> 106873 (pre-proof). <a href="https://doi.org/10.1016/j.jinf.2026.106873" target="_blank" rel="noopener">DOI: 10.1016/j.jinf.2026.106873</a> · PMID 42863638</div>
+          <div><strong>[8]</strong> Hahn C et al. (2024). Canadian Consensus Guidelines for the Diagnosis and Treatment of Autoimmune Encephalitis in Adults. <em>Can J Neurol Sci</em> 51:734–754. <a href="https://doi.org/10.1017/cjn.2024.16" target="_blank" rel="noopener">DOI: 10.1017/cjn.2024.16</a> · PMID 38312020</div>
+          <div><strong>[9]</strong> van Steenhoven RW et al. (2026). Autoimmune Encephalitis as Treatment-Responsive Cause of Rapidly Progressive Dementia: A Multicenter Prospective Cohort Study. <em>Neurology</em> 106:e214933. <a href="https://doi.org/10.1212/WNL.0000000000214933" target="_blank" rel="noopener">DOI: 10.1212/WNL.0000000000214933</a> · PMID 42139653</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-footer">
+      <span>[1–6] 核心閱讀；[7–8] 補充指引；[9] 2026 前瞻性世代。本簡報供醫師／跨科教學與文獻評讀參考，臨床決策請整合完整病程與客觀證據。</span>
+      <span class="pnum">14 / 14</span>
+    </div>
+  </section>
+
+</div>
+
+<div class="notes-drawer" id="notesDrawer">
+  <h5>🎙️ 雙人對談逐字稿（Gemini 3.8 TTS）</h5>
+  <p id="notesText"></p>
+</div>
+
+<div class="controls">
+  <button class="ctrl-btn" id="prevBtn" onclick="prevSlide()">← 上一頁</button>
+  <span class="ctrl-page" id="pageIndicator">01 / 14</span>
+  <button class="ctrl-btn" id="nextBtn" onclick="nextSlide()">下一頁 →</button>
+  <button class="ctrl-btn" id="audioBtn" onclick="toggleAudio()">🔊 播放語音 (P)</button>
+  <select class="ctrl-btn" id="speedSelect" aria-label="語音播放速度" title="語音播放速度">
+    <option value="0.9">0.9x</option>
+    <option value="1" selected>1.0x</option>
+    <option value="1.25">1.25x</option>
+  </select>
+  <button class="ctrl-btn" onclick="toggleNotes()">📝 講稿 (N)</button>
+  <button class="ctrl-btn" onclick="toggleGrid()">🗂️ 總覽 (G)</button>
+  <button class="ctrl-btn" onclick="window.print()">🖨️ PDF</button>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt="">
+  <div class="lightbox-cap" id="lbCap"></div>
+</div>
+
+<div class="grid-modal" id="gridModal" onclick="if(event.target===this) toggleGrid()">
+  <div style="max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; color:#FFF;">
+    <h3>🗂️ 投影片總覽（點擊跳轉）</h3>
+    <button class="ctrl-btn" onclick="toggleGrid()">✕ 關閉</button>
+  </div>
+  <div class="grid-list" id="gridList"></div>
+</div>
+
+<audio id="slideAudio" preload="none"></audio>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let cur = 0;
+  const audioEl = document.getElementById('slideAudio');
+  const audioBtn = document.getElementById('audioBtn');
+  const speedSelect = document.getElementById('speedSelect');
+
+  if (new URLSearchParams(location.search).get('video') === '1') {
+    document.body.classList.add('video-mode');
+  }
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function updateAudioBtn(playing) {
+    audioBtn.textContent = playing ? '⏸️ 暫停語音 (P)' : '🔊 播放語音 (P)';
+    audioBtn.classList.toggle('playing', playing);
+  }
+  function loadAudioForSlide(idx, shouldPlay = false) {
+    audioEl.pause();
+    audioEl.src = `assets/audio/slide_${pad(idx + 1)}.mp3`;
+    audioEl.playbackRate = Number(speedSelect.value);
+    if (shouldPlay) audioEl.play().then(() => updateAudioBtn(true)).catch(() => updateAudioBtn(false));
+    else updateAudioBtn(false);
+  }
+  function toggleAudio() {
+    if (!audioEl.src || !audioEl.src.endsWith(`slide_${pad(cur + 1)}.mp3`)) {
+      loadAudioForSlide(cur, true); return;
+    }
+    audioEl.playbackRate = Number(speedSelect.value);
+    if (audioEl.paused) audioEl.play().then(() => updateAudioBtn(true)).catch(() => {});
+    else { audioEl.pause(); updateAudioBtn(false); }
+  }
+  speedSelect.addEventListener('change', () => {
+    audioEl.playbackRate = Number(speedSelect.value);
+  });
+  audioEl.addEventListener('ended', () => {
+    if (cur < total - 1) { goSlide(cur + 1, true); } else updateAudioBtn(false);
+  });
+
+  function goSlide(idx, autoPlay = false) {
+    cur = Math.max(0, Math.min(total - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    document.getElementById('pageIndicator').textContent = `${pad(cur + 1)} / ${pad(total)}`;
+    document.getElementById('progressFill').style.width = `${((cur + 1) / total) * 100}%`;
+    document.getElementById('notesText').textContent = slides[cur].dataset.notes || '';
+    if (!document.body.classList.contains('video-mode')) {
+      history.replaceState(null, '', `#slide=${cur + 1}`);
+    }
+    loadAudioForSlide(cur, autoPlay);
+    renderGrid();
+  }
+  function nextSlide() { goSlide(cur + 1); }
+  function prevSlide() { goSlide(cur - 1); }
+  function toggleNotes() { document.getElementById('notesDrawer').classList.toggle('open'); }
+  function toggleGrid() { document.getElementById('gridModal').classList.toggle('open'); renderGrid(); }
+  function renderGrid() {
+    const gl = document.getElementById('gridList');
+    gl.innerHTML = slides.map((s, i) => `
+      <div class="grid-item ${i === cur ? 'cur' : ''}" onclick="goSlide(${i}); toggleGrid();">
+        <div class="gnum">SLIDE ${pad(i + 1)}</div>
+        <div class="gtitle">${s.dataset.title || ''}</div>
+      </div>`).join('');
+  }
+  function openLightbox(wrap) {
+    const img = wrap.querySelector('img');
+    const cap = wrap.parentElement.querySelector('.fig-cap');
+    document.getElementById('lbImg').src = img.src;
+    document.getElementById('lbCap').textContent = cap ? cap.textContent : img.alt;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+  function answerQuiz(btn, isCorrect) {
+    const card = btn.closest('.q-card');
+    card.querySelectorAll('.q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    card.querySelector('.q-fb').classList.add('show');
+  }
+
+  function updateCriteria() {
+    const a = document.getElementById('subacute').checked;
+    const b = document.getElementById('support').checked;
+    const c = document.getElementById('exclude').checked;
+    const el = document.getElementById('criteriaResult');
+    const allMet = a && b && c;
+    el.classList.toggle('met', allMet);
+    el.textContent = allMet
+      ? '✅ 三項均勾選：符合此教學核對框架，仍需醫師驗證證據與診斷層級（probable / definite）。'
+      : '尚未核對全部條件；未符合不能完全排除非典型 AE。不要把本表當作治療指示。';
+  }
+  ['subacute', 'support', 'exclude'].forEach(id => {
+    document.getElementById(id).addEventListener('change', updateCriteria);
+  });
+  updateCriteria();
+
+  document.querySelectorAll('.fig-wrap').forEach(wrap => {
+    wrap.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(wrap); }
+    });
+  });
+
+  document.addEventListener('keydown', e => {
+    if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'Escape') { closeLightbox(); document.getElementById('gridModal').classList.remove('open'); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key.toLowerCase() === 'n') toggleNotes();
+    else if (e.key.toLowerCase() === 'g') toggleGrid();
+    else if (e.key.toLowerCase() === 'p') toggleAudio();
+  });
+
+  window.addEventListener('hashchange', () => {
+    const m = location.hash.match(/slide=(\d+)/);
+    if (m && parseInt(m[1], 10) - 1 !== cur) goSlide(parseInt(m[1], 10) - 1);
+  });
+
+  const m = location.hash.match(/slide=(\d+)/);
+  goSlide(m ? parseInt(m[1], 10) - 1 : 0);
+</script>
+</body>
+</html>

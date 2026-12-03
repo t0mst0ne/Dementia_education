@@ -1,4 +1,4 @@
-# 2026 阿茲海默病與失智症白話科學衛教（網頁版全 12 集）
+# 2026 阿茲海默病與失智症白話科學衛教（網頁版全 13 集）
 
 🌐 **線上互動閱讀總入口**：https://t0mst0ne.github.io/Dementia_education/  
 🩺 **神經內科臨床工具首頁**：https://t0mst0ne.github.io/  
@@ -20,3 +20,4 @@
 | **EP10** | APOE ε4 基因檢測與失智風險告知 | https://t0mst0ne.github.io/Dementia_education/ep10/ |
 | **EP11** | 清除 Amyloid 後 Tau 會改善嗎？（人腦解剖＋雙軌實證） | https://t0mst0ne.github.io/Dementia_education/ep11/ |
 | **EP12** | 巴金森遇上阿茲海默：雙向交互干擾與症狀惡化 | https://t0mst0ne.github.io/Dementia_education/ep12/ |
+| **EP13** | 快速進展性失智與自體免疫腦炎（RPD × AE） | https://t0mst0ne.github.io/Dementia_education/ep13/ |
