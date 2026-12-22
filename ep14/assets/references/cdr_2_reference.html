@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中度失智症 (CDR 2) 機構家屬衛教｜互動式簡報</title>
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-warm: #F2EBE0;
+      --primary: #2C5E5A;
+      --primary-light: #E6EFEE;
+      --primary-dark: #1F4441;
+      --accent: #C97A4B;
+      --accent-light: #FBF0E8;
+      --danger: #B34B3E;
+      --danger-light: #FBECE9;
+      --success: #3A725A;
+      --success-light: #EAF3EE;
+      --text: #2F3437;
+      --muted: #60676C;
+      --border: #E2D8C9;
+      --shadow: 0 12px 36px rgba(44, 94, 90, 0.08);
+      --radius: 20px;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      height: 4px;
+      background: var(--surface-warm);
+      width: 100%;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 8.33%;
+      transition: width 0.28s ease;
+    }
+
+    /* Stage */
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 16px;
+      gap: 14px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .slide-viewport {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide {
+      display: none;
+      flex: 1;
+      padding: 40px 48px 34px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      font-size: calc(1rem * var(--font-scale));
+      animation: fadeIn 0.24s ease;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cover Slide */
+    .slide-cover {
+      background: linear-gradient(135deg, #244F4B 0%, #2C5E5A 58%, #3B736E 100%);
+      color: #fff;
+      justify-content: center;
+      padding: 56px 64px;
+      position: relative;
+    }
+
+    .slide-cover::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -80px;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: rgba(201, 122, 75, 0.22);
+      pointer-events: none;
+    }
+
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FBF0E8;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.88em;
+      font-weight: 600;
+      width: fit-content;
+      margin-bottom: 24px;
+    }
+
+    .cover-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+      max-width: 820px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-subtitle {
+      font-size: clamp(1.08rem, 1.8vw, 1.4rem);
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 680px;
+      margin-bottom: 34px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+      font-size: 0.88em;
+      color: rgba(255, 255, 255, 0.8);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      padding-top: 18px;
+      max-width: 720px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Slide Headers */
+    .slide-kicker {
+      font-size: 0.78em;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .slide-title {
+      font-size: clamp(1.38rem, 2.25vw, 1.9rem);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .slide-lead {
+      font-size: 0.96em;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78em;
+      color: var(--muted);
+    }
+
+    .slide-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .slide-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card.white {
+      background: #fff;
+    }
+
+    .card.primary {
+      background: var(--primary-light);
+      border-color: #C7DBD8;
+    }
+
+    .card.accent {
+      background: var(--accent-light);
+      border-color: #ECCFB9;
+    }
+
+    .card.danger {
+      background: var(--danger-light);
+      border-color: #EBC9C3;
+    }
+
+    .card.success {
+      background: var(--success-light);
+      border-color: #C6DFD2;
+    }
+
+    .card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82em;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card-num.accent { background: var(--accent); }
+    .card-num.danger { background: var(--danger); }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.03em;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    .card.danger h3 { color: #8A3227; }
+    .card.accent h3 { color: #9A552C; }
+    .card.success h3 { color: #265642; }
+
+    .card p, .card li {
+      font-size: 0.9em;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .card ul {
+      padding-left: 1.2em;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .card a.vid-link {
+      font-size: 0.82em;
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card a.vid-link:hover { text-decoration: underline; }
+
+    /* Highlight Banner / Quote */
+    .quote-bar {
+      background: var(--surface-warm);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 0.95em;
+      color: var(--text);
+    }
+
+    .quote-bar strong {
+      color: var(--primary-dark);
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px 24px;
+    }
+
+    .stat-big {
+      font-size: clamp(2rem, 3.4vw, 2.75rem);
+      font-weight: 800;
+      color: #F4C4A4;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .stat-desc {
+      font-size: 0.92em;
+      line-height: 1.5;
+    }
+
+    /* DICE Flow */
+    .dice-flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .dice-step {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+      position: relative;
+    }
+
+    .dice-step .letter {
+      font-size: 1.25em;
+      font-weight: 800;
+      color: #F4C4A4;
+    }
+
+    .dice-step .label {
+      font-size: 0.88em;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .dice-step .sub {
+      font-size: 0.75em;
+      opacity: 0.85;
+    }
+
+    /* Table */
+    .styled-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.88em;
+    }
+
+    .styled-table th {
+      background: var(--primary);
+      color: #fff;
+      text-align: left;
+      padding: 11px 14px;
+      font-weight: 700;
+    }
+
+    .styled-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: #fff;
+    }
+
+    .styled-table tr:nth-child(even) td {
+      background: #FBF8F3;
+    }
+
+    .tag-bad {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .tag-good {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    /* Contrast swatch demo */
+    .swatch-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8em;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .swatch i {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item input {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    /* Bottom Controls */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .page-indicator {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 72px;
+      text-align: center;
+    }
+
+    .hint-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Speaker Notes Panel */
+    .notes-panel {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: 0 6px 20px rgba(44, 94, 90, 0.05);
+      display: none;
+    }
+
+    .notes-panel.open {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .notes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+
+    .notes-content {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* Overview Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 42, 41, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 960px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h2 {
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .thumb {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .thumb:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .thumb.current {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .thumb .t-num {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .thumb .t-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .slide-viewport {
+        aspect-ratio: auto;
+        min-height: 520px;
+      }
+      .slide {
+        padding: 26px 22px 22px;
+      }
+      .slide-cover {
+        padding: 36px 28px;
+      }
+      .grid-2, .grid-3, .grid-4, .dice-flow {
+        grid-template-columns: 1fr;
+      }
+      .stat-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .hint-text {
+        display: none;
+      }
+      .btn .lbl {
+        display: none;
+      }
+    }
+
+    /* Print */
+    @media print {
+      body { background: #fff; }
+      .topbar, .progress-track, .controls-bar, .notes-panel, .modal-backdrop {
+        display: none !important;
+      }
+      .stage-wrap {
+        padding: 0;
+        max-width: none;
+      }
+      .slide-viewport {
+        aspect-ratio: auto;
+        min-height: 0;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        min-height: 92vh;
+        border: 1px solid #ddd;
+        margin-bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-title">中度失智症 (CDR 2) 機構家屬衛教簡報</span>
+    </div>
+    <div class="toolbar">
+      <button class="btn" id="btnFontDown" title="縮小字體">A-</button>
+      <button class="btn" id="btnFontUp" title="放大字體">A+</button>
+      <button class="btn" id="btnNotes" title="切換講者備忘錄 (N)">📝 <span class="lbl">備忘錄</span></button>
+      <button class="btn" id="btnGrid" title="投影片總覽 (G)">⊞ <span class="lbl">總覽</span></button>
+      <button class="btn" id="btnPrint" title="列印或存為 PDF">🖨 <span class="lbl">列印/PDF</span></button>
+      <button class="btn" id="btnFullscreen" title="全螢幕播放 (F)">⛶ <span class="lbl">全螢幕</span></button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="stage-wrap">
+    <div class="slide-viewport" id="viewport">
+
+      <!-- Slide 1: Cover -->
+      <section class="slide slide-cover active" data-title="封面：聽懂未說出口的語言" data-notes="歡迎各位家屬參與本次衛教。今天要分享的內容專為已入住長照機構、處於中度失智症（CDR 2）階段的長輩與家屬設計，核心素材整理自 YouTube「AI 幫你讀」頻道四支最貼近機構照護與家屬溝通的實證影片。我們希望協助大家把焦慮轉化為理解，並成為照護團隊最溫暖的夥伴。">
+        <div class="cover-badge">長照機構家屬衛教指引｜CDR 2 中度失智症</div>
+        <h1 class="cover-title">聽懂未說出口的語言，<br/>與照護團隊溫柔同行</h1>
+        <p class="cover-subtitle">從理解行為情緒、日落症候群預防、驗證療法溝通，到減約束與用藥把關的實證陪伴指南。</p>
+        <div class="cover-meta">
+          <span>素材來源：YouTube「AI 幫你讀」失智症實證照護系列</span>
+          <span>適用對象：已入住長照機構之中度失智住民家屬</span>
+        </div>
+      </section>
+
+      <!-- Slide 2: Guilt-free & Partnership -->
+      <section class="slide" data-title="入住機構不是拋棄：放下愧疚" data-notes="許多家屬在長輩入住後仍帶著深深的愧疚。然而影片明確提醒：當照護負荷超過家庭能承受的範圍時，尋求團體家屋或照顧機構的協助是合理且負責任的選擇，而不是拋棄。家屬的身心狀態會直接影響長輩情緒，請放心把身體照護交給團隊，讓自己適度喘息並參與家屬支持團體。">
+        <div>
+          <div class="slide-kicker">01｜寫給家屬的話</div>
+          <h2 class="slide-title">先給您一個擁抱：入住機構不是拋棄</h2>
+          <p class="slide-lead">照顧是一場馬拉松，不是短跑衝刺；尋求專業機構協助是負責任的選項，而非虧欠。</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card primary">
+              <div class="card-head"><span class="card-num">1</span><h3>放下罪惡感</h3></div>
+              <p>失智長輩的精神行為症狀往往讓家人身心俱疲，交由全天候團隊照顧，能保障彼此的安全與生活品質。</p>
+            </div>
+            <div class="card accent">
+              <div class="card-head"><span class="card-num accent">2</span><h3>照顧者也需被照顧</h3></div>
+              <p>照顧者的焦慮與疲憊會無意間感染長輩。適度喘息、參加家屬支持團體，穩定自己才能穩定長輩。</p>
+            </div>
+            <div class="card success">
+              <div class="card-head"><span class="card-num">3</span><h3>升級為「團隊夥伴」</h3></div>
+              <p>把繁重勞務交給機構專業人員，把最珍貴的探視時光留給溫暖陪伴、情感連結與分享長輩故事。</p>
+            </div>
+          </div>
+          <div class="quote-bar">
+            <strong>提醒自己：</strong>「尋求喘息不是自私，而是為了讓整艘船能繼續穩穩前進的必要之舉。」
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>來源：「AI 幫你讀」《導航失效的時光機》</span>
+          <span>2 / 12</span>
+        </div>
+      </section>
+
+      <!-- Slide 3: 4 Selected Videos -->
+      <section class="slide" data-title="精選四大衛教素材總覽" data-notes="這四支影片皆來自 YouTube 頻道「AI 幫你讀」。我們刻意避開偏重早期預防、抽血診斷或早期自費新藥的集數，挑選最適合「中度失智症 CDR 2、已經住在機構裡」的日常應對、環境理解、藥物把關與家屬心理調適內容，重新結構化為今天的主題簡報。">
+        <div>
+          <div class="slide-kicker">02｜衛教素材來源</div>
+          <h2 class="slide-title">精選「AI 幫你讀」四大衛教素材總覽</h2>
+          <p class="slide-lead">避開早期預防與抽血篩檢主題，聚焦 CDR 2 機構住民最迫切的行為、溝通、環境與用藥重點。</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-4">
+            <div class="card white">
+              <div class="card-head"><span class="card-num">1</span><h3>ep08：黃昏後的混亂 — 應對 BPSD</h3></div>
+              <p>日落症候群預防（下午 3 點開燈、飲食前移）、非藥物介入、減約束照護與風險共擔。</p>
+              <a class="vid-link" href="https://www.youtube.com/watch?v=1MIBqG3x6OA" target="_blank" rel="noopener">前往觀看影片（17:57） ↗</a>
+            </div>
+            <div class="card white">
+              <div class="card-head"><span class="card-num accent">2</span><h3>導航失效的時光機</h3></div>
+              <p>驗證療法第一句話範本、白內障／重聽等感官退化影響，以及給家屬卸下罪惡感的支持。</p>
+              <a class="vid-link" href="https://www.youtube.com/watch?v=4Z1GlRzfb8I" target="_blank" rel="noopener">前往觀看影片（16:33） ↗</a>
+            </div>
+            <div class="card white">
+              <div class="card-head"><span class="card-num">3</span><h3>精神行為異常是未懂的語言？</h3></div>
+              <p>惡性社會心理學、DICE 偵探排查法、音樂與手部按摩法寶、抗精神病藥物 FDA 黑框警告。</p>
+              <a class="vid-link" href="https://www.youtube.com/watch?v=lSKF1ys9sL8" target="_blank" rel="noopener">前往觀看影片（18:10） ↗</a>
+            </div>
+            <div class="card white">
+              <div class="card-head"><span class="card-num accent">4</span><h3>ep09：打造安全堡壘 — 環境改造</h3></div>
+              <p>轉譯為機構房間微調：光線處方（日白夜暖）、藍／綠對比色線索與避免視覺陷阱。</p>
+              <a class="vid-link" href="https://www.youtube.com/watch?v=D-FPa3H4K2o" target="_blank" rel="noopener">前往觀看影片（17:31） ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>頻道：<a href="https://www.youtube.com/channel/UCPdS8I4c5K7poSZIL-Bhb9Q" target="_blank" rel="noopener">AI 幫你讀</a></span>
+          <span>3 / 12</span>
+        </div>
+      </section>
+
+      <!-- Slide 4: Paradigm shift -->
+      <section class="slide" data-title="觀念轉彎：BPSD 是未懂的語言" data-notes="當記憶消失、認不出熟悉環境時，感到恐懼、焦躁與憤怒其實是合乎邏輯的反應。中度失智長輩（CDR 2）語言表達能力明顯退化，推人、大叫、坐立不安或不斷遊走，往往是在表達某個「未滿足的需求」，而不是故意針對家屬或照服員。">
+        <div>
+          <div class="slide-kicker">03｜核心思維</div>
+          <h2 class="slide-title">觀念 180 度轉彎：BPSD 是未懂的語言</h2>
+          <p class="slide-lead">長輩的焦躁、遊走、妄想或攻擊都不是故意的，而是語言退化後的求救訊號。</p>
+        </div>
+        <div class="slide-body">
+          <div class="stat-row">
+            <div class="stat-big">高達 97%</div>
+            <div class="stat-desc">研究指出高達 <strong>97%</strong> 的社區失智症患者（另一份照護手冊指出超過七成）在病程中會經歷行為與心理症狀（BPSD），這也是家屬最沉重的壓力來源與入住機構的主因。</div>
+          </div>
+          <div class="grid-2">
+            <div class="card danger">
+              <h3>✕ 過去視角：貼上問題標籤</h3>
+              <ul>
+                <li>覺得長輩「愛鬧、固執、無理取鬧、難伺候」</li>
+                <li>第一反應是糾正、制止或急著要求用藥壓制</li>
+                <li>容易引發更激烈的反抗與無助感</li>
+              </ul>
+            </div>
+            <div class="card success">
+              <h3>✓ 以人為本：當成需要翻譯的外語</h3>
+              <ul>
+                <li>行為＝長輩表達「未滿足需求」的唯一方式</li>
+                <li>從「怎麼制止他」轉為「他到底想告訴我什麼？」</li>
+                <li>像偵探一樣解密，先同理情緒再尋找解方</li>
+              </ul>
+            </div>
+          </div>
+          <div class="quote-bar">
+            <strong>維克多・弗蘭克爾名言：</strong>「對於異常情況的異常反應，是正常的行為。」
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>來源：「AI 幫你讀」ep08 &amp; 《精神行為異常是症狀還是未懂的語言？》</span>
+          <span>4 / 12</span>
+        </div>
+      </section>
+
+      <!-- Slide 5: Malignant Social Psychology -->
+      <section class="slide" data-title="避開「惡性社會心理學」" data-notes="在機構探視時，我們有時會因為心疼或趕時間，不自覺地直接餵食、幫長輩打理一切，或反覆說「不用怕啦、沒事啦」。但這些好意可能讓長輩覺得自己沒用、不被理解，反而更容易引發激動或退縮。記住核心原則：我們看到的不只是他失去了什麼，而是他還剩下了什麼。">
+        <div>
+          <div class="slide-kicker">04｜尊嚴與互動</div>
+          <h2 class="slide-title">避開「惡性社會心理學」的三個無心之舉</h2>
+          <p class="slide-lead">湯姆・基特伍德 (Tom Kitwood) 提醒：出於愛與保護的無心舉動，可能不自覺侵蝕長輩的自尊與主體性。</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card danger">
+              <div class="card-head"><span class="card-num danger">1</span><h3>賦權剝奪</h3></div>
+              <p>覺得長輩做不好、太慢，就替他把所有事都做完。</p>
+              <p><strong>結果：</strong>剝奪剩餘能力，讓他覺得自己越來越沒用。</p>
+            </div>
+            <div class="card danger">
+              <div class="card-head"><span class="card-num danger">2</span><h3>幼兒化</h3></div>
+              <p>總是用哄小孩的疊字或語氣對長輩說話。</p>
+              <p><strong>結果：</strong>侵蝕成年人的尊嚴與被尊重感。</p>
+            </div>
+            <div class="card danger">
+              <div class="card-head"><span class="card-num danger">3</span><h3>無效化</h3></div>
+              <p>當長輩害怕時，急著說「別怕啦，沒什麼好怕的」。</p>
+              <p><strong>結果：</strong>否定了他當下百分之百真實的感受。</p>
+            </div>
+          </div>
+          <div class="card primary">
+            <h3>正向轉換心法：看見「還剩下什麼」，而非「失去了什麼」</h3>
+            <p>保留長輩自己拿湯匙、擦臉、摺小毛巾的機會。重點在於參與的<strong>「過程與價值感」</strong>，而不是結果是否完美無缺。</p>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>來源：「AI 幫你讀」《精神行為異常是症狀還是未懂的語言？》&amp; 《導航失效的時光機》</span>
+          <span>5 / 12</span>
+        </div>
+      </section>
+
+      <!-- Slide 6: DICE Framework -->
+      <section class="slide" data-title="DICE 方法與三層排查" data-notes="當機構通知長輩最近特別躁動或拒食時，家屬可以和團隊一起用「DICE 方法」當偵探：先客觀描述發生了什麼，再依序排查「生理不適 → 環境刺激 → 心理需求」，千萬別急著跳到「一定是失智惡化」而直接要求加藥。此外，家屬最熟悉長輩年輕時的職業與嗜好，這些資訊能幫團隊設計最合適的個人化活動。">
+        <div>
+          <div class="slide-kicker">05｜問題排查工具</div>
+          <h2 class="slide-title">像偵探一樣解密：DICE 方法與三層排查</h2>
+          <p class="slide-lead">行為改變時，先別急著歸咎「失智惡化」或要求加藥，依序排查三個層面。</p>
+        </div>
+        <div class="slide-body">
+          <div class="dice-flow">
+            <div class="dice-step"><div class="letter">D</div><div class="label">描述 Describe</div><div class="sub">客觀記錄時間與情境</div></div>
+            <div class="dice-step"><div class="letter">I</div><div class="label">調查 Investigate</div><div class="sub">排查生理／環境／心理</div></div>
+            <div class="dice-step"><div class="letter">C</div><div class="label">創造 Create</div><div class="sub">設計個人化非藥物方案</div></div>
+            <div class="dice-step"><div class="letter">E</div><div class="label">評估 Evaluate</div><div class="sub">觀察效果並彈性調整</div></div>
+          </div>
+          <div class="grid-3">
+            <div class="card white">
+              <h3>1. 生物層面（最優先）</h3>
+              <ul>
+                <li>疼痛（牙痛、關節炎）</li>
+                <li>便祕、尿路感染、口渴飢餓</li>
+                <li>房間過冷或過熱</li>
+                <li><strong>藥物副作用</strong>（如抗膽鹼藥引發混淆）</li>
+              </ul>
+            </div>
+            <div class="card white">
+              <h3>2. 環境層面（感官）</h3>
+              <ul>
+                <li>傍晚光線昏暗產生陰影恐懼</li>
+                <li>電視或走廊噪音過度刺激</li>
+                <li>環境過度安靜造成冷漠焦躁</li>
+                <li>白內障或重聽放大不安</li>
+              </ul>
+            </div>
+            <div class="card white">
+              <h3>3. 心理層面（需求）</h3>
+              <ul>
+                <li>孤獨、無聊、害怕被遺棄</li>
+                <li>缺乏陪伴與歸屬感</li>
+                <li>缺乏<strong>有意義的活動</strong>與貢獻感</li>
+              </ul>
+            </div>
+          </div>
+          <div class="quote-bar">
+            <strong>實務案例：</strong>愛拆家具的退休工程師，護理師給予裝滿螺帽與舊收音機的工具箱後，激動行為大幅緩解。
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>來源：「AI 幫你讀」《精神行為異常是症狀還是未懂的語言？》</span>
+          <span>6 / 12</span>
+        </div>
+      </section>
+
+      <!-- Slide 7: Sundowning -->
+      <section class="slide" data-title="日落症候群 4 大預防策略" data-notes="日落症候群（Sundowning）不是長輩故意在傍晚搗亂，而是生理時鐘與環境光線變化交織的結果。我們對抗黃昏的關鍵是「主動預防」而非「事後安撫」。家屬下午探視時，若發現房間已暗、電視很大聲，可協助提醒拉開窗簾或提前開啟柔和室內燈，並避免在下午帶咖啡、茶飲或高糖點心探視。">
+        <div>
+          <div class="slide-kicker">06｜黃昏後的挑戰</div>
+          <h2 class="slide-title">日落症候群：主動預防勝於事後安撫</h2>
+          <p class="slide-lead">一整天累積的疲勞＋黃昏光線變暗＋感官退化（白內障／重聽），會讓長輩在傍晚特別混亂焦躁。</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card accent">
+              <div class="card-head"><span class="card-num accent">1</span><h3>下午 3–4 點「戰略性照明」</h3></div>
+              <p>天黑前就提前開啟<strong>均勻、柔和、間接</strong>的室內燈，消除長長的陰影與黃昏劇變，避免燈泡直射產生眩光。</p>
+            </div>
+            <div class="card primary">
+              <div class="card-head"><span class="card-num">2</span><h3>壓力活動與作息前移</h3></div>
+              <p>把洗澡、就醫、復能等耗神或較有壓力的活動，盡量安排在長輩精神最好的<strong>上午時段</strong>。</p>
+            </div>
+            <div class="card primary">
+              <div class="card-head"><span class="card-num">3</span><h3>飲食與咖啡因控管</h3></div>
+              <p>午餐豐盛、晚餐清淡；<strong>下午 3 點後</strong>嚴格限制咖啡因（咖啡、茶、汽水）與高糖點心，避免夜間過度興奮。</p>
+            </div>
+            <div class="card accent">
+              <div class="card-head"><span class="card-num accent">4</span><h3>疏導而非制止遊走</h3></div>
+              <p>強迫坐下會引發更大反抗。應清除動線障礙物讓長輩安全走動，搭配簡單任務（如分類安全小物）轉移注意。</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>來源：「AI 幫你讀」ep08 &amp; 《導航失效的時光機》</span>
+          <span>7 / 12</span>
+        </div>
+      </section>
+
+      <!-- Slide 8: Validation Therapy -->
+      <section class="slide" data-title="非對抗性溝通與驗證療法" data-notes="當長輩在情緒或妄想裡時，他的感受是百分之百真實的。如果家屬與團隊用理性反駁，長輩聽到的會是「你們不相信我、我又錯了」。驗證療法（Validation Therapy）的核心是「不去同意錯誤的事實內容，但接納他真實的情緒」，再溫柔轉移至懷舊或簡單選擇題（例如：想喝溫水還是喝茶？）。">
+        <div>
+          <div class="slide-kicker">07｜溝通實戰</div>
+          <h2 class="slide-title">走進他混亂的時區：非對抗性溝通與驗證療法</h2>
+          <p class="slide-lead">長輩像是坐上「導航失效的時光機」——黃金原則：<strong>絕對不要爭辯與糾正事實</strong>。</p>
+        </div>
+        <div class="slide-body">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th style="width:22%;">常見情境</th>
+                <th style="width:36%;">✕ 避免這樣說（易激怒）</th>
+                <th style="width:42%;">✓ 驗證療法範本（先接住情緒）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>喊著「回家找媽媽」</strong></td>
+                <td><span class="tag-bad">「這裡就是你住的地方，你媽媽早就不在了。」</span></td>
+                <td><span class="tag-good">「您是不是很想媽媽了？媽媽以前最喜歡煮什麼菜給您吃？」</span></td>
+              </tr>
+              <tr>
+                <td><strong>堅稱「有人偷我的錢」</strong></td>
+                <td><span class="tag-bad">「沒有人偷，錢包就好好放在這裡。」</span></td>
+                <td><span class="tag-good">「錢不見了一定讓您很害怕、很沒安全感，我陪您一起找找看。」</span></td>
+              </tr>
+              <tr>
+                <td><strong>情緒激動／生氣</strong></td>
+                <td><span class="tag-bad">大聲制止、講道理或正面對峙。</span></td>
+                <td><span class="tag-good">先退後給空間、放慢放低語氣：「我知道您很生氣，我們先喝杯水休息好嗎？」</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="quote-bar">
+            <strong>互動小技巧：</strong>把開放式問句「想喝什麼？」改成<strong>簡單二選一</strong>「想喝溫水還是喝茶？」，減少大腦負擔與困惑。
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>來源：「AI 幫你讀」ep08 &amp; 《導航失效的時光機》</span>
+          <span>8 / 12</span>
+        </div>
+      </section>
+
+      <!-- Slide 9: 4 Non-pharmacological tools -->
+      <section class="slide" data-title="4 種非藥物安撫法寶" data-notes="中度失智症的探視不一定要「一直講話聊天」，很多時候長輩反而記不住剛聊完的內容而感到挫折。帶著他年輕時愛聽的歌單、一疊寫上故事的老照片，或幫忙擦手按摩，甚至陪他摺幾條毛巾，都能帶來極高的安全感與幸福感，同時大幅降低焦躁與 BPSD。">
+        <div>
+          <div class="slide-kicker">08｜探視實作</div>
+          <h2 class="slide-title">探視時就能做的 4 種非藥物安撫法寶</h2>
+          <p class="slide-lead">不必一直勉強聊天考驗記憶力，善用長期記憶、感官與成就感更能安撫長輩。</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-4">
+            <div class="card primary">
+              <div class="card-head"><span class="card-num">1</span><h3>個人化音樂療法</h3></div>
+              <p>播放長輩<strong>年輕時偏愛的老歌或詩歌</strong>。研究建議每週 2–3 次、每次約 30 分鐘；負責音樂與情感的腦區往往最後才受損。</p>
+            </div>
+            <div class="card accent">
+              <div class="card-head"><span class="card-num accent">2</span><h3>懷舊治療</h3></div>
+              <p>在房內擺放老照片、婚紗照或熟悉小物，聊聊他過去得意的經歷，把混亂思緒帶回<strong>「情緒上的家」</strong>。</p>
+            </div>
+            <div class="card white">
+              <div class="card-head"><span class="card-num">3</span><h3>保證成功的小任務</h3></div>
+              <p>邀請長輩摺小毛巾、分類安全小物、挑豆子蒂頭——稱讚努力而非檢查成果，建立自我價值感。</p>
+            </div>
+            <div class="card white">
+              <div class="card-head"><span class="card-num accent">4</span><h3>觸覺與感官陪伴</h3></div>
+              <p>溫柔的<strong>手部按摩</strong>與擦乳液、推輪椅到中庭曬太陽散步，或陪伴參與團體律動與寵物互動活動。</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>來源：「AI 幫你讀」ep08、《導航失效的時光機》&amp; 《未懂的語言》</span>
+          <span>9 / 12</span>
+        </div>
+      </section>
+
+      <!-- Slide 10: Environment -->
+      <section class="slide" data-title="機構環境：光線處方與色彩對比" data-notes="對中度失智症長輩來說，他們看到的環境跟我們不一樣——全白浴室會讓馬桶消失在牆裡、反光地板像一攤水、深色地墊像無底洞。家屬可以和機構討論：是否能將長輩的馬桶坐墊或呼叫鈕貼上醒目的對比色，晚上不在床邊開刺眼的白色小夜燈，白天則盡量讓長輩在明亮交誼廳活動。">
+        <div>
+          <div class="slide-kicker">09｜環境觀察與微調</div>
+          <h2 class="slide-title">機構環境怎麼看？光線處方與色彩對比</h2>
+          <p class="slide-lead">將環境改造原則轉譯為探視觀察重點：用環境減輕大腦的認知負荷。</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card primary">
+              <h3>光線處方（校準生理時鐘）</h3>
+              <ul>
+                <li><strong>白天「強化」：</strong>鼓勵在採光充足或 <strong>4000K–6500K</strong> 亮白光公共區活動至少 2 小時。</li>
+                <li><strong>夜間「保護」：</strong>臥室盡量保持暗；通往廁所走道使用<strong>低處朝下照、約 2700K 暖黃感應夜燈</strong>。</li>
+                <li><strong>避開迷思：</strong>24 小時開刺眼白燈反而會抑制褪黑激素、打亂睡眠。</li>
+              </ul>
+            </div>
+            <div class="card accent">
+              <h3>視覺線索與對比度（參考 WCAG 7:1）</h3>
+              <ul>
+                <li><strong>移除視覺陷阱：</strong>避免反光拋光地坪（誤認水灘）與深色地毯（誤認黑洞）。</li>
+                <li><strong>強化關鍵目標：</strong>馬桶坐墊、扶手、呼叫鈕與門框採強烈對比色。</li>
+                <li><strong>例外提醒：</strong>門檻顏色應與地板<strong>連續一致</strong>，避免誤認台階絆倒。</li>
+              </ul>
+              <div class="swatch-row">
+                <span class="swatch"><i style="background:#2A6496;"></i>推薦對比：藍色系</span>
+                <span class="swatch"><i style="background:#2E7D5B;"></i>推薦對比：綠色系</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>來源：「AI 幫你讀」ep09《打造安全堡壘 — 失智友善的居家環境改造》</span>
+          <span>10 / 12</span>
+        </div>
+      </section>
+
+      <!-- Slide 11: Restraint-free & Antipsychotics -->
+      <section class="slide" data-title="減約束照護與藥物把關" data-notes="這是入住機構後最需要醫病互信的兩件事。很多家屬因擔心跌倒而希望拉起床欄或使用約束帶，甚至期待「開一顆藥讓他睡穩一點」。但實證顯示這兩者都有明顯風險。若真需要用到藥物或約束，我們應該一起問：「如果長輩自己在十年前能預見今天，以他的個性與價值觀，他會希望我們怎麼做？」並定期與醫師、護理團隊檢討減量。">
+        <div>
+          <div class="slide-kicker">10｜安全、尊嚴與共同決策</div>
+          <h2 class="slide-title">減約束照護與抗精神病藥物慎用</h2>
+          <p class="slide-lead">目標不是追求不可能的「零風險」，而是在可預期風險與尊嚴生活品質間取得最佳平衡。</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card white">
+              <h3>減約束照護（Restraint-Free Care）</h3>
+              <ul>
+                <li><strong>約束的隱形傷害：</strong>易造成壓瘡、肌肉萎縮、翻越床欄摔落，以及強烈恐懼引發更多激動（惡性循環）。</li>
+                <li><strong>溫柔替代方案：</strong>超低床加床邊軟墊、無線<strong>離床感應墊</strong>（通知護理站但不驚嚇長輩）、安全循環遊走迴廊。</li>
+                <li><strong>關鍵共識：</strong>透過機構與家屬「風險共擔」溝通，取代將約束與安全畫上等號。</li>
+              </ul>
+            </div>
+            <div class="card danger">
+              <h3>抗精神病藥物慎用（FDA 黑框警告）</h3>
+              <ul>
+                <li><strong>重大風險：</strong>用於失智症長輩會顯著增加中風與死亡風險（死亡風險增 <strong>1.6–1.7 倍</strong>），易嗜睡、跌倒與肌肉僵硬。</li>
+                <li><strong>效果有限：</strong>研究顯示對行為症狀整體改善幅度通常僅微小到中等。</li>
+                <li><strong>正確定位：</strong>藥物是危機時的短期<strong>「救生圈」</strong>，非第一反應；透過 SDM 定期檢視，穩定後應評估減量或停藥。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="quote-bar">
+            <strong>醫病共享決策（SDM）關鍵提問：</strong>「如果長輩在十年前能預見今天，以他的個性與價值觀，他會希望我們怎麼做？」
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>來源：「AI 幫你讀」ep08 &amp; 《精神行為異常是症狀還是未懂的語言？》</span>
+          <span>11 / 12</span>
+        </div>
+      </section>
+
+      <!-- Slide 12: Family Checklist -->
+      <section class="slide" data-title="家屬探視與合作檢核表" data-notes="謝謝各位家屬的參與！照顧是一段漫長但不需要孤單的旅程，可以把這一頁拍下來留存，未來每一次探視與家庭會議都能拿出來核對。有任何觀察到的變化或長輩的喜好，都非常歡迎隨時告訴機構照護團隊，讓我們一起陪長輩走得安穩、有尊嚴。">
+        <div>
+          <div class="slide-kicker">11｜行動清單</div>
+          <h2 class="slide-title">家屬探視與合作檢核表（把重點帶走）</h2>
+          <p class="slide-lead">點擊下方核取方塊，可在本次探視或家庭會議前逐項確認。</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card primary">
+              <h3>每次探視前（準備）</h3>
+              <label class="check-item"><input type="checkbox" /><span>帶上老照片、懷舊歌單或熟悉小物</span></label>
+              <label class="check-item"><input type="checkbox" /><span>下午 3 點後不帶咖啡、濃茶或高糖點心</span></label>
+              <label class="check-item"><input type="checkbox" /><span>先照顧好自己情緒，放慢腳步再進房</span></label>
+            </div>
+            <div class="card accent">
+              <h3>陪伴互動時（溝通）</h3>
+              <label class="check-item"><input type="checkbox" /><span>不爭辯事實，先同理與驗證情緒</span></label>
+              <label class="check-item"><input type="checkbox" /><span>使用簡單二選一問句取代開放式問題</span></label>
+              <label class="check-item"><input type="checkbox" /><span>留意疼痛、口渴、想上廁所等生理訊號</span></label>
+            </div>
+            <div class="card success">
+              <h3>與機構合作時（溝通）</h3>
+              <label class="check-item"><input type="checkbox" /><span>分享長輩過往職業、嗜好與安撫秘訣</span></label>
+              <label class="check-item"><input type="checkbox" /><span>一起用 DICE 框架排查行為變化原因</span></label>
+              <label class="check-item"><input type="checkbox" /><span>定期檢視照明、減約束方案與用藥清單</span></label>
+            </div>
+          </div>
+          <div class="quote-bar" style="text-align:center;">
+            <strong>「我們照顧的不是一個需要被控制的問題，而是一位有感情、有故事、值得被尊重的人。」</strong>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>衛教聲明：改編自 <a href="https://www.youtube.com/channel/UCPdS8I4c5K7poSZIL-Bhb9Q" target="_blank" rel="noopener">AI 幫你讀</a>，任何診斷與用藥調整請諮詢專科醫師</span>
+          <span>12 / 12</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Bottom Controls -->
+    <div class="controls-bar">
+      <div class="nav-group">
+        <button class="btn" id="btnPrev">← 上一頁</button>
+        <span class="page-indicator" id="pageIndicator">1 / 12</span>
+        <button class="btn" id="btnNext">下一頁 →</button>
+      </div>
+      <div class="hint-text">快捷鍵：← / → 換頁 ｜ N 講者備忘錄 ｜ G 總覽 ｜ F 全螢幕</div>
+    </div>
+
+    <!-- Speaker Notes Panel -->
+    <aside class="notes-panel" id="notesPanel" aria-live="polite">
+      <div class="notes-header">
+        <span>📝 講者備忘錄（建議口白）</span>
+        <span id="notesSlideLabel">第 1 頁</span>
+      </div>
+      <div class="notes-content" id="notesContent"></div>
+    </aside>
+  </main>
+
+  <!-- Overview Modal -->
+  <div class="modal-backdrop" id="overviewModal" role="dialog" aria-modal="true" aria-label="投影片總覽">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>投影片總覽（共 12 頁）</h2>
+        <button class="btn" id="btnCloseModal">✕ 關閉</button>
+      </div>
+      <div class="thumb-grid" id="thumbGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let current = 0;
+      let fontScale = 1;
+      let notesOpen = false;
+
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnNotes = document.getElementById('btnNotes');
+      const btnGrid = document.getElementById('btnGrid');
+      const btnPrint = document.getElementById('btnPrint');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnFontDown = document.getElementById('btnFontDown');
+      const btnFontUp = document.getElementById('btnFontUp');
+      const btnCloseModal = document.getElementById('btnCloseModal');
+      const pageIndicator = document.getElementById('pageIndicator');
+      const progressFill = document.getElementById('progressFill');
+      const notesPanel = document.getElementById('notesPanel');
+      const notesContent = document.getElementById('notesContent');
+      const notesSlideLabel = document.getElementById('notesSlideLabel');
+      const overviewModal = document.getElementById('overviewModal');
+      const thumbGrid = document.getElementById('thumbGrid');
+      const viewport = document.getElementById('viewport');
+
+      function render() {
+        slides.forEach((s, i) => {
+          s.classList.toggle('active', i === current);
+        });
+        pageIndicator.textContent = (current + 1) + ' / ' + total;
+        progressFill.style.width = (((current + 1) / total) * 100) + '%';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+
+        const noteText = slides[current].dataset.notes || '';
+        notesContent.textContent = noteText;
+        notesSlideLabel.textContent = '第 ' + (current + 1) + ' 頁｜' + (slides[current].dataset.title || '');
+
+        document.querySelectorAll('.thumb').forEach((t, i) => {
+          t.classList.toggle('current', i === current);
+        });
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        render();
+      }
+
+      function toggleNotes() {
+        notesOpen = !notesOpen;
+        notesPanel.classList.toggle('open', notesOpen);
+        btnNotes.classList.toggle('active', notesOpen);
+      }
+
+      function openGrid() {
+        overviewModal.classList.add('open');
+      }
+
+      function closeGrid() {
+        overviewModal.classList.remove('open');
+      }
+
+      function adjustFont(delta) {
+        fontScale = Math.max(0.85, Math.min(1.25, Math.round((fontScale + delta) * 100) / 100));
+        document.documentElement.style.setProperty('--font-scale', fontScale);
+      }
+
+      // Build overview thumbnails
+      slides.forEach((s, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'thumb';
+        b.innerHTML = '<div class="t-num">第 ' + (i + 1) + ' 頁</div><div class="t-title">' + (s.dataset.title || '') + '</div>';
+        b.addEventListener('click', () => {
+          goTo(i);
+          closeGrid();
+        });
+        thumbGrid.appendChild(b);
+      });
+
+      // Checklist interaction
+      document.querySelectorAll('.check-item input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          cb.closest('.check-item').classList.toggle('checked', cb.checked);
+        });
+      });
+
+      // Button events
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnNotes.addEventListener('click', toggleNotes);
+      btnGrid.addEventListener('click', openGrid);
+      btnCloseModal.addEventListener('click', closeGrid);
+      btnFontDown.addEventListener('click', () => adjustFont(-0.08));
+      btnFontUp.addEventListener('click', () => adjustFont(0.08));
+      btnPrint.addEventListener('click', () => window.print());
+
+      btnFullscreen.addEventListener('click', () => {
+        try {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+          } else {
+            document.exitFullscreen();
+          }
+        } catch (err) {
+          // Ignore if sandbox blocks fullscreen
+        }
+      });
+
+      overviewModal.addEventListener('click', (e) => {
+        if (e.target === overviewModal) closeGrid();
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (overviewModal.classList.contains('open')) {
+          if (e.key === 'Escape') closeGrid();
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          goTo(0);
+        } else if (e.key === 'End') {
+          goTo(total - 1);
+        } else if (e.key.toLowerCase() === 'n') {
+          toggleNotes();
+        } else if (e.key.toLowerCase() === 'g') {
+          openGrid();
+        } else if (e.key.toLowerCase() === 'f') {
+          btnFullscreen.click();
+        }
+      });
+
+      // Touch swipe navigation
+      let touchStartX = 0;
+      viewport.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 55) {
+          if (diff < 0) goTo(current + 1);
+          else goTo(current - 1);
+        }
+      }, { passive: true });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
