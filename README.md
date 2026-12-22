@@ -1,10 +1,10 @@
-# 2026 阿茲海默病與失智症白話科學衛教（網頁版全 13 集）
+# 2026 阿茲海默病與失智症白話科學衛教（網頁版全 15 集）
 
 🌐 **線上互動閱讀總入口**：https://t0mst0ne.github.io/Dementia_education/  
 🩺 **神經內科臨床工具首頁**：https://t0mst0ne.github.io/  
 ▶️ **YouTube 有聲影片頻道**：[@AI幫你讀](https://www.youtube.com/@AI%E5%B9%AB%E4%BD%A0%E8%AE%80)
 
-> 本 Repository 為純靜態網頁版（僅含互動式 HTML 與 300-DPI 國際同行審查期刊原圖，不含 MP3／MP4 影音檔）。
+> 本 Repository 為靜態網頁版（EP01–EP13 為純圖文互動簡報；EP14–EP15 另含語音導覽 MP3/SRT，均不含大型 MP4 影片檔）。
 
 | 集數 | 主題 | GitHub Pages 連結 |
 |---|---|---|
@@ -21,3 +21,5 @@
 | **EP11** | 清除 Amyloid 後 Tau 會改善嗎？（人腦解剖＋雙軌實證） | https://t0mst0ne.github.io/Dementia_education/ep11/ |
 | **EP12** | 巴金森遇上阿茲海默：雙向交互干擾與症狀惡化 | https://t0mst0ne.github.io/Dementia_education/ep12/ |
 | **EP13** | 快速進展性失智與自體免疫腦炎（RPD × AE） | https://t0mst0ne.github.io/Dementia_education/ep13/ |
+| **EP14** | 失智病程與家屬照護（30 分鐘大字版，含語音與 PDF 參考） | https://t0mst0ne.github.io/Dementia_education/ep14/ |
+| **EP15** | 咖啡、茶與失智風險（JAMA 2026，含雙人語音／[YouTube 影片](https://youtu.be/O-SDZZ9Z9PA)） | https://t0mst0ne.github.io/Dementia_education/ep15/ |
